@@ -265,12 +265,12 @@ void func_80110734(STCOM_SVECTOR *pos)
     ep = (STAGE_OBJ50 *)func_80031618();
     if (ep != NULL)
     {
-        ep->flags_0   = 5;
-        ep->kind_2    = 0x80;
-        ep->variant_3 = 0x42;
-        ep->pos_38.x  = pos->x;
-        ep->pos_38.y  = pos->y;
-        ep->pos_38.z  = pos->z;
+        ep->be_flag  = MOVE | MODEL;
+        ep->id       = 0x80;
+        ep->type     = 0x42;
+        ep->pos_38.x = pos->x;
+        ep->pos_38.y = pos->y;
+        ep->pos_38.z = pos->z;
     }
 }
 
@@ -308,11 +308,11 @@ void func_801107A0(ST06_CRAB *wp)
                 ctl->flags_4       = (ctl->flags_4 & ~0x1000) | 0x100;
                 ctl->u_3C.a.turn_1 = -1;
                 wp->routine_1      = 5;
-                wp->variant_3      = 0;
+                wp->type           = 0;
                 ctl->timer_8       = ctl->random_6 % 112 + 16;
                 break;
             }
-            if (wp->variant_3 == 0)
+            if (wp->type == 0)
             {
                 if (ctl->flags_4 & 0x800)
                 {
@@ -395,9 +395,9 @@ void func_801107A0(ST06_CRAB *wp)
 
 sint32 func_80110A54(ST06_CRAB *wp)
 {
-    wp->ctl.kind_C     = D_80098844[wp->kind_2]->value_A;
+    wp->ctl.kind_C     = D_80098844[wp->id]->value_A;
     wp->ctl.hit_pos_10 = wp->joint_180[0];
-    func_800341BC(&wp->ctl.hit_pos_10, 0x80, 0, 0x8000, wp->value_1, &wp->ctl.hit_18, wp->ctl.kind_C | 0x4880000, 0x800000, 0);
+    func_800341BC(&wp->ctl.hit_pos_10, 0x80, 0, 0x8000, wp->work_id, &wp->ctl.hit_18, wp->ctl.kind_C | 0x4880000, 0x800000, 0);
     return 1;
 }
 
@@ -464,8 +464,8 @@ void func_80110CFC(ST06_CRAB *wp)
     wp->rotation.x = 0;
     wp->rotation.z = 0;
     wp->value_64   = 0;
-    wp->flags_0 |= 2;
-    Model_work_init(wp, &wp->variant_3);
+    wp->be_flag |= TRANS;
+    Model_work_init(wp, &wp->type);
     wp->scale.words[0]          = 0x2000200;
     wp->scale.words[1]          = 0x200;
     wp->ctl.flags_4             = 0x5E;
@@ -476,9 +476,9 @@ void func_80110CFC(ST06_CRAB *wp)
     wp->ctl.value_2C            = 0;
     wp->ctl.u_3C.b.value_8      = 0;
     wp->ctl.u_3C.b.value_7      = 0;
-    wp->ctl.u_3C.b.rec_0        = D_80125278[wp->variant_3];
+    wp->ctl.u_3C.b.rec_0        = D_80125278[wp->type];
     wp->ctl.u_3C.b.flag_6       = wp->ctl.random_6 & 1;
-    wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E = D_80098844[wp->kind_2]->life_8 * 16;
+    wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E = D_80098844[wp->id]->life_8 * 16;
     wp->data_78                                      = D_8012526C;
     if (wp->u_C.b.byte_C & 0x10)
     {
@@ -550,9 +550,9 @@ void func_80110F18(ST06_CRAB *wp)
             part = func_80031418();
             if (part != NULL)
             {
-                part->flags_0               = 1;
-                part->kind_2                = 0;
-                part->variant_3             = 1;
+                part->be_flag               = MOVE;
+                part->id                    = 0;
+                part->type                  = 1;
                 part->value_4               = 1;
                 *(uint32 *)&part->routine_0 = 0;
                 *(uint32 *)&part->u_C       = 0;
@@ -594,7 +594,7 @@ void func_801110D8(ST06_CRAB *wp)
             }
             if (ctl->value_A == 600)
             {
-                wp->flags_0 &= ~2;
+                wp->be_flag &= ~TRANS;
             }
             break;
         case 1:
@@ -603,11 +603,11 @@ void func_801110D8(ST06_CRAB *wp)
             Obj_pos_set(wp, 0xC0, 0, 0);
             if (wp->ctl.value_A == 0 || wp->ctl.value_A == 1400)
             {
-                wp->flags_0 &= ~2;
+                wp->be_flag &= ~TRANS;
             }
             if (ctl->value_A == 1000)
             {
-                wp->flags_0 |= 2;
+                wp->be_flag |= TRANS;
             }
             break;
         case 2:
@@ -616,7 +616,7 @@ void func_801110D8(ST06_CRAB *wp)
             Obj_pos_set(wp, 0xC0, 0, 0);
             if (wp->ctl.value_A == 1100)
             {
-                wp->flags_0 &= ~2;
+                wp->be_flag &= ~TRANS;
             }
             break;
     }
@@ -661,11 +661,11 @@ void func_80111264(ST06_CRAB *wp)
             side         = func_80030418(wp, pl, &size, &out);
             if (side & 1)
             {
-                wp->rotation.y = (sint16)(wp->rotation.y - 0x10) - ((wp->u_C.ub.byte_D << 24) >> 22);
+                wp->rotation.y = (sint16)(wp->rotation.y - 0x10) - ((wp->u_C.ub.work_1 << 24) >> 22);
             }
             else if (!(side & 2))
             {
-                wp->rotation.y = (sint16)(wp->rotation.y + 0x10) + ((wp->u_C.ub.byte_D << 24) >> 22);
+                wp->rotation.y = (sint16)(wp->rotation.y + 0x10) + ((wp->u_C.ub.work_1 << 24) >> 22);
             }
             wp->value_44.half[0] = 0x200;
             wp->rotation.y &= 0xFFF;

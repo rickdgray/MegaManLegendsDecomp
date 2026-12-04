@@ -95,7 +95,7 @@ void func_8010A044(STAGE_OBJ50 *wp)
             {
                 func_80042314(&Player_work);
                 pl->target_184 = NULL;
-                pl->flags_0 |= 2;
+                pl->be_flag |= TRANS;
                 wp->routine_0 = 1;
                 wp->routine_1 = 0;
             }

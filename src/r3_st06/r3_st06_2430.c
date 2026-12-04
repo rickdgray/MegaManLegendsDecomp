@@ -257,7 +257,7 @@ void func_80102B3C(STAGE_ROOM *wp)
                 wp->timer_C           = 0;
                 Player_work.routine_0 = 3;
                 Player_work.routine_1 = 0;
-                pl->flags_0 &= ~2;
+                pl->be_flag &= ~TRANS;
                 wp->reserved09[1] = 0;
                 Sce_camera_update();
                 Sce_event_update();
@@ -318,7 +318,7 @@ void func_80102D54(STAGE_ROOM *wp)
     STAGE_PL.value_442    = 0x800;
     STAGE_PL.value_444    = 0;
     STAGE_PL.value_448    = 0;
-    pl->flags_0 &= ~2;
+    pl->be_flag &= ~TRANS;
     STAGE_PL.flags_bd |= 0x10;
     Scene_obj_ent_open(D_801234AC);
     wp->reserved09[1] = 0x80;
@@ -365,7 +365,7 @@ void func_80102F5C(STAGE_ROOM *wp)
     if (wp->reserved09[1] & 1)
     {
         pl = &Player_work;
-        pl->flags_0 |= 2;
+        pl->be_flag |= TRANS;
         crab->position.x         = 0x200;
         crab->position.y         = -0x4B0;
         crab->position.z         = 0x800;
@@ -447,7 +447,7 @@ void func_801031C4(STAGE_ROOM *wp)
     if (wp->frame_10 == 0)
     {
         pl = &Player_work;
-        pl->flags_0 |= 2;
+        pl->be_flag |= TRANS;
         child                     = wp->child_24;
         child->position.x         = 0x200;
         child->position.y         = -0x708;

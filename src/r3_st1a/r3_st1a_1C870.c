@@ -17,9 +17,9 @@ void func_8011C870(ST1A_OBJ *wp)
             fp = (ST1A_FLASH *)Open_SHL_WORK();
             if (fp != NULL)
             {
-                fp->flags_0      = 1;
-                fp->kind_2       = 0x33;
-                fp->variant_3    = 0xFC;
+                fp->be_flag      = MOVE;
+                fp->id           = 0x33;
+                fp->type         = 0xFC;
                 fp->position.x   = 0xC8;
                 fp->position.y   = 0xC8;
                 fp->position.z   = 0xC8;
@@ -40,9 +40,9 @@ void func_8011C870(ST1A_OBJ *wp)
                 fx = func_80031618();
                 if (fx != NULL)
                 {
-                    fx->flags_0         = 5;
-                    fx->kind_2          = 0x80;
-                    fx->variant_3       = 2;
+                    fx->be_flag         = MOVE | MODEL;
+                    fx->id              = 0x80;
+                    fx->type            = 2;
                     fx->sprite.position = wp->part_180[i];
                     fx->sprite.position.x += (rand() & 0xFF) - 0x80;
                     fx->sprite.position.y += (rand() & 0xFF) - 0x80;
@@ -93,9 +93,9 @@ void func_8011CAB4(ST1A_OBJ *wp)
             slot = Open_SHL_WORK();
             if (slot != NULL)
             {
-                slot->flags_0      = 1;
-                slot->kind_2       = 0x33;
-                slot->variant_3    = 0xFC;
+                slot->be_flag      = MOVE;
+                slot->id           = 0x33;
+                slot->type         = 0xFC;
                 slot->position.y   = 0x10;
                 slot->position.z   = 0x10;
                 slot->position.pad = 0x500;
@@ -336,11 +336,11 @@ void func_8011CE4C(ST1A_OBJ *wp)
             fx = func_80031618();
             if (fx != NULL)
             {
-                fx->flags_0   = 5;
-                fx->kind_2    = 0x1D;
-                fx->timer_E   = 1;
-                fx->value_D   = 0;
-                fx->variant_3 = 0x22;
+                fx->be_flag = MOVE | MODEL;
+                fx->id      = 0x1D;
+                fx->timer_E = 1;
+                fx->value_D = 0;
+                fx->type    = 0x22;
                 if (STAGE_FRAME & 1)
                 {
                     fx->sprite.position = wp->part_180[11];
@@ -515,9 +515,9 @@ void func_8011D240(ST1A_OBJ *wp)
                 slot = Open_SHL_WORK();
                 if (slot != NULL)
                 {
-                    slot->flags_0         = 1;
-                    slot->kind_2          = 0x33;
-                    slot->variant_3       = 0xFF;
+                    slot->be_flag         = MOVE;
+                    slot->id              = 0x33;
+                    slot->type            = 0xFF;
                     slot->model_88        = wp->model_88;
                     slot->position_AC     = wp->part_180[15];
                     slot->position_AC.pad = 0xF;
@@ -641,12 +641,12 @@ void func_8011DA38(ST1A_OBJ *wp)
                 shot = (ST1A_DEBRIS *)Open_SHL_WORK();
                 if (shot != NULL)
                 {
-                    shot->flags_0   = 1;
-                    shot->kind_2    = 0x32;
-                    shot->variant_3 = 3;
-                    dir.x           = wp->part_180[11].x - wp->position.x;
-                    dir.y           = 0;
-                    dir.z           = wp->part_180[11].z - wp->position.z;
+                    shot->be_flag = MOVE;
+                    shot->id      = 0x32;
+                    shot->type    = 3;
+                    dir.x         = wp->part_180[11].x - wp->position.x;
+                    dir.y         = 0;
+                    dir.z         = wp->part_180[11].z - wp->position.z;
                     VectorNormalS(&dir, &shot->velocity);
                     shot->position   = wp->part_180[11];
                     shot->position.y = -2;
@@ -714,9 +714,9 @@ void func_8011DCD8(ST1A_OBJ *wp)
             if (sight != NULL)
             {
                 aim->sight_D8    = sight;
-                sight->flags_0   = 1;
-                sight->kind_2    = 0x33;
-                sight->variant_3 = 1;
+                sight->be_flag   = MOVE;
+                sight->id        = 0x33;
+                sight->type      = 1;
                 sight->target_B8 = &STAGE_PL.value_3A8;
                 sight->owner_D4  = wp;
             }
@@ -785,12 +785,12 @@ void func_8011DE9C(ST1A_OBJ *wp)
             aim->fx_D0 = func_80031618();
             if (aim->fx_D0 != NULL)
             {
-                aim->fx_D0->flags_0           = 5;
-                aim->fx_D0->kind_2            = 0x1D;
+                aim->fx_D0->be_flag           = MOVE | MODEL;
+                aim->fx_D0->id                = 0x1D;
                 aim->fx_D0->value_D           = 0x80;
                 aim->fx_D0->timer_E           = 1;
                 aim->fx_D0->value_F           = 1;
-                aim->fx_D0->variant_3         = 3;
+                aim->fx_D0->type              = 3;
                 aim->fx_D0->sprite.position.x = (wp->part_180[11].x + wp->part_180[15].x) >> 1;
                 aim->fx_D0->sprite.position.y = (wp->part_180[11].y + wp->part_180[15].y) >> 1;
                 aim->fx_D0->sprite.position.z = (wp->part_180[11].z + wp->part_180[15].z) >> 1;
@@ -811,11 +811,11 @@ void func_8011DE9C(ST1A_OBJ *wp)
                 fx = func_80031618();
                 if (fx != NULL)
                 {
-                    fx->flags_0           = 5;
-                    fx->kind_2            = 0x1D;
+                    fx->be_flag           = MOVE | MODEL;
+                    fx->id                = 0x1D;
                     fx->value_D           = 3;
                     fx->timer_E           = 1;
-                    fx->variant_3         = 0x22;
+                    fx->type              = 0x22;
                     fx->sprite.position.x = wp->position.x + ((D_800BBCF8[i] << 16) >> 20);
                     fx->sprite.position.y = -0x1F - (rand() & 0x3F);
                     fx->sprite.position.z = wp->position.z + ((D_800BAEB0[i] << 16) >> 20);
@@ -827,9 +827,9 @@ void func_8011DE9C(ST1A_OBJ *wp)
                 fx = func_80031618();
                 if (fx != NULL)
                 {
-                    fx->flags_0           = 5;
-                    fx->kind_2            = 0x80;
-                    fx->variant_3         = 6;
+                    fx->be_flag           = MOVE | MODEL;
+                    fx->id                = 0x80;
+                    fx->type              = 6;
                     fx->value_F           = 3;
                     fx->sprite.position   = wp->position;
                     fx->sprite.position.y = -1;
@@ -843,9 +843,9 @@ void func_8011DE9C(ST1A_OBJ *wp)
                     slot = Open_SHL_WORK();
                     if (slot != NULL)
                     {
-                        slot->flags_0      = 1;
-                        slot->kind_2       = 0x33;
-                        slot->variant_3    = 0xFC;
+                        slot->be_flag      = MOVE;
+                        slot->id           = 0x33;
+                        slot->type         = 0xFC;
                         slot->position.x   = 0xFF;
                         slot->position.y   = 0x10;
                         slot->position.z   = 0x10;
@@ -859,9 +859,9 @@ void func_8011DE9C(ST1A_OBJ *wp)
                     fx = func_80031618();
                     if (fx != NULL)
                     {
-                        fx->flags_0           = 5;
-                        fx->kind_2            = 0x80;
-                        fx->variant_3         = 6;
+                        fx->be_flag           = MOVE | MODEL;
+                        fx->id                = 0x80;
+                        fx->type              = 6;
                         fx->value_F           = 3;
                         fx->sprite.position   = wp->position;
                         fx->sprite.position.y = -1;
@@ -880,10 +880,10 @@ void func_8011DE9C(ST1A_OBJ *wp)
                     slot = Open_SHL_WORK();
                     if (slot != NULL)
                     {
-                        slot->flags_0   = 1;
-                        slot->kind_2    = 0x32;
-                        slot->variant_3 = 0;
-                        slot->position  = aim->fx_D0->sprite.position;
+                        slot->be_flag  = MOVE;
+                        slot->id       = 0x32;
+                        slot->type     = 0;
+                        slot->position = aim->fx_D0->sprite.position;
                     }
                 }
             }
@@ -895,9 +895,9 @@ void func_8011DE9C(ST1A_OBJ *wp)
                 slot = Open_SHL_WORK();
                 if (slot != NULL)
                 {
-                    slot->flags_0      = 1;
-                    slot->kind_2       = 0x33;
-                    slot->variant_3    = 0xFC;
+                    slot->be_flag      = MOVE;
+                    slot->id           = 0x33;
+                    slot->type         = 0xFC;
                     slot->position.y   = 0x10;
                     slot->position.z   = 0x10;
                     slot->position.pad = 0x3E8;
@@ -1143,7 +1143,7 @@ void func_8011EAFC(ST1A_OBJ *wp, sint32 arg)
         v.x += wp->part_180[D_80132F90[i].part_7].x;
         v.y += wp->part_180[D_80132F90[i].part_7].y;
         v.z += wp->part_180[D_80132F90[i].part_7].z;
-        func_800341BC(&v, D_80132F90[i].radius_6, 0, 0x8000, wp->value_1, &hits->hit_8[i], D_80133020[hits->kind_E0][arg], 0, 0);
+        func_800341BC(&v, D_80132F90[i].radius_6, 0, 0x8000, wp->work_id, &hits->hit_8[i], D_80133020[hits->kind_E0][arg], 0, 0);
     }
     for (i = 8; i < 18; i++)
     {
@@ -1151,7 +1151,7 @@ void func_8011EAFC(ST1A_OBJ *wp, sint32 arg)
         v.x += wp->part_180[D_80132F90[i].part_7].x;
         v.y += wp->part_180[D_80132F90[i].part_7].y;
         v.z += wp->part_180[D_80132F90[i].part_7].z;
-        func_800341BC(&v, D_80132F90[i].radius_6, 0, 0x8000, wp->value_1, &hits->hit_8[i], D_80133040[hits->kind_E0][arg], 0, 0x80);
+        func_800341BC(&v, D_80132F90[i].radius_6, 0, 0x8000, wp->work_id, &hits->hit_8[i], D_80133040[hits->kind_E0][arg], 0, 0x80);
     }
 }
 
@@ -1386,10 +1386,10 @@ void func_8011F208(void)
     slot = Open_SHL_WORK();
     if (slot != NULL)
     {
-        slot->flags_0   = 1;
-        slot->kind_2    = 0x32;
-        slot->variant_3 = 1;
-        slot->position  = Player_work.position;
+        slot->be_flag  = MOVE;
+        slot->id       = 0x32;
+        slot->type     = 1;
+        slot->position = Player_work.position;
         slot->position.y -= 0x3E8;
     }
 }
@@ -1401,15 +1401,15 @@ STAGE_OBJ *func_8011F27C(void)
     op = func_80031498();
     if (op != NULL)
     {
-        op->flags_0    = 1;
-        op->kind_2     = 0x16;
+        op->be_flag    = MOVE;
+        op->id         = 0x16;
         op->position.y = -0x33;
         op->position.z = 0x400;
         op->position.x = 0;
         op->value_4    = 0;
         op->rotation.x = op->rotation.y = op->rotation.z = 0;
         op->value_44.half[0] = op->value_44.half[1] = op->value_48.half[0] = 0;
-        op->flags_6 |= 0x20;
+        op->flags |= 0x20;
         op->position_fixed.v.x  = op->position.x << 16;
         op->position_fixed.v.y  = op->position.y << 16;
         op->position_fixed.v.z  = op->position.z << 16;
@@ -1417,7 +1417,7 @@ STAGE_OBJ *func_8011F27C(void)
         op->position_fixed_prev = op->position_fixed.v;
         op->rotation_prev       = op->rotation;
         func_8005D7C0();
-        op->life_prev_B2 = op->life_max_B0 = op->life_6E = D_8009884C[op->kind_2]->life_8 << 8;
+        op->life_prev_B2 = op->life_max_B0 = op->life_6E = D_8009884C[op->id]->life_8 << 8;
         func_8005D620(op, 0, 0, 0x81, 0x806468);
         func_8005D4D4();
         return op;
@@ -1430,7 +1430,7 @@ void func_8011F3E0(ST1A_OBJ *wp)
     switch (wp->routine_0)
     {
         case 0:
-            wp->flags_0 |= 2;
+            wp->be_flag |= TRANS;
             Model_work_init(wp, NULL);
             wp->value_44.value = 0;
             wp->value_48.value = 0;
@@ -1438,10 +1438,10 @@ void func_8011F3E0(ST1A_OBJ *wp)
             wp->scale.words[1] = 0x42100200;
             wp->value_78       = 0;
             func_800322A8(wp, 0x14, 0);
-            wp->u_C.b.byte_C = 0;
-            wp->u_C.b.byte_D = 0;
-            wp->u_E.b.byte_E = 0;
-            wp->u_E.b.byte_F = 0;
+            wp->u_C.b.work_0 = 0;
+            wp->u_C.b.work_1 = 0;
+            wp->u_E.b.work_2 = 0;
+            wp->u_E.b.work_3 = 0;
             wp->routine_0++;
             break;
         case 1:
@@ -1449,14 +1449,14 @@ void func_8011F3E0(ST1A_OBJ *wp)
             {
                 Obj_pos_set(wp, wp->value_44.half[0], 0, 0);
             }
-            if (wp->u_C.b.byte_C == 0)
+            if (wp->u_C.b.work_0 == 0)
             {
                 func_80032488(wp);
             }
             else
             {
-                func_800322A8(wp, wp->u_C.b.byte_D, 0);
-                wp->u_C.b.byte_C = 0;
+                func_800322A8(wp, wp->u_C.b.work_1, 0);
+                wp->u_C.b.work_0 = 0;
             }
             break;
     }

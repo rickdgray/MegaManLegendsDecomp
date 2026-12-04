@@ -202,8 +202,8 @@ void func_80100984(STAGE_ROOM *wp)
         obj = func_80031734();
         if (obj != NULL)
         {
-            obj->flags_0 = 1;
-            obj->kind_2  = 0x33;
+            obj->be_flag = MOVE;
+            obj->id      = 0x33;
         }
         wp->routine_4 = 0xFF;
     }
@@ -610,8 +610,8 @@ void func_80101604(STAGE_ROOM *wp)
         obj = func_80031418();
         if (obj != NULL)
         {
-            obj->flags_0   = 1;
-            obj->kind_2    = 8;
+            obj->be_flag   = MOVE;
+            obj->id        = 8;
             obj->routine_0 = 2;
         }
     }
@@ -642,23 +642,23 @@ void func_80101798(void)
         obj = func_80031418();
         if (obj != NULL)
         {
-            obj->flags_0   = 1;
-            obj->kind_2    = 8;
-            obj->variant_3 = i;
+            obj->be_flag = MOVE;
+            obj->id      = 8;
+            obj->type    = i;
         }
     }
     shot = Open_SHL_WORK();
     if (shot != NULL)
     {
-        shot->flags_0 = 1;
-        shot->kind_2  = 0x21;
+        shot->be_flag = MOVE;
+        shot->id      = 0x21;
     }
     item = func_80031734();
     if (item != NULL)
     {
-        item->flags_0   = 1;
-        item->kind_2    = 0x1F;
-        item->variant_3 = 1;
+        item->be_flag = MOVE;
+        item->id      = 0x1F;
+        item->type    = 1;
     }
     func_80101478(0, -1, -0xE0, 0x800);
 }

@@ -84,7 +84,7 @@ void func_801140FC(STAGE_ACTOR *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
     D_80125464[wp->routine_0](wp);
-    if (wp->flags_0 & 2)
+    if (wp->be_flag & TRANS)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
     }
@@ -103,7 +103,7 @@ void func_801141EC(ST06_ACTOR *wp)
     STCOM_FIXED_VECTOR unused; // retail's frame has room for it
 
     wp->turn_64 = 0x80;
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     Model_work_init(wp, NULL);
     wp->scale.words[0]        = 0x2000200;
     wp->scale.words[1]        = 0x200;

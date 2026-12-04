@@ -7,7 +7,7 @@ void func_80115F34(STAGE_OBJ *wp)
 
     face = &wp->u_4E0.face16;
     D_801255A0[wp->routine_1](wp);
-    if (wp->u_C.b.byte_D == 0)
+    if (wp->u_C.b.work_1 == 0)
     {
         func_80032488(wp);
     }
@@ -19,14 +19,14 @@ void func_80115FA8(STAGE_OBJ *wp)
     wp->rotation.x = 0;
     wp->rotation.z = 0;
     wp->position.z = -0x32;
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     Model_work_init(wp, NULL);
     func_800322A8(wp, 1, 0);
     func_80116A8C(wp, &wp->u_4E0.face16, 0);
     wp->scale.words[0] = 0x02000200;
     wp->scale.words[1] = 0x42100200;
     wp->routine_1      = 1;
-    wp->u_C.b.byte_D++;
+    wp->u_C.b.work_1++;
     wp->routine_2++;
 }
 
@@ -111,7 +111,7 @@ void func_80116294(STAGE_OBJ *wp)
     {
         func_800322A8(wp, 4, 0);
         func_80116A8C(wp, face, 8);
-        wp->u_C.b.byte_D++;
+        wp->u_C.b.work_1++;
         wp->routine_2++;
     }
 }
@@ -210,7 +210,7 @@ void func_80116570(STAGE_OBJ *wp)
     }
     if (STAGE_SCENE_PTR->value_10 == 0x4B)
     {
-        wp->u_C.b.byte_D++;
+        wp->u_C.b.work_1++;
     }
     if (STAGE_SCENE_PTR->value_10 == 0x5C)
     {
@@ -344,7 +344,7 @@ void func_80116994(STAGE_OBJ *wp)
     }
     if (STAGE_SCENE_PTR->value_10 == 0x23A)
     {
-        wp->u_C.b.byte_D++;
+        wp->u_C.b.work_1++;
     }
     if (STAGE_SCENE_PTR->value_10 == 0x258)
     {
@@ -431,7 +431,7 @@ void func_80116C20(STAGE_OBJ *wp)
 
 void func_80116D28(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST06_FLOAT *fl)
 {
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     func_8002F9EC(wp, 0);
     wp->scale.words[0] = 0x2000200;
     wp->scale.words[1] = 0x200;
@@ -560,7 +560,7 @@ void func_80117160(ST06_CRAB *wp)
 {
     sint16 life;
 
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     Model_work_init(wp, NULL);
     wp->scale.words[0] = 0x2000200;
     wp->scale.words[1] = 0x200;
@@ -587,7 +587,7 @@ void func_80117160(ST06_CRAB *wp)
     wp->body.timer_82         = 0;
     wp->body.value_88         = 0;
     wp->body.area_8C          = Map_cell_get(&D_801258B8);
-    life                      = D_8009884C[wp->kind_2]->life_8 << 5;
+    life                      = D_8009884C[wp->id]->life_8 << 5;
     wp->data_78               = D_801258AC;
     wp->routine_0             = 1;
     wp->value_10              = 0;

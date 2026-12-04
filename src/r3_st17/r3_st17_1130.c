@@ -10,7 +10,7 @@ void func_80101130(STAGE_OBJ *wp)
     switch (wp->routine_0)
     {
         case 0:
-            wp->flags_0 |= 2;
+            wp->be_flag |= TRANS;
             func_8002F9EC(wp, 0);
             wp->scale.words[0]          = 0x2000200;
             wp->scale.words[1]          = 0x200;
@@ -29,16 +29,16 @@ void func_80101130(STAGE_OBJ *wp)
             func_80032488(wp);
             break;
         case 3:
-            if (wp->u_C.b.byte_C < 0x40)
+            if (wp->u_C.b.work_0 < 0x40)
             {
                 wp->rotation.z += 3;
-                wp->u_C.b.byte_C++;
+                wp->u_C.b.work_0++;
             }
-            if (wp->u_C.b.byte_D < 0x3C)
+            if (wp->u_C.b.work_1 < 0x3C)
             {
                 wp->value_44.words.fraction -= 8;
                 wp->value_48.words.fraction += 0x10;
-                wp->u_C.b.byte_D++;
+                wp->u_C.b.work_1++;
             }
             Obj_pos_set(wp, (sint16)wp->value_44.words.fraction, 0, (sint16)wp->value_48.words.fraction);
             // fall through
@@ -60,7 +60,7 @@ void func_8010130C(STAGE_OBJ *wp)
     switch (wp->routine_0)
     {
         case 0:
-            wp->flags_0 |= 2;
+            wp->be_flag |= TRANS;
             func_8002F9EC(wp, 0);
             wp->scale.words[0]   = 0x02000200;
             wp->scale.words[1]   = 0x200;
@@ -69,8 +69,8 @@ void func_8010130C(STAGE_OBJ *wp)
             wp->value_44.half[0] = 0;
             wp->value_44.half[1] = 0;
             wp->value_48.half[0] = 0;
-            wp->u_C.b.byte_C     = 0;
-            wp->u_C.b.byte_D     = 0;
+            wp->u_C.b.work_0     = 0;
+            wp->u_C.b.work_1     = 0;
             func_800322A8(wp, 0, 0);
             wp->routine_0++;
             break;
@@ -103,7 +103,7 @@ void func_80101534(STAGE_OBJ *wp)
 {
     sint32 mode;
 
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     mode = 0;
     switch (Scene_work.u_8.byte[0])
     {
@@ -127,7 +127,7 @@ void func_80101534(STAGE_OBJ *wp)
     wp->position.x = 0;
     wp->position.z = 0;
     wp->routine_1  = mode + 1;
-    func_8002F9EC(wp, (sint32)&wp->variant_3);
+    func_8002F9EC(wp, (sint32)&wp->type);
     wp->scale.words[0] = 0x02000200;
     wp->scale.words[1] = 0x200;
     wp->scale.v.pad    = 0x4210;
@@ -137,7 +137,7 @@ void func_80101534(STAGE_OBJ *wp)
 void func_80101630(STAGE_OBJ *wp)
 {
     wp->position.y += D_800BBCF8[ST17_FRAME & 0x3F] >> 10;
-    if (wp->u_C.b.byte_C != 0)
+    if (wp->u_C.b.work_0 != 0)
     {
         wp->rotation.z -= D_800BBCF8[Scene_work.value_10 & 0x3F] >> 10;
     }
@@ -152,17 +152,17 @@ void func_801016B4(STAGE_OBJ *wp)
         case 0xA:
         case 0x28:
         case 0x46:
-            wp->u_C.b.byte_C++;
+            wp->u_C.b.work_0++;
             break;
         case 0x19:
         case 0x3C:
         case 0x5A:
-            wp->u_C.b.byte_C = 0;
+            wp->u_C.b.work_0 = 0;
             break;
     }
     frame = ST17_FRAME;
     wp->position.y += D_800BBCF8[frame & 0x3F] >> 10;
-    if (wp->u_C.b.byte_C != 0)
+    if (wp->u_C.b.work_0 != 0)
     {
         wp->rotation.z += D_8011AF0C[frame & 3];
     }
@@ -255,11 +255,11 @@ void func_80101990(STAGE_OBJ *wp)
         ep = func_80031618();
         if (ep != NULL)
         {
-            ep->flags_0   = 1;
-            ep->kind_2    = 0x1A;
-            ep->variant_3 = 1;
-            ep->value_C   = wp->value_1;
-            ep->timer_D   = i;
+            ep->be_flag = MOVE;
+            ep->id      = 0x1A;
+            ep->type    = 1;
+            ep->work_0  = wp->work_id;
+            ep->timer_D = i;
         }
     }
 }

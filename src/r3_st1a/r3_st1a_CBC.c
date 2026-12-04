@@ -176,7 +176,7 @@ void func_801010E8(STAGE_ROOM *wp)
                 STAGE_PL.value_448   = 0;
                 STAGE_PL.value_168   = 0;
                 STAGE_PL.value_169   = 0;
-                pl->flags_0 |= 2;
+                pl->be_flag |= TRANS;
                 STAGE_PL.flags_bd |= 0x10;
                 func_8003697C();
                 D_800A395C = 1;
@@ -262,7 +262,7 @@ void func_80101464(STAGE_ROOM *wp)
     if (wp->frame_10 == 0)
     {
         pl = &Player_work;
-        pl->flags_0 &= ~2;
+        pl->be_flag &= ~TRANS;
     }
 }
 
@@ -286,14 +286,14 @@ void func_801014A4(ST1A_ROOM *wp)
             fx = func_80031618();
             if (fx != NULL)
             {
-                fx->flags_0   = 1;
-                fx->kind_2    = 0x1C;
-                fx->variant_3 = 1;
-                fx->value_C   = 0;
-                fx->value_D   = i;
+                fx->be_flag = MOVE;
+                fx->id      = 0x1C;
+                fx->type    = 1;
+                fx->value_C = 0;
+                fx->value_D = i;
             }
         }
-        wp->child[3]->flags_0 &= ~2;
+        wp->child[3]->be_flag &= ~TRANS;
         for (i = 0xB; i < 0xE; i++)
         {
             Scene_obj_ent_open(&D_8012E958[i]);
@@ -309,7 +309,7 @@ void func_8010158C(ST1A_ROOM *wp)
     {
         for (i = 4; i < 10; i++)
         {
-            wp->child[i]->flags_0 &= ~2;
+            wp->child[i]->be_flag &= ~TRANS;
         }
     }
 }
@@ -371,9 +371,9 @@ void func_8010160C(ST1A_ROOM_LIFT *wp)
             }
             break;
         case 2:
-            wp->slot_28->flags_0 &= ~2;
-            wp->slot_2C->flags_0 &= ~2;
-            wp->slot_4C->flags_0 &= ~2;
+            wp->slot_28->be_flag &= ~TRANS;
+            wp->slot_2C->be_flag &= ~TRANS;
+            wp->slot_4C->be_flag &= ~TRANS;
             STAGE_CELL_TBL[D_801396F4].pos.y = D_801396F8;
             Stage_idx_model_set(D_801396F4, 0x31500);
             wp->routine_6++;
@@ -483,31 +483,31 @@ void func_80101954(ST1A_ROOM *wp)
             ep  = func_80031618();
             if (ep != NULL)
             {
-                ep->flags_0   = 1;
-                ep->kind_2    = 0x1C;
-                ep->variant_3 = 3;
-                ep->value_C   = obj->value_1;
-                ep->value_D   = 0;
+                ep->be_flag = MOVE;
+                ep->id      = 0x1C;
+                ep->type    = 3;
+                ep->value_C = obj->work_id;
+                ep->value_D = 0;
             }
             ep = func_80031618();
             if (ep != NULL)
             {
-                ep->flags_0   = 1;
-                ep->kind_2    = 0x1C;
-                ep->variant_3 = 4;
-                ep->value_C   = obj->value_1;
-                ep->value_D   = i;
-                ep->timer_E   = 0;
+                ep->be_flag = MOVE;
+                ep->id      = 0x1C;
+                ep->type    = 4;
+                ep->value_C = obj->work_id;
+                ep->value_D = i;
+                ep->timer_E = 0;
             }
             ep = func_80031618();
             if (ep != NULL)
             {
-                ep->flags_0   = 1;
-                ep->kind_2    = 0x1C;
-                ep->variant_3 = 4;
-                ep->value_C   = obj->value_1;
-                ep->value_D   = i;
-                ep->timer_E   = 1;
+                ep->be_flag = MOVE;
+                ep->id      = 0x1C;
+                ep->type    = 4;
+                ep->value_C = obj->work_id;
+                ep->value_D = i;
+                ep->timer_E = 1;
             }
         }
     }
@@ -535,12 +535,12 @@ void func_80101AC0(STAGE_ROOM *wp)
         ep = func_80031618();
         if (ep != NULL)
         {
-            child         = wp->child_24;
-            ep->flags_0   = 1;
-            ep->kind_2    = 0x1C;
-            ep->variant_3 = 2;
-            ep->value_C   = child->value_1;
-            ep->value_D   = 0;
+            child       = wp->child_24;
+            ep->be_flag = MOVE;
+            ep->id      = 0x1C;
+            ep->type    = 2;
+            ep->value_C = child->work_id;
+            ep->value_D = 0;
         }
     }
     func_801022DC(wp, 0);
@@ -566,12 +566,12 @@ void func_80101B78(STAGE_ROOM *wp)
         ep = func_80031618();
         if (ep != NULL)
         {
-            child         = wp->child_24;
-            ep->flags_0   = 1;
-            ep->kind_2    = 0x1C;
-            ep->variant_3 = 2;
-            ep->value_C   = child->value_1;
-            ep->value_D   = 1;
+            child       = wp->child_24;
+            ep->be_flag = MOVE;
+            ep->id      = 0x1C;
+            ep->type    = 2;
+            ep->value_C = child->work_id;
+            ep->value_D = 1;
         }
     }
     func_801022DC(wp, 0);
@@ -693,31 +693,31 @@ void func_80101E54(ST1A_ROOM *wp)
             ep  = func_80031618();
             if (ep != NULL)
             {
-                ep->flags_0   = 1;
-                ep->kind_2    = 0x1C;
-                ep->variant_3 = 3;
-                ep->value_C   = obj->value_1;
-                ep->value_D   = 0;
+                ep->be_flag = MOVE;
+                ep->id      = 0x1C;
+                ep->type    = 3;
+                ep->value_C = obj->work_id;
+                ep->value_D = 0;
             }
             ep = func_80031618();
             if (ep != NULL)
             {
-                ep->flags_0   = 1;
-                ep->kind_2    = 0x1C;
-                ep->variant_3 = 4;
-                ep->value_C   = obj->value_1;
-                ep->value_D   = i;
-                ep->timer_E   = 0;
+                ep->be_flag = MOVE;
+                ep->id      = 0x1C;
+                ep->type    = 4;
+                ep->value_C = obj->work_id;
+                ep->value_D = i;
+                ep->timer_E = 0;
             }
             ep = func_80031618();
             if (ep != NULL)
             {
-                ep->flags_0   = 1;
-                ep->kind_2    = 0x1C;
-                ep->variant_3 = 4;
-                ep->value_C   = obj->value_1;
-                ep->value_D   = i;
-                ep->timer_E   = 1;
+                ep->be_flag = MOVE;
+                ep->id      = 0x1C;
+                ep->type    = 4;
+                ep->value_C = obj->work_id;
+                ep->value_D = i;
+                ep->timer_E = 1;
             }
         }
         child                     = wp->child[1];
@@ -810,7 +810,7 @@ void func_801020C4(ST1A_ROOM *wp)
         obj->rotation.y         = 0x800;
         for (i = 3; i < 7; i++)
         {
-            wp->child[i]->flags_0 &= ~2;
+            wp->child[i]->be_flag &= ~TRANS;
         }
     }
 }
@@ -1014,10 +1014,10 @@ void func_8010282C(ST1A_ROOM_FX *wp, uint8 variant)
     ep = (STAGE_FX *)func_80031618();
     if (ep != NULL)
     {
-        ep->flags_0   = 1;
-        ep->kind_2    = 0x20;
-        ep->variant_3 = variant;
-        ep->flags_6 |= 0x20;
+        ep->be_flag = MOVE;
+        ep->id      = 0x20;
+        ep->type    = variant;
+        ep->flags |= 0x20;
         wp->fx_A0 = ep;
     }
 }
@@ -1117,12 +1117,12 @@ void func_80102A9C(STAGE_ROOM *wp)
                 obj = func_80031734();
                 if (obj != NULL)
                 {
-                    obj->kind_2    = 0x37;
-                    obj->variant_3 = i + 4;
-                    obj->pos_38.x  = i * 0x400 - 0x200;
-                    obj->pos_38.y  = -0xC0;
-                    obj->pos_38.z  = -0x300;
-                    obj->flags_0 |= 1;
+                    obj->id       = 0x37;
+                    obj->type     = i + 4;
+                    obj->pos_38.x = i * 0x400 - 0x200;
+                    obj->pos_38.y = -0xC0;
+                    obj->pos_38.z = -0x300;
+                    obj->be_flag |= MOVE;
                 }
             }
             pl->routine_0 = 3;
@@ -1136,7 +1136,7 @@ void func_80102A9C(STAGE_ROOM *wp)
             pl->value_444 = 0;
             pl->value_76  = 0;
             pl->value_74  = 0;
-            pl->flags_0 |= 3;
+            pl->be_flag |= MOVE | TRANS;
             pl->flags_bd |= 0x10;
             pl->fixed_428.x = pl->pos_438.x << 16;
             pl->fixed_428.y = pl->pos_438.y << 16;
@@ -1196,8 +1196,8 @@ void func_80102CC8(ST1A_ROOM_FX *wp)
         func_8010282C(wp, 0);
         obj             = Scene_obj_ent_open(&D_8012F7B8);
         obj->rotation.z = 0x140;
-        wp->child_24->flags_0 &= ~2;
-        STAGE_PL_OBJ->flags_0 &= ~2;
+        wp->child_24->be_flag &= ~TRANS;
+        STAGE_PL_OBJ->be_flag &= ~TRANS;
     }
     else if (wp->frame_10 < 0x168)
     {
@@ -1246,7 +1246,7 @@ void func_80102E8C(ST1A_ROOM_FX *wp)
         func_8010282C(wp, 2);
         wp->child_28->rotation.y = 0x800;
         obj                      = Scene_obj_ent_open(&D_8012F7CC);
-        obj->u_C.b.byte_C        = wp->child_28->value_1;
+        obj->u_C.b.work_0        = wp->child_28->work_id;
         obj->value_48.value      = 0;
     }
     else
@@ -1358,7 +1358,7 @@ void func_801031C8(STAGE_ROOM *wp)
             func_80031824(wp->child_38);
             func_80031824(wp->child_3C);
             func_80102590(0xF);
-            wp->child_24->flags_0 |= 2;
+            wp->child_24->be_flag |= TRANS;
             wp->child_24->routine_1  = 0;
             wp->child_24->position.y = -0x15;
             Fade_start(2);
@@ -1389,7 +1389,7 @@ void func_80103330(STAGE_ROOM *wp)
     switch (wp->frame_10)
     {
         case 0:
-            pl->flags_0 |= 2;
+            pl->be_flag |= TRANS;
             func_80102470(2);
             func_80102438(2);
             wp->child_24->routine_1 = 0;
@@ -1437,7 +1437,7 @@ void func_80103448(STAGE_ROOM *wp)
     {
         case 0:
             Sound_call(0x2E, 1, 0);
-            pl->flags_0 &= ~2;
+            pl->be_flag &= ~TRANS;
             Obj_work_flag_change(0x17E, 0x80);
             func_8001E6C0(0, 0, 0);
             func_80102590(2);
@@ -1571,7 +1571,7 @@ void func_801036F4(STAGE_ROOM *wp)
             }
             break;
         case 3:
-            pl->flags_0 |= 3;
+            pl->be_flag |= MOVE | TRANS;
             if (!(D_801396FC & 2))
             {
                 Obj_work_flag_change(0x17E, 0x80);

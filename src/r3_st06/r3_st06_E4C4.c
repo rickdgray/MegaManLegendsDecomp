@@ -21,8 +21,8 @@ void func_8010E4C4(ST06_ACTOR *wp)
                 if ((Moji_flag & 0xFF) == 1)
                 {
                     MojiTaskExec2(0, 0x63);
-                    wp->value_E   = 8;
-                    wp->value_D   = 1;
+                    wp->work_2    = 8;
+                    wp->work_1    = 1;
                     wp->routine_1 = 0xFF;
                 }
                 else if ((Moji_flag & 0xFF) == 0)
@@ -30,15 +30,15 @@ void func_8010E4C4(ST06_ACTOR *wp)
                     if (Money_check(-1) == -1)
                     {
                         MojiTaskExec2(0, 0x68);
-                        wp->value_E   = 8;
-                        wp->value_D   = 1;
+                        wp->work_2    = 8;
+                        wp->work_1    = 1;
                         wp->routine_1 = 0xFF;
                     }
                     else
                     {
                         MojiTaskExec2(0, 0x58);
-                        wp->value_E   = 8;
-                        wp->value_D   = 1;
+                        wp->work_2    = 8;
+                        wp->work_1    = 1;
                         wp->routine_1 = 1;
                     }
                 }
@@ -46,8 +46,8 @@ void func_8010E4C4(ST06_ACTOR *wp)
                 {
                     func_8005C224(0x5DC);
                     MojiTaskExec2(0, 0x67);
-                    wp->value_E   = 8;
-                    wp->value_D   = 1;
+                    wp->work_2    = 8;
+                    wp->work_1    = 1;
                     wp->routine_1 = 9;
                 }
             }
@@ -80,8 +80,8 @@ void func_8010E4C4(ST06_ACTOR *wp)
                         return;
                 }
                 MojiTaskExec2(0, (Moji_flag & 0xFF) + 0x6C);
-                wp->value_E = 8;
-                wp->value_D = 1;
+                wp->work_2 = 8;
+                wp->work_1 = 1;
                 wp->routine_1 += 1 + Moji_flag;
             }
             break;
@@ -98,8 +98,8 @@ void func_8010E4C4(ST06_ACTOR *wp)
                     MojiTaskExec2(0, 0x73);
                 }
                 wp->routine_1 = 0xFF;
-                wp->value_E   = 8;
-                wp->value_D   = 1;
+                wp->work_2    = 8;
+                wp->work_1    = 1;
             }
             break;
         case 3:
@@ -115,8 +115,8 @@ void func_8010E4C4(ST06_ACTOR *wp)
                     MojiTaskExec2(0, 0x73);
                 }
                 wp->routine_1 = 0xFF;
-                wp->value_E   = 8;
-                wp->value_D   = 1;
+                wp->work_2    = 8;
+                wp->work_1    = 1;
             }
             break;
         case 4:
@@ -132,8 +132,8 @@ void func_8010E4C4(ST06_ACTOR *wp)
                     MojiTaskExec2(0, 0x73);
                 }
                 wp->routine_1 = 0xFF;
-                wp->value_E   = 8;
-                wp->value_D   = 1;
+                wp->work_2    = 8;
+                wp->work_1    = 1;
             }
             break;
         case 5:
@@ -149,8 +149,8 @@ void func_8010E4C4(ST06_ACTOR *wp)
                     MojiTaskExec2(0, 0x73);
                 }
                 wp->routine_1 = 0xFF;
-                wp->value_E   = 8;
-                wp->value_D   = 1;
+                wp->work_2    = 8;
+                wp->work_1    = 1;
             }
             break;
         case 6:
@@ -166,8 +166,8 @@ void func_8010E4C4(ST06_ACTOR *wp)
                     MojiTaskExec2(0, 0x73);
                 }
                 wp->routine_1 = 0xFF;
-                wp->value_E   = 8;
-                wp->value_D   = 1;
+                wp->work_2    = 8;
+                wp->work_1    = 1;
             }
             break;
         case 7:
@@ -183,8 +183,8 @@ void func_8010E4C4(ST06_ACTOR *wp)
                     MojiTaskExec2(0, 0x73);
                 }
                 wp->routine_1 = 0xFF;
-                wp->value_E   = 8;
-                wp->value_D   = 1;
+                wp->work_2    = 8;
+                wp->work_1    = 1;
             }
             break;
         case 8:
@@ -194,21 +194,21 @@ void func_8010E4C4(ST06_ACTOR *wp)
                 {
                     case 0:
                         MojiTaskExec2(0, 0x62);
-                        wp->value_E   = 8;
-                        wp->value_D   = 1;
+                        wp->work_2    = 8;
+                        wp->work_1    = 1;
                         wp->routine_1 = 0xFF;
                         break;
                     case 1:
                         MojiTaskExec2(0, 0x63);
-                        wp->value_E   = 8;
-                        wp->value_D   = 1;
+                        wp->work_2    = 8;
+                        wp->work_1    = 1;
                         wp->routine_1 = 0xFF;
                         break;
                     case 2:
                         func_8005C224(0x5DC);
                         MojiTaskExec2(0, 0x67);
-                        wp->value_E   = 8;
-                        wp->value_D   = 1;
+                        wp->work_2    = 8;
+                        wp->work_1    = 1;
                         wp->routine_1 = 9;
                         break;
                 }
@@ -220,22 +220,22 @@ void func_8010E4C4(ST06_ACTOR *wp)
                 if (Moji_flag & 0xFF)
                 {
                     MojiTaskExec2(0, 0x6A);
-                    wp->value_E   = 8;
-                    wp->value_D   = 1;
+                    wp->work_2    = 8;
+                    wp->work_1    = 1;
                     wp->routine_1 = 0xFF;
                 }
                 else if (Money_check(-0x5DC) == -1)
                 {
                     MojiTaskExec2(0, 0x68);
-                    wp->value_E   = 8;
-                    wp->value_D   = 1;
+                    wp->work_2    = 8;
+                    wp->work_1    = 1;
                     wp->routine_1 = 0xFF;
                 }
                 else
                 {
                     MojiTaskExec2(0, 0x69);
-                    wp->value_E = 8;
-                    wp->value_D = 1;
+                    wp->work_2 = 8;
+                    wp->work_1 = 1;
                     Money_add(-0x5DC, 0, 1);
                     Sce_flag_on(0x233);
                     wp->routine_1 = 0xFF;
@@ -251,22 +251,22 @@ void func_8010E4C4(ST06_ACTOR *wp)
                         if (Money_check(-1) == -1)
                         {
                             MojiTaskExec2(0, 0x68);
-                            wp->value_E   = 8;
-                            wp->value_D   = 1;
+                            wp->work_2    = 8;
+                            wp->work_1    = 1;
                             wp->routine_1 = 0xFF;
                         }
                         else
                         {
                             MojiTaskExec2(0, 0x58);
-                            wp->value_E   = 8;
-                            wp->value_D   = 1;
+                            wp->work_2    = 8;
+                            wp->work_1    = 1;
                             wp->routine_1 = 1;
                         }
                         break;
                     case 1:
                         MojiTaskExec2(0, 0x57);
-                        wp->value_E   = 8;
-                        wp->value_D   = 1;
+                        wp->work_2    = 8;
+                        wp->work_1    = 1;
                         wp->routine_1 = 0xFF;
                         break;
                 }
@@ -276,20 +276,20 @@ void func_8010E4C4(ST06_ACTOR *wp)
             if (!(Moji_flag & 0x80000000))
             {
                 func_80039E18();
-                wp->value_E = 1;
-                wp->value_D = 1;
+                wp->work_2 = 1;
+                wp->work_1 = 1;
                 wp->routine_0++;
             }
             break;
     }
-    if (wp->value_D == 0)
+    if (wp->work_1 == 0)
     {
         func_80032488(wp);
     }
     else
     {
-        func_800322A8(wp, wp->value_E, 0);
-        wp->value_D = 0;
+        func_800322A8(wp, wp->work_2, 0);
+        wp->work_1 = 0;
     }
 }
 
@@ -306,7 +306,7 @@ void func_8010EA84(ST06_ACTOR *wp)
         func_800322A8(wp, 0, 0);
         wp->routine_3 = 0;
         Player_work.flags_bd &= ~0x80;
-        pl->flags_0 |= 2;
+        pl->be_flag |= TRANS;
         Sce_flag_off(0x23D);
         Sce_flag_off(0x23E);
         Sce_flag_off(0x23F);
@@ -364,7 +364,7 @@ void func_8010ECE8(STAGE_OBJ *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
-    D_801251F0[wp->variant_3](wp);
+    D_801251F0[wp->type](wp);
     if (wp->anim_prev_AD != wp->anim_AC)
     {
         func_800322A8(wp, wp->anim_AC, 0);
@@ -373,7 +373,7 @@ void func_8010ECE8(STAGE_OBJ *wp)
     {
         func_80032488(wp);
     }
-    if (wp->flags_0 & 2)
+    if (wp->be_flag & TRANS)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
     }

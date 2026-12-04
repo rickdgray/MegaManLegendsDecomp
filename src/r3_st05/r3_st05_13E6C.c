@@ -33,14 +33,14 @@ void func_80113E6C(ST05_WALKER *wp)
                     D_80137F4C = D_801380A0[D_801317C0[i][1]];
                     D_80137F50 = D_801380B8[D_801317C0[i][0]];
                     D_80137F54 = D_801380B8[D_801317C0[i][1]];
-                    if (((D_80137F48->u_E.b.byte_F | D_80137F4C->u_E.b.byte_F) & 0x40) && !(D_80137F48->u_E.b.byte_E & 0x4C) &&
-                        !(D_80137F4C->u_E.b.byte_E & 0x4C))
+                    if (((D_80137F48->u_E.b.work_3 | D_80137F4C->u_E.b.work_3) & 0x40) && !(D_80137F48->u_E.b.work_2 & 0x4C) &&
+                        !(D_80137F4C->u_E.b.work_2 & 0x4C))
                     {
-                        D_80137F48->u_C.b.byte_D = D_801317C0[i][1];
-                        D_80137F48->u_E.b.byte_E |= 2;
-                        if (D_80137F48->u_E.b.byte_F & 0x40)
+                        D_80137F48->u_C.b.work_1 = D_801317C0[i][1];
+                        D_80137F48->u_E.b.work_2 |= 2;
+                        if (D_80137F48->u_E.b.work_3 & 0x40)
                         {
-                            D_80137F48->u_E.b.byte_E |= 0x80;
+                            D_80137F48->u_E.b.work_2 |= 0x80;
                             D_80137F48->routine_1 = 8;
                             D_80137F50->routine_1 = 0xA;
                         }
@@ -51,11 +51,11 @@ void func_80113E6C(ST05_WALKER *wp)
                         }
                         *(uint16 *)&D_80137F48->routine_2 = 0;
                         *(uint16 *)&D_80137F50->routine_2 = 0;
-                        D_80137F4C->u_C.b.byte_D          = D_801317C0[i][0];
-                        D_80137F4C->u_E.b.byte_E |= 2;
-                        if (D_80137F4C->u_E.b.byte_F & 0x40)
+                        D_80137F4C->u_C.b.work_1          = D_801317C0[i][0];
+                        D_80137F4C->u_E.b.work_2 |= 2;
+                        if (D_80137F4C->u_E.b.work_3 & 0x40)
                         {
-                            D_80137F4C->u_E.b.byte_E |= 0x80;
+                            D_80137F4C->u_E.b.work_2 |= 0x80;
                             D_80137F4C->routine_1 = 8;
                             D_80137F54->routine_1 = 0xA;
                         }
@@ -92,7 +92,7 @@ void func_80113E6C(ST05_WALKER *wp)
         switch (wp->routine_1)
         {
             case 1:
-                wp->routine_1 = D_801317C8[wp->variant_3];
+                wp->routine_1 = D_801317C8[wp->type];
                 break;
             case 9:
                 if (func_80031DCC(&wp->position_fixed.v, wp->rotation.y, 0x400, &ST05_PL.position_fixed, ST05_PL.rotation.y, 0x800))
@@ -217,8 +217,8 @@ void func_801145D0(ST05_WALKER *wp)
     func_80031824(wp);
     wp->ctl.part_34->routine_0 = 2;
     part                       = wp->ctl.part_34;
-    STAGE_TABLE_3C0[part->kind_2][part->value_4](part);
-    if (wp->ctl.part_34->u_E.b.byte_F & 0x40)
+    STAGE_TABLE_3C0[part->id][part->value_4](part);
+    if (wp->ctl.part_34->u_E.b.work_3 & 0x40)
     {
         Close_SHL_WORK(D_80138094);
     }
@@ -252,7 +252,7 @@ void func_801146EC(ST05_WALKER *wp)
 {
     uint8 temp_v0;
 
-    temp_v0       = wp->variant_3;
+    temp_v0       = wp->type;
     wp->routine_2 = temp_v0;
     D_80131424[temp_v0](wp);
 }
@@ -261,7 +261,7 @@ void func_8011472C(ST05_WALKER *wp)
 {
     uint8 temp_v0;
 
-    temp_v0       = wp->variant_3;
+    temp_v0       = wp->type;
     wp->routine_2 = temp_v0;
     D_80131430[temp_v0](wp);
 }
@@ -313,7 +313,7 @@ void func_8011476C(ST05_WALKER *wp)
             if (turn == 0)
             {
                 ctl->flags_0 |= 1;
-                ctl->part_34->u_E.b.byte_E &= ~4;
+                ctl->part_34->u_E.b.work_2 &= ~4;
             }
             break;
     }
@@ -360,7 +360,7 @@ void func_8011493C(ST05_WALKER *wp)
             if (turn == 0)
             {
                 ctl->flags_0 |= 1;
-                ctl->part_34->u_E.b.byte_E &= ~4;
+                ctl->part_34->u_E.b.work_2 &= ~4;
             }
             break;
     }
@@ -376,7 +376,7 @@ void func_80114AE0(ST05_WALKER *wp)
         case 0:
             wp->routine_2 = 1;
             wp->anim_AC   = 3;
-            wp->speed_44  = (sint16)D_8013179C[wp->variant_3] >> 1;
+            wp->speed_44  = (sint16)D_8013179C[wp->type] >> 1;
             ctl->timer_4  = 5;
             ctl->value_8  = 0;
             ctl->flags_0 &= ~0x100;
@@ -405,7 +405,7 @@ void func_80114B8C(ST05_WALKER *wp)
             ctl->flags_0 &= ~0x100;
             // fall through
         case 1:
-            if (((sint16)D_8013179C[wp->variant_3] >> 1) < wp->speed_44)
+            if (((sint16)D_8013179C[wp->type] >> 1) < wp->speed_44)
             {
                 wp->speed_44 -= wp->accel_4C;
                 Obj_pos_set(wp, wp->speed_44, 0, 0);
@@ -439,7 +439,7 @@ void func_80114CA0(ST05_WALKER *wp)
             ctl->flags_0 |= 0x100;
             // fall through
         case 1:
-            if (((sint16)D_8013179C[wp->variant_3] >> 1) < wp->speed_44)
+            if (((sint16)D_8013179C[wp->type] >> 1) < wp->speed_44)
             {
                 wp->speed_44 -= wp->accel_4C;
                 Obj_pos_set(wp, -wp->speed_44, 0, 0);
@@ -472,7 +472,7 @@ void func_80114DB8(ST05_WALKER *wp)
     {
         case 0:
             wp->routine_3 = 1;
-            wp->accel_4C  = D_801317A4[wp->variant_3] >> 1;
+            wp->accel_4C  = D_801317A4[wp->type] >> 1;
             ctl->value_8  = 0;
             Track_stop(ctl->track_24);
             ctl->flags_0 &= ~0x110;
@@ -485,7 +485,7 @@ void func_80114DB8(ST05_WALKER *wp)
                 dir              = func_80115E98(wp);
                 ctl->node_id_49  = ctl->node_38->id_0;
                 ctl->node_3C     = ctl->node_38;
-                ctl->node_38     = &D_80131790[wp->variant_3][ctl->node_38->link_C[dir]];
+                ctl->node_38     = &D_80131790[wp->type][ctl->node_38->link_C[dir]];
                 ctl->target_40.x = ctl->node_38->x_4;
                 ctl->target_40.y = 0;
                 ctl->target_40.z = ctl->node_38->z_6;
@@ -494,7 +494,7 @@ void func_80114DB8(ST05_WALKER *wp)
                 {
                     wp->routine_1             = 3;
                     *(uint16 *)&wp->routine_2 = 0;
-                    ctl->part_34->u_E.b.byte_E |= 4;
+                    ctl->part_34->u_E.b.work_2 |= 4;
                 }
                 ctl->dir_4A = d;
                 ctl->flags_0 &= ~0x10;
@@ -503,7 +503,7 @@ void func_80114DB8(ST05_WALKER *wp)
             {
                 wp->rotation.y = (wp->rotation.y + Muku(&wp->position, &ctl->target_40, wp->rotation.y, 0x800)) & 0xFFF;
             }
-            if (wp->speed_44 < D_8013179C[wp->variant_3])
+            if (wp->speed_44 < D_8013179C[wp->type])
             {
                 wp->speed_44 += wp->accel_4C;
             }
@@ -530,7 +530,7 @@ void func_80114FF4(ST05_WALKER *wp)
     {
         case 0:
             wp->routine_3 = 1;
-            wp->accel_4C  = D_801317A4[wp->variant_3] >> 1;
+            wp->accel_4C  = D_801317A4[wp->type] >> 1;
             ctl->value_8  = 0;
             ctl->flags_0 &= ~0x100;
             // fall through
@@ -542,7 +542,7 @@ void func_80114FF4(ST05_WALKER *wp)
                 dir              = func_80115E98(wp);
                 ctl->node_id_49  = ctl->node_38->id_0;
                 ctl->node_3C     = ctl->node_38;
-                ctl->node_38     = &D_80131790[wp->variant_3][ctl->node_38->link_C[dir]];
+                ctl->node_38     = &D_80131790[wp->type][ctl->node_38->link_C[dir]];
                 ctl->target_40.x = ctl->node_38->x_4;
                 ctl->target_40.y = 0;
                 ctl->target_40.z = ctl->node_38->z_6;
@@ -551,7 +551,7 @@ void func_80114FF4(ST05_WALKER *wp)
                 {
                     wp->routine_1             = 3;
                     *(uint16 *)&wp->routine_2 = 0;
-                    ctl->part_34->u_E.b.byte_E |= 4;
+                    ctl->part_34->u_E.b.work_2 |= 4;
                 }
                 ctl->dir_4A = d;
             }
@@ -559,7 +559,7 @@ void func_80114FF4(ST05_WALKER *wp)
             {
                 wp->rotation.y = (wp->rotation.y + Muku(&wp->position, &ctl->target_40, wp->rotation.y, 0x800)) & 0xFFF;
             }
-            if (wp->speed_44 < D_8013179C[wp->variant_3])
+            if (wp->speed_44 < D_8013179C[wp->type])
             {
                 wp->speed_44 += wp->accel_4C;
             }
@@ -581,7 +581,7 @@ void func_801151E8(ST05_WALKER *wp)
     {
         case 0:
             wp->routine_3 = 1;
-            wp->accel_4C  = D_801317A4[wp->variant_3] >> 1;
+            wp->accel_4C  = D_801317A4[wp->type] >> 1;
             ctl->value_8  = 0;
             Track_stop(ctl->track_24);
             ctl->flags_0 &= ~0x100;
@@ -594,7 +594,7 @@ void func_801151E8(ST05_WALKER *wp)
                 dir              = func_80115E98(wp);
                 ctl->node_id_49  = ctl->node_38->id_0;
                 ctl->node_3C     = ctl->node_38;
-                ctl->node_38     = &D_80131790[wp->variant_3][ctl->node_38->link_C[dir]];
+                ctl->node_38     = &D_80131790[wp->type][ctl->node_38->link_C[dir]];
                 ctl->target_40.x = ctl->node_38->x_4;
                 ctl->target_40.y = 0;
                 ctl->target_40.z = ctl->node_38->z_6;
@@ -603,7 +603,7 @@ void func_801151E8(ST05_WALKER *wp)
                 {
                     wp->routine_1             = 3;
                     *(uint16 *)&wp->routine_2 = 0;
-                    ctl->part_34->u_E.b.byte_E |= 4;
+                    ctl->part_34->u_E.b.work_2 |= 4;
                 }
                 ctl->dir_4A = d;
                 ctl->flags_0 &= ~0x10;
@@ -612,7 +612,7 @@ void func_801151E8(ST05_WALKER *wp)
             {
                 wp->rotation.y = (wp->rotation.y + Muku(&wp->position, &ctl->target_40, wp->rotation.y, 0x800)) & 0xFFF;
             }
-            if (wp->speed_44 < D_8013179C[wp->variant_3])
+            if (wp->speed_44 < D_8013179C[wp->type])
             {
                 wp->speed_44 += wp->accel_4C;
             }
@@ -641,7 +641,7 @@ void func_80115430(ST05_WALKER *wp)
     {
         case 0:
             wp->routine_3 = 2;
-            wp->accel_4C  = D_801317A4[wp->variant_3] >> 1;
+            wp->accel_4C  = D_801317A4[wp->type] >> 1;
             wp->ctl.flags_0 |= 0x100;
             if ((wp->ctl.flags_0 & 0x40) && wp->ctl.node_3C->link_C[(wp->ctl.dir_4A + 2) & 3] != dist)
             {
@@ -670,12 +670,12 @@ void func_80115430(ST05_WALKER *wp)
                         wp->routine_1             = 4;
                         *(uint16 *)&wp->routine_2 = 0;
                         ctl->flags_0 |= 0x40;
-                        ctl->part_34->u_E.b.byte_E |= 4;
+                        ctl->part_34->u_E.b.work_2 |= 4;
                     }
                 }
                 ctl->node_id_49  = ctl->node_38->id_0;
                 ctl->node_3C     = ctl->node_38;
-                ctl->node_38     = &D_80131790[wp->variant_3][ctl->node_38->link_C[dir]];
+                ctl->node_38     = &D_80131790[wp->type][ctl->node_38->link_C[dir]];
                 ctl->target_40.x = ctl->node_38->x_4;
                 ctl->target_40.y = 0;
                 ctl->target_40.z = ctl->node_38->z_6;
@@ -703,7 +703,7 @@ void func_80115430(ST05_WALKER *wp)
                 goto wait;
             }
         move:
-            if (wp->speed_44 < D_8013179C[wp->variant_3])
+            if (wp->speed_44 < D_8013179C[wp->type])
             {
                 wp->speed_44 += wp->accel_4C;
             }
@@ -744,7 +744,7 @@ void func_801157E4(ST05_WALKER *wp)
     {
         case 0:
             wp->routine_3 = 2;
-            wp->accel_4C  = D_801317A4[wp->variant_3] >> 1;
+            wp->accel_4C  = D_801317A4[wp->type] >> 1;
             wp->ctl.flags_0 |= 0x100;
             if ((wp->ctl.flags_0 & 0x40) && wp->ctl.node_3C->link_C[(wp->ctl.dir_4A + 2) & 3] != dist)
             {
@@ -773,12 +773,12 @@ void func_801157E4(ST05_WALKER *wp)
                         wp->routine_1             = 4;
                         *(uint16 *)&wp->routine_2 = 0;
                         ctl->flags_0 |= 0x40;
-                        ctl->part_34->u_E.b.byte_E |= 4;
+                        ctl->part_34->u_E.b.work_2 |= 4;
                     }
                 }
                 ctl->node_id_49  = ctl->node_38->id_0;
                 ctl->node_3C     = ctl->node_38;
-                ctl->node_38     = &D_80131790[wp->variant_3][ctl->node_38->link_C[dir]];
+                ctl->node_38     = &D_80131790[wp->type][ctl->node_38->link_C[dir]];
                 ctl->target_40.x = ctl->node_38->x_4;
                 ctl->target_40.y = 0;
                 ctl->target_40.z = ctl->node_38->z_6;
@@ -806,7 +806,7 @@ void func_801157E4(ST05_WALKER *wp)
                 goto wait;
             }
         move:
-            if (wp->speed_44 < D_8013179C[wp->variant_3])
+            if (wp->speed_44 < D_8013179C[wp->type])
             {
                 wp->speed_44 += wp->accel_4C;
             }
@@ -844,7 +844,7 @@ void func_80115B98(ST05_WALKER *wp)
             wp->speed_44  = 0;
             ctl->timer_4  = 0xA;
             ctl->value_8  = 0;
-            ctl->part_34->u_E.b.byte_E |= 5;
+            ctl->part_34->u_E.b.work_2 |= 5;
             ctl->flags_0 &= ~0x100;
             // fall through
         case 1:
@@ -866,7 +866,7 @@ void func_80115B98(ST05_WALKER *wp)
             if (wp->value_80 > 0x120000)
             {
                 ctl->flags_0 |= 1;
-                ctl->part_34->u_E.b.byte_E &= ~5;
+                ctl->part_34->u_E.b.work_2 &= ~5;
             }
             break;
     }
@@ -895,18 +895,18 @@ void func_80115CA4(ST05_WALKER *wp)
                 fx = func_80031618();
                 if (fx != NULL)
                 {
-                    fx->flags_0         = 5;
-                    fx->kind_2          = 0x80;
-                    fx->variant_3       = 0x42;
+                    fx->be_flag         = MOVE | MODEL;
+                    fx->id              = 0x80;
+                    fx->type            = 0x42;
                     fx->sprite.position = wp->pos_180;
                 }
                 if (ctl->flags_0 & 0x200)
                 {
                     func_80031824(wp);
                 }
-                wp->u_E.b.byte_E = 0;
-                wp->u_E.b.byte_F = 0;
-                wp->flags_0 &= ~3;
+                wp->u_E.b.work_2 = 0;
+                wp->u_E.b.work_3 = 0;
+                wp->be_flag &= ~(MOVE | TRANS);
                 func_80047148(wp, &wp->position);
             }
             break;
@@ -936,7 +936,7 @@ void func_80115DD8(ST05_WALKER *wp)
             wp->routine_2 = 2;
             // fall through
         case 2:
-            if (!(ctl->part_34->u_E.b.byte_E & 2) || (ctl->part_34->u_E.b.byte_E & 0x40))
+            if (!(ctl->part_34->u_E.b.work_2 & 2) || (ctl->part_34->u_E.b.work_2 & 0x40))
             {
                 ctl->flags_0 |= 1;
             }
@@ -959,7 +959,7 @@ sint32 func_80115E98(ST05_WALKER *wp)
 
     open = D_801004E0;
     ctl  = &wp->ctl;
-    if (wp->variant_3 == 1)
+    if (wp->type == 1)
     {
         dir  = (uint32)((Angle_xz_svector(&wp->position, &Player_work.position) + 0x200) & 0xFFF) >> 10;
         link = wp->ctl.node_38->link_C[dir];
@@ -984,7 +984,7 @@ sint32 func_80115E98(ST05_WALKER *wp)
         {
         } while (0);
     }
-    if (wp->variant_3 == 0)
+    if (wp->type == 0)
     {
         p = &open.dir[(uint32)((Angle_xz_svector(&wp->position, &Player_work.position) + 0x200) & 0xFFF) >> 10];
         if (*p != 0 && count >= 2)
@@ -1064,22 +1064,22 @@ sint32 func_80116254(ST05_WALKER *wp)
     {
         if (ctl->hit_14 & 0x38000000)
         {
-            wp->ctl.part_34->u_E.b.byte_F |= 1;
+            wp->ctl.part_34->u_E.b.work_3 |= 1;
             if ((wp->value_6E <= 0 || (wp->value_B2 = wp->value_6E, (wp->value_6E -= damage) <= 0)) &&
-                !(wp->ctl.part_34->u_E.b.byte_E & 0x80))
+                !(wp->ctl.part_34->u_E.b.work_2 & 0x80))
             {
                 Sound_call2(0xA2, &wp->position);
                 wp->routine_1                 = 8;
                 *(uint16 *)&wp->routine_2     = 0;
                 wp->ctl.flags_0               = (wp->ctl.flags_0 & ~2) | 4;
-                wp->ctl.part_34->u_E.b.byte_E = 0x40;
+                wp->ctl.part_34->u_E.b.work_2 = 0x40;
             }
             else
             {
                 Sound_call2(0xA0, &wp->position);
             }
             wp->scale.v.pad = 0x7FFF;
-            ctl->part_34->u_E.b.byte_F |= 2;
+            ctl->part_34->u_E.b.work_3 |= 2;
         }
         else
         {
@@ -1100,8 +1100,8 @@ sint32 func_80116380(ST05_WALKER *wp)
     {
         if (ctl->hit_14 & 0x38000000)
         {
-            wp->ctl.part_34->u_E.b.byte_F |= 1;
-            if ((wp->ctl.life_54 -= damage) <= 0 && !(wp->ctl.part_34->u_E.b.byte_E & 0x80))
+            wp->ctl.part_34->u_E.b.work_3 |= 1;
+            if ((wp->ctl.life_54 -= damage) <= 0 && !(wp->ctl.part_34->u_E.b.work_2 & 0x80))
             {
                 Sound_call2(0xA2, &wp->position);
                 Sce_flag_on(0x605);
@@ -1119,7 +1119,7 @@ sint32 func_80116380(ST05_WALKER *wp)
                 Sound_call2(0xA0, &wp->position);
             }
             wp->scale.v.pad = 0x7FFF;
-            ctl->part_34->u_E.b.byte_F |= 2;
+            ctl->part_34->u_E.b.work_3 |= 2;
         }
         else
         {
@@ -1133,7 +1133,7 @@ sint32 func_80116380(ST05_WALKER *wp)
         *(uint16 *)&wp->routine_2           = 0;
         ctl->part_34->routine_1             = 0;
         *(uint16 *)&ctl->part_34->routine_2 = 0;
-        func_8005D620(wp, 0, D_801317CC[wp->variant_3], 0x60, D_801317D0[wp->variant_3]);
+        func_8005D620(wp, 0, D_801317CC[wp->type], 0x60, D_801317D0[wp->type]);
     }
     return 1;
 }

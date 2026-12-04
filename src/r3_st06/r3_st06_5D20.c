@@ -14,7 +14,7 @@ void func_80105D20(STAGE_ROOM *wp)
             Fade_start(2);
             func_80105C3C(wp);
             wp->routine_4++;
-            pl->flags_0 |= 3;
+            pl->be_flag |= MOVE | TRANS;
             Sce_camera_update();
             Sce_event_update();
             break;
@@ -135,15 +135,15 @@ void func_80105D20(STAGE_ROOM *wp)
         case 11:
             if (!(Moji_flag & 0x08000000))
             {
-                Player_work.flags_0 |= 2;
+                Player_work.be_flag |= TRANS;
                 func_80042314(&Player_work);
                 func_8003697C();
                 D_800A395C = 1;
                 func_80039820();
-                wp->child_24->variant_3 = wp->child_30->variant_3 = 1;
+                wp->child_24->type = wp->child_30->type = 1;
                 wp->child_24->routine_0 = wp->child_30->routine_0 = 0;
-                wp->child_24->u_C.b.byte_C                        = 0x46;
-                wp->child_30->u_C.b.byte_C                        = 0x47;
+                wp->child_24->u_C.b.work_0                        = 0x46;
+                wp->child_30->u_C.b.work_0                        = 0x47;
                 wp->child_24->position.x                          = 0x6F;
                 wp->child_24->position.z -= 0x14;
                 wp->child_30->position.x += 0xA;
@@ -205,7 +205,7 @@ void func_80105D20(STAGE_ROOM *wp)
                 pl->value_442        = 0x800;
                 pl->rotation.y       = 0x800;
                 pl->value_448        = 0x30;
-                Player_work.flags_0 |= 2;
+                Player_work.be_flag |= TRANS;
                 Scene_obj_ent_open(&D_80123EFC[0]);
                 wp->child_24->position.x         = 0x6F;
                 wp->child_24->position.y         = -1;
@@ -214,18 +214,18 @@ void func_80105D20(STAGE_ROOM *wp)
                 wp->child_24->position_fixed.v.y = 0xFFFF0000;
                 wp->child_24->position_fixed.v.z = 0xFF9B0000;
                 wp->child_24->rotation.y         = 0;
-                wp->child_24->u_E.b.byte_E       = 0;
-                wp->child_24->u_C.b.byte_D       = 1;
+                wp->child_24->u_E.b.work_2       = 0;
+                wp->child_24->u_C.b.work_1       = 1;
                 wp->child_24->value_44.half[0]   = 0;
                 Scene_obj_ent_open(&D_80123EFC[4]);
                 Scene_obj_ent_open(&D_80123EFC[5]);
                 Scene_obj_ent_open(&D_80123EFC[3]);
-                wp->child_24->variant_3 = wp->child_30->variant_3 = 1;
+                wp->child_24->type = wp->child_30->type = 1;
                 wp->child_30->position.x += 0xA;
                 wp->child_30->position.z = -0x13D;
                 wp->child_24->routine_0 = wp->child_30->routine_0 = 0;
-                wp->child_24->u_C.b.byte_C                        = 0x46;
-                wp->child_30->u_C.b.byte_C                        = 0x47;
+                wp->child_24->u_C.b.work_0                        = 0x46;
+                wp->child_30->u_C.b.work_0                        = 0x47;
                 wp->child_28->rotation.y                          = 0;
                 wp->child_28->value_44.half[0]                    = 0;
                 wp->child_2C->rotation.y                          = 0;
@@ -252,7 +252,7 @@ void func_80105D20(STAGE_ROOM *wp)
             }
             break;
         case 16:
-            Player_work.flags_0 |= 2;
+            Player_work.be_flag |= TRANS;
             func_8003697C();
             D_800A395C = 1;
             func_80039820();
@@ -263,10 +263,10 @@ void func_80105D20(STAGE_ROOM *wp)
             wp->child_24->position_fixed.v.y = 0xFFFF0000;
             wp->child_24->position_fixed.v.z = 0xFF9B0000;
             wp->child_24->rotation.y         = 0;
-            wp->child_24->u_E.b.byte_E       = 0;
-            wp->child_24->u_C.b.byte_D       = 1;
+            wp->child_24->u_E.b.work_2       = 0;
+            wp->child_24->u_C.b.work_1       = 1;
             wp->child_24->value_44.half[0]   = 0;
-            wp->child_24->variant_3 = wp->child_30->variant_3 = 1;
+            wp->child_24->type = wp->child_30->type = 1;
             wp->child_30->position.x += 0xA;
             wp->child_30->position.z = -0x13D;
             func_80031824(wp->child_28);
@@ -275,8 +275,8 @@ void func_80105D20(STAGE_ROOM *wp)
             Scene_obj_ent_open(&D_80123F4C[0]);
             Scene_obj_ent_open(&D_80123F4C[1]);
             wp->child_24->routine_0 = wp->child_30->routine_0 = 0;
-            wp->child_24->u_C.b.byte_C                        = 0x46;
-            wp->child_30->u_C.b.byte_C                        = 0x47;
+            wp->child_24->u_C.b.work_0                        = 0x46;
+            wp->child_30->u_C.b.work_0                        = 0x47;
             wp->child_30->rotation.y                          = 0x800;
             wp->child_30->value_44.half[0]                    = 0;
             Sce_flag_on(0x2C);

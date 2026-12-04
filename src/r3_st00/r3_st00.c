@@ -34,12 +34,12 @@ void func_8010038C(void)
         case 0:
             D_8009888C                = 0x80000000;
             *(uint32 *)&pl->routine_0 = 0;
-            pl->flags_0 &= ~3;
+            pl->be_flag &= ~(MOVE | TRANS);
             Sce_flag_on(0x604);
             break;
         case 1:
             pl->value_44E = 1;
-            pl->flags_0 |= 3;
+            pl->be_flag |= MOVE | TRANS;
             break;
         case 2:
         case 3:
@@ -47,7 +47,7 @@ void func_8010038C(void)
             break;
         case 4:
             *(uint32 *)&pl->routine_0 = 0;
-            pl->flags_0 &= ~3;
+            pl->be_flag &= ~(MOVE | TRANS);
             Sce_flag_on(0x605);
             break;
     }
@@ -192,16 +192,16 @@ void func_80100920(STAGE_ROOM *wp)
     }
     if (wp->frame_10 == 0x60)
     {
-        ep            = (STAGE_FX *)func_80031618();
-        ep->flags_0   = 1;
-        ep->kind_2    = 2;
-        ep->value_C   = 2;
-        ep->x_1C      = 0x10;
-        ep->variant_3 = 1;
-        ep->y_1E      = -0x194;
-        ep->timer_D   = 0;
-        ep->frame_E   = 0;
-        ep->z_20      = 0xDF0;
+        ep          = (STAGE_FX *)func_80031618();
+        ep->be_flag = MOVE;
+        ep->id      = 2;
+        ep->work_0  = 2;
+        ep->x_1C    = 0x10;
+        ep->type    = 1;
+        ep->y_1E    = -0x194;
+        ep->timer_D = 0;
+        ep->frame_E = 0;
+        ep->z_20    = 0xDF0;
     }
 }
 
@@ -268,24 +268,24 @@ void func_80100A94(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        ev            = Open_EVE_WORK();
-        ev->flags_0   = 1;
-        ev->kind_2    = 3;
-        ev->value_4   = 0;
-        ev->variant_3 = 2;
-        ev->value_5   = 0;
-        ev            = Open_EVE_WORK();
-        ev->flags_0   = 1;
-        ev->kind_2    = 3;
-        ev->value_4   = 0;
-        ev->variant_3 = 3;
-        ev->value_5   = 0;
-        ev            = Open_EVE_WORK();
-        ev->flags_0   = 1;
-        ev->kind_2    = 4;
-        ev->value_4   = 0;
-        ev->variant_3 = 0;
-        ev->value_5   = 0;
+        ev          = Open_EVE_WORK();
+        ev->be_flag = MOVE;
+        ev->id      = 3;
+        ev->value_4 = 0;
+        ev->type    = 2;
+        ev->value_5 = 0;
+        ev          = Open_EVE_WORK();
+        ev->be_flag = MOVE;
+        ev->id      = 3;
+        ev->value_4 = 0;
+        ev->type    = 3;
+        ev->value_5 = 0;
+        ev          = Open_EVE_WORK();
+        ev->be_flag = MOVE;
+        ev->id      = 4;
+        ev->value_4 = 0;
+        ev->type    = 0;
+        ev->value_5 = 0;
     }
     if (wp->frame_10 == 0x1A)
     {
@@ -318,7 +318,7 @@ void func_80100BE8(STAGE_ROOM *wp)
     if (wp->frame_10 == 0)
     {
         child = wp->child_2C;
-        child->flags_0 &= 0xFD;
+        child->be_flag &= ~TRANS;
         child            = wp->child_24;
         child->routine_1 = 0xA;
         other            = wp->child_24;
@@ -398,22 +398,22 @@ void func_80100D6C(STAGE_ROOM *wp)
         ep  = (STAGE_FX *)func_80031618();
         if (ep != NULL)
         {
-            ep->flags_0   = 1;
-            ep->kind_2    = 0x83;
-            ep->variant_3 = 0;
-            ep->x_1C      = obj->position.x + (rand() & 0x3F) - 0x1F;
-            ep->y_1E      = obj->position.y + (rand() & 0x1F) - 0xF;
-            ep->z_20      = obj->position.z + (rand() & 0x3F) - 0x1F;
+            ep->be_flag = MOVE;
+            ep->id      = 0x83;
+            ep->type    = 0;
+            ep->x_1C    = obj->position.x + (rand() & 0x3F) - 0x1F;
+            ep->y_1E    = obj->position.y + (rand() & 0x1F) - 0xF;
+            ep->z_20    = obj->position.z + (rand() & 0x3F) - 0x1F;
         }
         ep = (STAGE_FX *)func_80031618();
         if (ep != NULL)
         {
-            ep->flags_0   = 1;
-            ep->kind_2    = 0x83;
-            ep->variant_3 = 0;
-            ep->x_1C      = obj->position.x + (rand() & 0x3F) - 0x1F;
-            ep->y_1E      = obj->position.y + (rand() & 0x1F) - 0xF;
-            ep->z_20      = obj->position.z + (rand() & 0x3F) - 0x1F;
+            ep->be_flag = MOVE;
+            ep->id      = 0x83;
+            ep->type    = 0;
+            ep->x_1C    = obj->position.x + (rand() & 0x3F) - 0x1F;
+            ep->y_1E    = obj->position.y + (rand() & 0x1F) - 0xF;
+            ep->z_20    = obj->position.z + (rand() & 0x3F) - 0x1F;
         }
     }
 }
@@ -460,11 +460,11 @@ void func_80100EFC(ST00_ROOM_FX *wp)
     wp->child_60->position_fixed_prev.pad = 0x02808080;
     wp->child_30->position_fixed_prev.pad = 0;
     ep                                    = (STAGE_FX *)func_80031618();
-    ep->flags_0                           = 1;
-    ep->kind_2                            = 2;
-    ep->value_C                           = 2;
+    ep->be_flag                           = MOVE;
+    ep->id                                = 2;
+    ep->work_0                            = 2;
     ep->y_1E                              = -0x194;
-    ep->variant_3                         = 0;
+    ep->type                              = 0;
     ep->timer_D                           = 0;
     ep->frame_E                           = 0;
     ep->x_1C                              = 0;

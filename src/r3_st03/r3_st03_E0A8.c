@@ -7,7 +7,7 @@ void func_8010E0A8(STAGE_ACTOR *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
     D_80117168[wp->routine_0](wp);
-    if (wp->flags_0 & 2)
+    if (wp->be_flag & TRANS)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
     }
@@ -70,7 +70,7 @@ void func_8010E198(ST03_ACTOR *wp)
                 pl->flags_bd &= ~0x40;
                 wp->routine_1 = 0;
             }
-            pl->flags_0 |= 2;
+            pl->be_flag |= TRANS;
             break;
     }
     func_80051B68(wp, 1, -1, 0);
@@ -83,7 +83,7 @@ void func_8010E300(ST03_VIEW *wp)
     wp->rotation.x = 0;
     wp->rotation.z = 0;
     wp->u_64.h[0]  = 0x80;
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     Model_work_init(wp, NULL);
     wp->value_158        = 0x02000200;
     wp->u_15C.w[0]       = 0x200;
@@ -116,7 +116,7 @@ sint32 func_8010E3A8(ST03_ACTOR *wp)
             wp->turn_64 = (sint16)Muku(&wp->position, &pl->position, wp->rotation.y, 0x800) >> 3;
         }
         pl->target_184 = NULL;
-        pl->flags_0 &= ~2;
+        pl->be_flag &= ~TRANS;
         pl->flags_bd |= 0x40;
         D_8011CAE8.x = wp->value_180[0].x;
         D_8011CAE8.y = wp->value_180[0].y - 0x20;

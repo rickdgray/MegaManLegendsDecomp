@@ -19,17 +19,17 @@ STAGE_OBJ *func_80101A14(STAGE_OBJ *owner, uint8 count, STCOM_SVECTOR *pos)
         func_80031824(wp);
         return NULL;
     }
-    wp->flags_0 = 1;
-    wp->flags_6 |= 0x20;
+    wp->be_flag = MOVE;
+    wp->flags |= 0x20;
     wp->value_4         = 0;
     *(uint32 *)&wp->u_C = 0;
-    wp->kind_2          = 0x12;
-    wp->variant_3       = 2;
+    wp->id              = 0x12;
+    wp->type            = 2;
     wp->value_10        = 0;
     rb                  = ST17_RIBBON_OF(wp);
     rb->type_0          = 3;
     rb->value_1         = 0x3F;
-    rb->value_2         = owner->value_1;
+    rb->value_2         = owner->work_id;
     rb->count_3         = count;
     rb->value_B         = 0;
     rb->color_10        = 0x2E808080;
@@ -63,10 +63,10 @@ STAGE_OBJ *func_80101B58(STAGE_OBJ *owner, sint8 kind, STCOM_SVECTOR *pos)
         return NULL;
     }
     rb                  = ST17_RIBBON_OF(wp);
-    wp->flags_0         = 1;
-    wp->kind_2          = 0x12;
+    wp->be_flag         = MOVE;
+    wp->id              = 0x12;
     wp->value_4         = 0;
-    wp->variant_3       = kind;
+    wp->type            = kind;
     *(uint32 *)&wp->u_C = 0;
     switch (kind)
     {
@@ -93,7 +93,7 @@ STAGE_OBJ *func_80101B58(STAGE_OBJ *owner, sint8 kind, STCOM_SVECTOR *pos)
             return NULL;
     }
     rb->value_1 = 0x3F;
-    rb->value_2 = owner->value_1;
+    rb->value_2 = owner->work_id;
     rb->value_C = 0;
     for (i = 0; i < rb->count_3; i++)
     {
@@ -118,7 +118,7 @@ void func_80101D04(uint8 *wp, sint32 value)
 
 void func_80101D10(STAGE_OBJ *wp)
 {
-    D_8011AF14[wp->variant_3](wp, &wp->model_88);
+    D_8011AF14[wp->type](wp, &wp->model_88);
 }
 
 void func_80101D4C(STAGE_OBJ *wp, ST17_GRID6 *grid)
@@ -169,22 +169,22 @@ void func_80101E74(STAGE_OBJ *wp, ST17_GRID6 *grid)
         switch (i)
         {
             case 0:
-                on = wp->u_C.b.byte_C & 1;
+                on = wp->u_C.b.work_0 & 1;
                 break;
             case 1:
-                on = ((uint8)wp->u_C.b.byte_C >> 1) & 1;
+                on = ((uint8)wp->u_C.b.work_0 >> 1) & 1;
                 break;
             case 2:
-                on = ((uint8)wp->u_C.b.byte_C >> 2) & 1;
+                on = ((uint8)wp->u_C.b.work_0 >> 2) & 1;
                 break;
             case 3:
-                on = wp->u_C.b.byte_D & 1;
+                on = wp->u_C.b.work_1 & 1;
                 break;
             case 4:
-                on = ((uint8)wp->u_C.b.byte_D >> 1) & 1;
+                on = ((uint8)wp->u_C.b.work_1 >> 1) & 1;
                 break;
             case 5:
-                on = ((uint8)wp->u_C.b.byte_D >> 2) & 1;
+                on = ((uint8)wp->u_C.b.work_1 >> 2) & 1;
                 break;
         }
         if (on)
@@ -227,22 +227,22 @@ void func_80102038(STAGE_OBJ *wp, ST17_GRID6 *grid)
         switch (i)
         {
             case 0:
-                on = wp->u_C.b.byte_C & 1;
+                on = wp->u_C.b.work_0 & 1;
                 break;
             case 1:
-                on = ((uint8)wp->u_C.b.byte_C >> 1) & 1;
+                on = ((uint8)wp->u_C.b.work_0 >> 1) & 1;
                 break;
             case 2:
-                on = ((uint8)wp->u_C.b.byte_C >> 2) & 1;
+                on = ((uint8)wp->u_C.b.work_0 >> 2) & 1;
                 break;
             case 3:
-                on = ((uint8)wp->u_C.b.byte_C >> 3) & 1;
+                on = ((uint8)wp->u_C.b.work_0 >> 3) & 1;
                 break;
             case 4:
-                on = ((uint8)wp->u_C.b.byte_C >> 4) & 1;
+                on = ((uint8)wp->u_C.b.work_0 >> 4) & 1;
                 break;
             case 5:
-                on = ((uint8)wp->u_C.b.byte_C >> 5) & 1;
+                on = ((uint8)wp->u_C.b.work_0 >> 5) & 1;
                 break;
         }
         if (on)
@@ -522,9 +522,9 @@ void func_80102B28(STAGE_OBJ *wp)
     switch (wp->routine_0)
     {
         case 0:
-            wp->variant_3 = 1;
-            wp->flags_0 |= 2;
-            Model_work_init(wp, &wp->variant_3);
+            wp->type = 1;
+            wp->be_flag |= TRANS;
+            Model_work_init(wp, &wp->type);
             wp->scale.words[0] = 0x02000200;
             wp->scale.words[1] = 0x200;
             wp->scale.v.pad    = 0x4210;
@@ -562,8 +562,8 @@ void func_80102B28(STAGE_OBJ *wp)
             }
             break;
         case 5:
-            wp->variant_3 = 0;
-            Model_work_init(wp, &wp->variant_3);
+            wp->type = 0;
+            Model_work_init(wp, &wp->type);
             wp->scale.words[0] = 0x02000200;
             wp->scale.words[1] = 0x200;
             wp->scale.v.pad    = 0x4210;

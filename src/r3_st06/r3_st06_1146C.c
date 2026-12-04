@@ -76,7 +76,7 @@ void func_8011146C(ST06_CRAB *wp)
             wp->anim_AC = 1;
             if (wp->value_A7 == -1)
             {
-                wp->u_C.ub.byte_C = 8;
+                wp->u_C.ub.work_0 = 8;
                 wp->anim_AC       = 2;
                 wp->routine_3++;
                 Sound_call2(0xE5, &wp->position);
@@ -143,7 +143,7 @@ void func_8011146C(ST06_CRAB *wp)
                 if (ctl->owner_0 == NULL)
                 {
                     wp->anim_AC = 0;
-                    wp->u_C.ub.byte_C |= 2;
+                    wp->u_C.ub.work_0 |= 2;
                     Sound_call2(0xE7, &wp->position);
                 }
                 wp->routine_3++;
@@ -176,9 +176,9 @@ void func_8011193C(ST06_CRAB *wp)
         fx            = func_80031618();
         if (fx != NULL)
         {
-            fx->flags_0           = 5;
-            fx->kind_2            = 0x80;
-            fx->variant_3         = 0x42;
+            fx->be_flag           = MOVE | MODEL;
+            fx->id                = 0x80;
+            fx->type              = 0x42;
             fx->sprite.position.x = wp->joint_180[0].x;
             fx->sprite.position.y = wp->joint_180[0].y;
             fx->sprite.position.z = wp->joint_180[0].z;
@@ -257,12 +257,12 @@ void func_80111BE0(STCOM_SVECTOR *pos)
     ep = (STAGE_OBJ50 *)func_80031618();
     if (ep != NULL)
     {
-        ep->flags_0   = 5;
-        ep->kind_2    = 0x80;
-        ep->variant_3 = 0x42;
-        ep->pos_38.x  = pos->x;
-        ep->pos_38.y  = pos->y;
-        ep->pos_38.z  = pos->z;
+        ep->be_flag  = MOVE | MODEL;
+        ep->id       = 0x80;
+        ep->type     = 0x42;
+        ep->pos_38.x = pos->x;
+        ep->pos_38.y = pos->y;
+        ep->pos_38.z = pos->z;
     }
 }
 
@@ -273,18 +273,18 @@ void func_80111C4C(ST06_CRAB *wp)
     shot = (ST06_SHOT *)Open_SHL_WORK();
     if (shot != NULL)
     {
-        shot->flags_0          = 1;
-        shot->kind_2           = 6;
-        shot->variant_3        = 0x80;
-        shot->routine_8        = 0;
-        shot->value_C          = 0;
-        shot->position         = wp->joint_180[0];
-        shot->angle_64         = 0;
-        shot->speed_9C         = 0;
-        shot->rise_A0          = 0;
-        shot->position_fixed.x = shot->position.x << 16;
-        shot->position_fixed.y = shot->position.y << 16;
-        shot->position_fixed.z = shot->position.z << 16;
+        shot->be_flag               = MOVE;
+        shot->id                    = 6;
+        shot->type                  = 0x80;
+        *(uint32 *)&shot->routine_0 = 0;
+        shot->value_C               = 0;
+        shot->position              = wp->joint_180[0];
+        shot->angle_64              = 0;
+        shot->speed_9C              = 0;
+        shot->rise_A0               = 0;
+        shot->position_fixed.x      = shot->position.x << 16;
+        shot->position_fixed.y      = shot->position.y << 16;
+        shot->position_fixed.z      = shot->position.z << 16;
         Sound_call2(0xE8, &wp->position);
     }
 }
@@ -320,9 +320,9 @@ void func_80111CF8(ST06_CRAB *wp)
 
 sint32 func_80111D54(ST06_CRAB *wp)
 {
-    wp->ctl.kind_C     = D_80098844[wp->kind_2]->value_A;
+    wp->ctl.kind_C     = D_80098844[wp->id]->value_A;
     wp->ctl.hit_pos_10 = wp->joint_180[0];
-    func_800341BC(&wp->ctl.hit_pos_10, 0x80, 0, 0x8000, wp->value_1, &wp->ctl.hit_18, wp->ctl.kind_C | 0x4880000, 0x800000, 0);
+    func_800341BC(&wp->ctl.hit_pos_10, 0x80, 0, 0x8000, wp->work_id, &wp->ctl.hit_18, wp->ctl.kind_C | 0x4880000, 0x800000, 0);
     return 1;
 }
 
@@ -361,7 +361,7 @@ void func_80111EE4(ST06_ACTOR *wp)
 {
     ST06_ACTOR_CTL *ctl;
 
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     ctl = &wp->ctl;
     Model_work_init(wp, NULL);
     wp->scale.words[0]       = 0x21A021A;
@@ -382,7 +382,7 @@ void func_80111EE4(ST06_ACTOR *wp)
     wp->velocity.words[0] = 0;
     wp->velocity.words[1] = 0;
     wp->data_10           = D_80125390;
-    if (wp->variant_3 != 0)
+    if (wp->type != 0)
     {
         wp->routine_1 = 1;
     }
@@ -425,11 +425,11 @@ void func_8011201C(ST06_ACTOR *wp)
     }
     *(uint16 *)0x1F800132 = wp->ctl.timer_A;
     Model_parts_mtx_set_y(wp);
-    if (wp->flags_0 & 1)
+    if (wp->be_flag & MOVE)
     {
         func_80051B68(wp, 3, -1, 0);
     }
-    if (wp->flags_0 & 2)
+    if (wp->be_flag & TRANS)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
     }

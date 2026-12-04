@@ -16,7 +16,7 @@ void func_8010C36C(STAGE_OBJ *wp)
     switch (wp->routine_0)
     {
         case 0:
-            wp->flags_0 |= 2;
+            wp->be_flag |= TRANS;
             Model_work_init(wp, NULL);
             wp->scale.words[0]   = 0x02000200;
             wp->scale.words[1]   = 0x200;
@@ -25,13 +25,13 @@ void func_8010C36C(STAGE_OBJ *wp)
             wp->value_44.half[0] = 0;
             wp->value_44.half[1] = 0;
             wp->value_48.half[0] = 0;
-            wp->u_C.b.byte_C     = 0;
-            wp->u_C.b.byte_D     = 0;
+            wp->u_C.b.work_0     = 0;
+            wp->u_C.b.work_1     = 0;
             func_800322A8(wp, 9, 0);
             wp->routine_0++;
             model                       = func_80105A0C(wp, 3, D_80122B08);
             ST17_SCENE_OBJ(scene, 0x1F) = model;
-            model->flags_6 |= 0x20;
+            model->flags |= 0x20;
             break;
         case 1:
             func_80032488(wp);

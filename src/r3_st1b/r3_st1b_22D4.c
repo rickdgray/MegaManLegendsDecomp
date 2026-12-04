@@ -12,7 +12,7 @@ void func_801022D4(STAGE_ROOM *wp)
         case 1:
             if (func_80042238(&Player_work) != 0)
             {
-                Player_work.flags_0 &= ~3;
+                Player_work.be_flag &= ~(MOVE | TRANS);
                 Obj_work_flag_change(0x56, 0x80);
                 Cd_xa_play_id(0x20000020);
                 wp->routine_4++;
@@ -61,7 +61,7 @@ void func_801022D4(STAGE_ROOM *wp)
                 D_800C3570  = 0xFF;
                 wp->flags_0 = 0;
                 Cd_subcmd(0, 1, 0);
-                Player_work.flags_0 |= 1;
+                Player_work.be_flag |= MOVE;
                 func_80042314(&Player_work);
             }
             break;

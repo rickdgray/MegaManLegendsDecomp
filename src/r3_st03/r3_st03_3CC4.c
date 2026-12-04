@@ -8,15 +8,15 @@ void func_80103CC4(sint8 index)
     if (stcom36_D_0000 & (0x80000000 >> index))
     {
         obj = stcom36_E2_0000[index];
-        switch (func_8002FE74(obj->index_1))
+        switch (func_8002FE74(obj->work_id))
         {
             case 0x20:
                 obj->routine_0 = 2;
-                STAGE_SPAWNED_TABLE_3C0[obj->kind_2][obj->handler_4](obj);
+                STAGE_SPAWNED_TABLE_3C0[obj->id][obj->handler](obj);
                 break;
             case 0x60:
                 obj->routine_0 = 2;
-                STAGE_SPAWNED_TABLE_10C[obj->kind_2](obj);
+                STAGE_SPAWNED_TABLE_10C[obj->id](obj);
                 break;
         }
         stcom36_D_0000 &= ~(0x80000000 >> index);
@@ -32,15 +32,15 @@ void func_80103DC4(STAGE_ROOM_WORK *wp)
         obj = func_80031418();
         if (obj != NULL)
         {
-            obj->flags_0            = 1;
-            obj->kind_2             = 0x24;
+            obj->be_flag            = MOVE;
+            obj->id                 = 0x24;
             obj->value_4            = 4;
             obj->position.x         = 0x1884;
             obj->position.y         = -1;
             obj->position.z         = 0x5CDF;
-            obj->variant_3          = 0;
+            obj->type               = 0;
             obj->rotation.y         = 0;
-            obj->u_E.b.byte_E       = 0;
+            obj->u_E.b.work_2       = 0;
             obj->position_fixed.v.x = obj->position.x << 16;
             obj->position_fixed.v.y = obj->position.y << 16;
             obj->position_fixed.v.z = obj->position.z << 16;
@@ -74,8 +74,8 @@ void func_80103EBC(ST03_ROOM_WORK *wp)
             if (!(Moji_flag & 0x8000000))
             {
                 wp->child_24->velocity.v.x = 0x320;
-                wp->child_24->value_D      = 1;
-                wp->child_24->value_E      = 2;
+                wp->child_24->work_1       = 1;
+                wp->child_24->work_2       = 2;
                 if (pl->rotation.y < 0x800)
                 {
                     D_800C0F96[0] = pl->pad_12A;
@@ -105,27 +105,27 @@ void func_80103EBC(ST03_ROOM_WORK *wp)
             }
             if (D_800C0F96[0] == 0 && wp->child_24->velocity.v.x == 0)
             {
-                wp->child_24->value_D = 1;
-                wp->child_24->value_E = 0;
+                wp->child_24->work_1 = 1;
+                wp->child_24->work_2 = 0;
                 wp->routine_5++;
             }
             break;
         case 3:
-            pl->routine_8 = 3;
+            pl->routine_0 = 3;
             pl->pos_438.x = 0x1884;
             pl->pos_438.y = -1;
             pl->pos_438.z = 0x407E;
             pl->rot_440.y = 0x800;
             pl->anim_448  = 0x30;
-            pl->routine_9 = 1;
+            pl->routine_1 = 1;
             pl->rot_440.x = 0;
             pl->rot_440.z = 0;
             pl->flags_BD |= 0x10;
             pl->fixed_428.x                = pl->pos_438.x << 16;
             pl->fixed_428.y                = pl->pos_438.y << 16;
             pl->fixed_428.z                = pl->pos_438.z << 16;
-            wp->child_24->value_D          = 1;
-            wp->child_24->value_E          = 8;
+            wp->child_24->work_1           = 1;
+            wp->child_24->work_2           = 8;
             wp->child_24->position.z       = 0x413C;
             wp->child_24->position_fixed.z = 0x413C0000;
             func_8001E6C0(0, 0, 0);
@@ -176,7 +176,7 @@ void func_801041C8(ST03_ROOM_WORK *wp)
                 wp->child_24->position_fixed.z = 0x413C0000;
             }
             wp->child_24->timer_C   = 0x69;
-            wp->child_24->value_D   = 0;
+            wp->child_24->work_1    = 0;
             wp->child_24->routine_0 = 0;
             wp->child_24->value_4   = 0;
             D_800C0F9A              = 0;
@@ -207,7 +207,7 @@ void func_80104364(ST03_ROOM_WORK *wp)
         obj = D_8009F108;
         for (i = 0; i < 0x10; i++, obj++)
         {
-            if (obj->flags_0 != 0 && obj->kind_2 == 9 && obj->value_4 == 2)
+            if (obj->be_flag != 0 && obj->id == 9 && obj->value_4 == 2)
             {
                 break;
             }
@@ -240,15 +240,15 @@ void func_801044A4(ST03_ROOM_WORK *wp)
     {
         case 0:
             MojiTaskExec2(0, 0x70);
-            wp->child_24->value_D = 1;
-            wp->child_24->value_E = 8;
-            pl->pos_438.x         = -0xB12;
-            pl->pos_438.y         = -1;
-            pl->pos_438.z         = -0x5289;
-            pl->fixed_428.x       = 0xF4EE0000;
-            pl->fixed_428.y       = 0xFFFF0000;
-            pl->fixed_428.z       = 0xAD770000;
-            pl->rot_440.x         = 0;
+            wp->child_24->work_1 = 1;
+            wp->child_24->work_2 = 8;
+            pl->pos_438.x        = -0xB12;
+            pl->pos_438.y        = -1;
+            pl->pos_438.z        = -0x5289;
+            pl->fixed_428.x      = 0xF4EE0000;
+            pl->fixed_428.y      = 0xFFFF0000;
+            pl->fixed_428.z      = 0xAD770000;
+            pl->rot_440.x        = 0;
             pl->flags_BD |= 0x10;
             pl->rot_440.y = Angle_xz_svector(&pl->pos_438, &wp->child_24->position);
             pl->rot_440.z = 0;
@@ -259,18 +259,18 @@ void func_801044A4(ST03_ROOM_WORK *wp)
             Sce_camera_work.rot_40 = 0x8000000;
             Sce_camera_work.rot_44 = 0;
             Sce_camera_work.rot_48 = 0;
-            pl->flags_0 &= ~2;
+            pl->be_flag &= ~TRANS;
             wp->routine_5++;
             break;
         case 1:
             if (!(Moji_flag & 0x8000000))
             {
-                pl->flags_0 |= 2;
-                wp->child_24->value_D = 1;
+                pl->be_flag |= TRANS;
+                wp->child_24->work_1 = 1;
                 // One-pass block preserves retail's register allocation and scheduling.
                 do
                 {
-                    wp->child_24->value_E = 2;
+                    wp->child_24->work_2 = 2;
                 } while (0);
                 wp->child_24->velocity.v.x = 0x320;
                 D_800A395C                 = 1;
@@ -292,7 +292,7 @@ void func_801044A4(ST03_ROOM_WORK *wp)
             {
                 func_80031824(wp->child_24);
             }
-            if (wp->child_24->flags_0 == 0)
+            if (wp->child_24->be_flag == 0)
             {
                 wp->routine_5 = 0;
                 wp->routine_4++;
@@ -327,7 +327,7 @@ void func_80104778(STAGE_ROOM_WORK *wp)
                 pl->rot_440.x   = 0;
                 pl->rot_440.y   = 0x800;
                 pl->rot_440.z   = 0;
-                pl->flags_0 |= 2;
+                pl->be_flag |= TRANS;
                 STAGE_PL_BYTE(0xBD) |= 0x10;
                 func_80031824(wp->child_24);
                 D_800A395C = 1;

@@ -180,7 +180,7 @@ void func_80100784(STAGE_ROOM *wp)
         case 1:
             if (Sound_fade_flags == 0)
             {
-                Player_work.flags_0 &= ~3;
+                Player_work.be_flag &= ~(MOVE | TRANS);
                 Obj_work_flag_change(0x56, 5);
                 Obj_work_flag_change(0x28, 0x80);
                 func_8001E6C0(0, 0, 0);
@@ -280,7 +280,7 @@ void func_80100A54(STAGE_ROOM *wp)
                 D_800A395C = 1;
                 func_80039820();
                 func_80042314(&Player_work);
-                Player_work.flags_0 |= 3;
+                Player_work.be_flag |= MOVE | TRANS;
                 wp->routine_5++;
                 break;
             case 2:

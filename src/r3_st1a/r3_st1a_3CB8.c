@@ -36,9 +36,9 @@ void func_80103CB8(STAGE_ROOM *wp)
                     ep    = func_80031618();
                     if (ep != NULL)
                     {
-                        ep->flags_0         = 5;
-                        ep->kind_2          = 0x80;
-                        ep->variant_3       = 2;
+                        ep->be_flag         = MOVE | MODEL;
+                        ep->id              = 0x80;
+                        ep->type            = 2;
                         ep->value_D         = 3;
                         ep->value_C         = 0;
                         ep->timer_E         = 0;
@@ -99,7 +99,7 @@ void func_80103ECC(ST1A_ROOM_FX *wp)
             STAGE_PL.value_448   = 0x80;
             STAGE_PL.value_76    = 0;
             STAGE_PL.value_74    = 0;
-            pl->flags_0 |= 3;
+            pl->be_flag |= MOVE | TRANS;
             STAGE_PL.flags_bd |= 0x10;
             func_80103A14(0);
             func_801039DC(0);
@@ -118,7 +118,7 @@ void func_80103ECC(ST1A_ROOM_FX *wp)
             wp->routine_6++;
             break;
         case 1:
-            pl->flags_0 &= ~1;
+            pl->be_flag &= ~MOVE;
             wp->routine_6++;
             break;
         case 2:
@@ -166,7 +166,7 @@ void func_80104238(STAGE_ROOM *wp)
         case 0:
             pl            = &Player_work;
             wp->routine_6 = 0;
-            pl->flags_0 |= 1;
+            pl->be_flag |= MOVE;
             func_80103A14(4);
             func_801039DC(1);
             break;
@@ -208,7 +208,7 @@ void func_80104378(STAGE_ROOM *wp)
     if (wp->frame_10 == 0)
     {
         func_80103B34(0xB, 0, 0, 0, 0);
-        Player_work.flags_0 &= ~2;
+        Player_work.be_flag &= ~TRANS;
         Scene_obj_ent_open(D_8012FF8C);
         obj->position.y         = -0x64;
         obj->position.x         = 0;
@@ -228,8 +228,8 @@ void func_8010441C(STAGE_ROOM *wp)
     switch (wp->routine_6)
     {
         case 0:
-            wp->child_28->flags_0 &= ~2;
-            wp->child_24->flags_0 &= ~2;
+            wp->child_28->be_flag &= ~TRANS;
+            wp->child_24->be_flag &= ~TRANS;
             wp->child_24->value_44.half[1] = 0;
             func_80103B34(2, 0, -0xC1, 0x780, 0x800);
             STAGE_PL.routine_0   = 3;
@@ -246,7 +246,7 @@ void func_8010441C(STAGE_ROOM *wp)
             STAGE_PL.value_448   = 0x81;
             STAGE_PL.value_76    = 0;
             STAGE_PL.value_74    = 0;
-            pl->flags_0 |= 3;
+            pl->be_flag |= MOVE | TRANS;
             STAGE_PL.flags_bd |= 0x10;
             func_80103A14(2);
             func_801039DC(2);
@@ -285,14 +285,14 @@ void func_80104630(STAGE_ROOM *wp)
         case 0:
             wp->routine_6 = 0;
             func_80103B34(0xB, 0, 0, 0, 0);
-            Player_work.flags_0 &= ~2;
-            wp->child_28->flags_0 |= 2;
+            Player_work.be_flag &= ~TRANS;
+            wp->child_28->be_flag |= TRANS;
             obj->position.y       = -0x12C;
             obj->position.z       = -0x96;
             obj->value_44.half[1] = -0x18;
             obj->position.x       = 0;
             obj->value_44.half[0] = 0;
-            obj->flags_0 |= 2;
+            obj->be_flag |= TRANS;
             obj->position_fixed.v.x = obj->position.x << 16;
             obj->position_fixed.v.y = obj->position.y << 16;
             obj->position_fixed.v.z = obj->position.z << 16;
@@ -322,7 +322,7 @@ void func_80104740(STAGE_ROOM *wp)
             obj->value_44.half[1]     = 4;
             obj->position.x           = 0;
             obj->value_44.half[0]     = 0;
-            obj->flags_0 |= 2;
+            obj->be_flag |= TRANS;
             obj->position_fixed.v.x = obj->position.x << 16;
             obj->position_fixed.v.y = obj->position.y << 16;
             obj->position_fixed.v.z = obj->position.z << 16;
@@ -379,8 +379,8 @@ void func_801048F8(STAGE_ROOM *wp)
             return;
         case 0x96:
             child->value_44.words.fraction = 0x50;
-            child->u_C.b.byte_C            = 1;
-            child->u_C.b.byte_D            = 0x15;
+            child->u_C.b.work_0            = 1;
+            child->u_C.b.work_1            = 0x15;
             return;
     }
 }
@@ -393,7 +393,7 @@ void func_8010493C(STAGE_ROOM *wp)
     switch (wp->frame_10)
     {
         case 0:
-            wp->child_24->flags_0 &= ~2;
+            wp->child_24->be_flag &= ~TRANS;
             func_80103B34(2, 0, -0xC1, 0x898, 0x800);
             STAGE_PL.routine_0   = 3;
             STAGE_PL.routine_1   = 1;
@@ -409,7 +409,7 @@ void func_8010493C(STAGE_ROOM *wp)
             STAGE_PL.value_448   = 0x83;
             STAGE_PL.value_76    = 0;
             STAGE_PL.value_74    = 0;
-            pl->flags_0 |= 3;
+            pl->be_flag |= MOVE | TRANS;
             STAGE_PL.flags_bd |= 0x10;
             func_80103A14(3);
             func_801039DC(3);
@@ -433,11 +433,11 @@ void func_80104A80(STAGE_ROOM *wp)
         func_80103B34(0xB, 0, 0, 0, 0);
         obj->position.y       = -1;
         obj->position.z       = -0x15E;
-        obj->u_C.b.byte_C     = 1;
-        obj->u_C.b.byte_D     = 0x14;
+        obj->u_C.b.work_0     = 1;
+        obj->u_C.b.work_1     = 0x14;
         obj->position.x       = 0;
         obj->value_44.half[0] = 0;
-        obj->flags_0 |= 2;
+        obj->be_flag |= TRANS;
         obj->position_fixed.v.x = obj->position.x << 16;
         obj->position_fixed.v.y = obj->position.y << 16;
         obj->position_fixed.v.z = obj->position.z << 16;
@@ -461,7 +461,7 @@ void func_80104BAC(STAGE_ROOM *wp)
     {
         case 0:
             STAGE_PL.value_170 = 0;
-            pl->flags_0 &= ~2;
+            pl->be_flag &= ~TRANS;
             Obj_work_flag_change(0x7E, 0x80);
             func_8001E6C0(0, 0, 0);
             func_80103B34(0xF, 0, 0, 0, 0);
@@ -577,7 +577,7 @@ void func_80104EC8(ST1A_ROOM_A0 *wp)
                 STAGE_PL.value_448   = 0;
                 STAGE_PL.value_168   = 0;
                 STAGE_PL.value_169   = 0;
-                pl->flags_0 |= 3;
+                pl->be_flag |= MOVE | TRANS;
                 STAGE_PL.flags_bd |= 0x10;
                 Cd_subcmd(0, 1, 0);
                 if (D_80139710 & 2)

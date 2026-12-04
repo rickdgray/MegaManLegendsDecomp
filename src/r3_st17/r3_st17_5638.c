@@ -57,12 +57,12 @@ void func_80105830(ST17_PIECE *wp)
     switch (wp->routine_0)
     {
         case 0:
-            wp->flags_0 |= 6;
-            wp->variant_3 = data->variant_20;
-            Model_work_init(wp, &wp->variant_3);
+            wp->be_flag |= TRANS | MODEL;
+            wp->type = data->variant_20;
+            Model_work_init(wp, &wp->type);
             wp->color_40 = 0x808080;
             wp->frame_E  = 0;
-            wp->value_D  = 0;
+            wp->work_1   = 0;
             wp->routine_0++;
             // fall through
         case 1:
@@ -100,13 +100,13 @@ void *func_80105A0C(STAGE_OBJ *wp, sint8 kind, STCOM_SVECTOR *rot)
     {
         return NULL;
     }
-    slot->flags_0   = 1;
-    slot->kind_2    = 3;
-    slot->value_4   = 0;
-    slot->variant_3 = kind;
-    slot->value_C   = 0;
-    slot->value_10  = 0;
-    slot->flags_6 |= 0x20;
+    slot->be_flag  = MOVE;
+    slot->id       = 3;
+    slot->value_4  = 0;
+    slot->type     = kind;
+    slot->value_C  = 0;
+    slot->value_10 = 0;
+    slot->flags |= 0x20;
     model = &slot->model_88;
     switch (kind)
     {
@@ -139,7 +139,7 @@ void *func_80105A0C(STAGE_OBJ *wp, sint8 kind, STCOM_SVECTOR *rot)
             return NULL;
     }
     model->value_C  = 0x3FF;
-    model->value_1  = wp->value_1;
+    model->value_1  = wp->work_id;
     model->value_12 = 0;
     if (kind == 0)
     {
@@ -211,7 +211,7 @@ void func_80105CF8(STAGE_10C *wp, sint32 angle)
 
 void func_80105D04(STAGE_OBJ *wp)
 {
-    D_8011B4FC[wp->variant_3](wp, &wp->model_88);
+    D_8011B4FC[wp->type](wp, &wp->model_88);
 }
 
 void func_80105D40(STAGE_OBJ *wp, ST17_GRID *grid)
@@ -227,15 +227,15 @@ void func_80105D40(STAGE_OBJ *wp, ST17_GRID *grid)
         switch (i % 3)
         {
             case 0:
-                on           = wp->u_C.b.byte_C & 1;
+                on           = wp->u_C.b.work_0 & 1;
                 grid->mode_0 = 0;
                 break;
             case 1:
-                on           = ((uint8)wp->u_C.b.byte_C >> 1) & 1;
+                on           = ((uint8)wp->u_C.b.work_0 >> 1) & 1;
                 grid->mode_0 = 1;
                 break;
             case 2:
-                on           = ((uint8)wp->u_C.b.byte_C >> 2) & 1;
+                on           = ((uint8)wp->u_C.b.work_0 >> 2) & 1;
                 grid->mode_0 = 2;
                 break;
         }

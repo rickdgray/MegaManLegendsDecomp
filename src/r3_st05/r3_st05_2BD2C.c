@@ -75,17 +75,17 @@ void func_8012BD2C(STAGE_OBJ50 *wp)
 
 void func_8012BF74(ST05_RACE *wp)
 {
-    if (wp->value_D == 0)
+    if (wp->work_1 == 0)
     {
         wp->time_48++;
     }
     else
     {
-        if ((sint8)(wp->value_D % 7) == 0)
+        if ((sint8)(wp->work_1 % 7) == 0)
         {
             Sound_call2(0x169, &Player_work.position);
         }
-        wp->value_D--;
+        wp->work_1--;
     }
     switch (func_8012B788(wp) & 0xFF)
     {
@@ -99,7 +99,7 @@ void func_8012BF74(ST05_RACE *wp)
             wp->routine_1++;
             if (D_80138018 != 0)
             {
-                if (Game_work_90[wp->value_F].kind_0 == 3 && Sce_flag_test(wp->value_F + 0x201) == 0)
+                if (Game_work_90[wp->work_3].kind_0 == 3 && Sce_flag_test(wp->work_3 + 0x201) == 0)
                 {
                     wp->routine_2 = 3;
                 }
@@ -110,7 +110,7 @@ void func_8012BF74(ST05_RACE *wp)
             }
             else
             {
-                if (Game_work_90[wp->value_F].kind_0 == 3 && Sce_flag_test(wp->value_F + 0x201) == 0)
+                if (Game_work_90[wp->work_3].kind_0 == 3 && Sce_flag_test(wp->work_3 + 0x201) == 0)
                 {
                     wp->routine_2 = 5;
                 }
@@ -124,7 +124,7 @@ void func_8012BF74(ST05_RACE *wp)
             Sound_call2(0x167, &Player_work.position);
             // fall through
         case 0:
-            if (wp->time_48 >= D_801379EC[wp->value_F].limit_0[Game_work_90[wp->value_F].kind_0])
+            if (wp->time_48 >= D_801379EC[wp->work_3].limit_0[Game_work_90[wp->work_3].kind_0])
             {
                 wp->routine_2 = 1;
                 wp->routine_1++;
@@ -242,8 +242,8 @@ void func_8012C4F4(STAGE_OBJ *wp)
         case 0:
             if (func_80042238(&Player_work))
             {
-                Sce_flag_on(wp->u_E.b.byte_F + 0x201);
-                func_8005C218(D_801379F8[wp->u_E.b.byte_F].value_14[0]);
+                Sce_flag_on(wp->u_E.b.work_3 + 0x201);
+                func_8005C218(D_801379F8[wp->u_E.b.work_3].value_14[0]);
                 func_8001E3F0(7);
                 MojiTaskExec2(0, 0x36);
                 wp->routine_3++;
@@ -254,7 +254,7 @@ void func_8012C4F4(STAGE_OBJ *wp)
             {
                 if (!(Moji_flag & 0x08000000))
                 {
-                    func_8005C24C(wp->u_E.b.byte_F * 3 + D_80138018);
+                    func_8005C24C(wp->u_E.b.work_3 * 3 + D_80138018);
                     MojiTaskExec2(0, 2);
                     wp->routine_3++;
                 }
@@ -267,14 +267,14 @@ void func_8012C4F4(STAGE_OBJ *wp)
         case 2:
             if (!(Moji_flag & 0x08000000))
             {
-                MojiTaskExec2(0, wp->u_E.b.byte_F + 3);
+                MojiTaskExec2(0, wp->u_E.b.work_3 + 3);
                 wp->routine_3++;
             }
             break;
         case 3:
             if (!(Moji_flag & 0x08000000) && Sound_seq_is_eos(0) == 0)
             {
-                Sce_flag_on(wp->u_E.b.byte_F + 0x201);
+                Sce_flag_on(wp->u_E.b.work_3 + 0x201);
                 func_8012B8FC(wp);
             }
             break;
@@ -329,8 +329,8 @@ void func_8012C830(STAGE_OBJ *wp)
         case 0:
             if (func_80042238(&Player_work))
             {
-                Sce_flag_on(wp->u_E.b.byte_F + 0x201);
-                func_8005C218(D_801379F8[wp->u_E.b.byte_F].value_14[0]);
+                Sce_flag_on(wp->u_E.b.work_3 + 0x201);
+                func_8005C218(D_801379F8[wp->u_E.b.work_3].value_14[0]);
                 func_8001E3F0(7);
                 MojiTaskExec2(0, 0x4D);
                 wp->routine_3++;
@@ -339,7 +339,7 @@ void func_8012C830(STAGE_OBJ *wp)
         case 1:
             if (!(Moji_flag & 0x08000000))
             {
-                func_8005C24C(wp->u_E.b.byte_F * 3 + D_80138018);
+                func_8005C24C(wp->u_E.b.work_3 * 3 + D_80138018);
                 MojiTaskExec2(0, 2);
                 wp->routine_3++;
             }
@@ -347,7 +347,7 @@ void func_8012C830(STAGE_OBJ *wp)
         case 2:
             if (!(Moji_flag & 0x08000000))
             {
-                MojiTaskExec2(0, wp->u_E.b.byte_F + 3);
+                MojiTaskExec2(0, wp->u_E.b.work_3 + 3);
                 wp->routine_3++;
             }
             break;

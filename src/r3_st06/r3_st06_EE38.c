@@ -40,7 +40,7 @@ void func_8010EE38(ST06_ACTOR *wp)
             if (func_8003A13C() == 0)
             {
                 pl->flags_bd &= ~0x80;
-                pl->flags_0 |= 2;
+                pl->be_flag |= TRANS;
                 wp->routine_0 = 1;
             }
             break;
@@ -50,7 +50,7 @@ void func_8010EE38(ST06_ACTOR *wp)
 
 void func_8010EF94(ST06_ACTOR *wp)
 {
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     Model_work_init(wp, NULL);
     wp->scale.words[0]   = 0x2000200;
     wp->scale.words[1]   = 0x200;
@@ -82,7 +82,7 @@ sint32 func_8010F024(ST06_ACTOR *wp)
             wp->turn_64 = (sint16)Muku(&wp->position, &pl->position, wp->rotation.y, 0x800) >> 3;
         }
         pl->target_184 = NULL;
-        pl->flags_0 &= ~2;
+        pl->be_flag &= ~TRANS;
         pl->flags_bd |= 0x80;
         D_8012BA40.x = wp->value_180.x;
         D_8012BA40.y = wp->value_180.y - 0x20;
@@ -148,8 +148,8 @@ void func_8010F35C(ST06_CRAB *wp)
     wp->rotation.x = 0;
     wp->rotation.z = 0;
     wp->value_64   = 0;
-    wp->flags_0 |= 2;
-    Model_work_init(wp, &wp->variant_3);
+    wp->be_flag |= TRANS;
+    Model_work_init(wp, &wp->type);
     wp->scale.words[0]          = 0x2000200;
     wp->scale.words[1]          = 0x200;
     wp->ctl.flags_4             = 0x5E;
@@ -160,13 +160,13 @@ void func_8010F35C(ST06_CRAB *wp)
     wp->ctl.value_2C            = 0;
     wp->ctl.u_38.h.hi           = 0;
     wp->ctl.u_38.h.lo           = 0;
-    if (wp->variant_3 == 0)
+    if (wp->type == 0)
     {
-        wp->life_6E = D_80098844[wp->kind_2]->life_8 * 16;
+        wp->life_6E = D_80098844[wp->id]->life_8 * 16;
     }
     else
     {
-        wp->life_6E = D_80098844[wp->kind_2]->life_8 * 8;
+        wp->life_6E = D_80098844[wp->id]->life_8 * 8;
     }
     wp->data_78      = D_80125240;
     wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E;
@@ -275,22 +275,22 @@ void func_8010F618(ST06_CRAB *wp)
             }
             if (ctl->value_A == 1000)
             {
-                wp->flags_0 &= ~2;
+                wp->be_flag &= ~TRANS;
             }
             break;
         case 2:
             func_80110498(wp);
             if (wp->ctl.value_A == 0 || wp->ctl.value_A == 1400)
             {
-                wp->flags_0 &= ~2;
+                wp->be_flag &= ~TRANS;
             }
             if (ctl->value_A == 1000)
             {
-                wp->flags_0 |= 2;
+                wp->be_flag |= TRANS;
             }
             break;
         case 3:
-            wp->flags_0 &= ~2;
+            wp->be_flag &= ~TRANS;
             break;
     }
     ctl->value_A++;
@@ -345,7 +345,7 @@ void func_8010F8B0(ST06_CRAB *wp)
     {
         ctl->timer_8--;
         wp->rotation.y = (wp->rotation.y + ctl->u_3C.a.turn_1 * 4) & 0xFFF;
-        if (wp->variant_3 == 0)
+        if (wp->type == 0)
         {
             wp->value_44.half[0] = 0x100;
         }
@@ -398,7 +398,7 @@ void func_8010F8B0(ST06_CRAB *wp)
             {
                 probe.z += 0x6C;
             }
-            front = func_80048EA4(&probe, NULL, wp->value_44.half[1], wp->value_1);
+            front = func_80048EA4(&probe, NULL, wp->value_44.half[1], wp->work_id);
             if ((front - wp->position_prev.y < 0 ? wp->position_prev.y - front : front - wp->position_prev.y) > 0)
             {
                 done = 1;
@@ -415,7 +415,7 @@ void func_8010F8B0(ST06_CRAB *wp)
                 {
                     probe.x += 0x6C;
                 }
-                side = func_80048EA4(&probe, NULL, wp->value_44.half[1], wp->value_1);
+                side = func_80048EA4(&probe, NULL, wp->value_44.half[1], wp->work_id);
                 if ((side - wp->position_prev.y < 0 ? wp->position_prev.y - side : side - wp->position_prev.y) > 0)
                 {
                     done = 1;
@@ -499,7 +499,7 @@ void func_8010FD0C(ST06_CRAB *wp)
                 if (wp->value_A6 == 1)
                 {
                     wp->ctl.value_A++;
-                    if (wp->variant_3 == 0)
+                    if (wp->type == 0)
                     {
                         wp->value_44.half[0] = 0x100;
                     }

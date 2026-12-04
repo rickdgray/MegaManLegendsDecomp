@@ -10,8 +10,8 @@ void func_8012B0B4(STAGE_OBJ50 *wp)
 {
     STCOM_FIXED_VECTOR unused; // unused: reserves the frame's 0x10 extra bytes
 
-    wp->flags_0 |= 6;
-    Model_work_init(wp, &wp->variant_3);
+    wp->be_flag |= TRANS | MODEL;
+    Model_work_init(wp, &wp->type);
     STAGE_MATRIX_IDENTITY(wp->matrix.words);
     RotMatrixY(wp->value_F << 10, &wp->matrix.m);
     func_8012B44C(wp);
@@ -67,7 +67,7 @@ void func_8012B298(STAGE_OBJ50 *wp)
         wp->routine_1 = 0;
         wp->routine_0++;
     }
-    func_800341BC(&wp->pos_38, 0x28, 0, 0x8000, wp->index_1, &wp->value_48, 0x4000000, 0, 0x80);
+    func_800341BC(&wp->pos_38, 0x28, 0, 0x8000, wp->work_id, &wp->value_48, 0x4000000, 0, 0x80);
     wp->value_48 = 0;
 }
 
@@ -97,7 +97,7 @@ void func_8012B314(STAGE_OBJ50 *wp)
             if (wp->routine_2 > 0x10)
             {
                 wp->routine_2 = 0;
-                wp->flags_0 &= ~2;
+                wp->be_flag &= ~TRANS;
                 wp->routine_1++;
             }
             else
@@ -139,11 +139,11 @@ void func_8012B484(STAGE_OBJ50 *wp, sint32 x, sint32 z, uint8 variant, uint8 fla
     obj = (ST05_PROP *)Open_SHL_WORK();
     if (obj != NULL)
     {
-        obj->flags_0    = 1;
-        obj->kind_2     = 0x1F;
+        obj->be_flag    = MOVE;
+        obj->id         = 0x1F;
         obj->position.y = -1;
-        obj->variant_3  = variant;
-        obj->value_C    = 0;
+        obj->type       = variant;
+        obj->work_0     = 0;
         obj->position.x = x;
         obj->position.z = z;
         if (variant < 4 && flag == 0)
@@ -154,8 +154,8 @@ void func_8012B484(STAGE_OBJ50 *wp, sint32 x, sint32 z, uint8 variant, uint8 fla
         {
             obj->rotation.y = 0;
         }
-        obj->value_E = wp->index_1;
-        obj->value_F = value;
+        obj->work_2 = wp->work_id;
+        obj->work_3 = value;
     }
 }
 
@@ -230,7 +230,7 @@ sint32 func_8012B788(ST05_RACE *wp)
 
     i    = 0;
     pl   = &STAGE_PL;
-    item = D_801379E4[wp->value_F].items_0;
+    item = D_801379E4[wp->work_3].items_0;
     pos  = &wp->pos_14;
     for (;;)
     {
@@ -291,7 +291,7 @@ void func_8012B8FC(STAGE_OBJ *wp)
     wp->routine_1    = 0;
     wp->routine_2    = 0;
     wp->routine_3    = 0;
-    wp->u_E.b.byte_E = (uint8)wp->u_E.b.byte_F + 1;
+    wp->u_E.b.work_2 = (uint8)wp->u_E.b.work_3 + 1;
 }
 
 void func_8012B948(STAGE_OBJ50 *wp)
@@ -349,7 +349,7 @@ void func_8012BB3C(void)
     {
         if ((sint32)(mask << i) < 0)
         {
-            switch (slot->kind_2)
+            switch (slot->id)
             {
                 case 0xE:
                 case 0x18:

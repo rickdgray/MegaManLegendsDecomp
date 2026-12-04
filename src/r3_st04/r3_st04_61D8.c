@@ -100,7 +100,7 @@ void func_801061D8(ST04_ACTOR *wp)
             if (--wp->routine_2 == 0)
             {
                 wp->routine_2 = 0x1E;
-                wp->flags_0 &= ~2;
+                wp->be_flag &= ~TRANS;
                 wp->routine_0++;
             }
             else
@@ -124,7 +124,7 @@ void func_801061D8(ST04_ACTOR *wp)
                 D_800A395C = 1;
                 func_80039820();
                 func_80042314(pl);
-                pl->flags_0 |= 2;
+                pl->be_flag |= TRANS;
                 func_80031824(wp);
             }
             break;
@@ -136,8 +136,8 @@ void func_80106568(ST04_ACTOR *wp)
     sint16 temp_v0;
 
     wp->turn_64 = 0x80;
-    wp->flags_0 |= 2;
-    Model_work_init(wp, &wp->variant_3);
+    wp->be_flag |= TRANS;
+    Model_work_init(wp, &wp->type);
     wp->scale.words[0]   = 0x02000200;
     wp->scale.words[1]   = 0x200;
     wp->scale.v.pad      = 0x4210;
@@ -177,7 +177,7 @@ void func_801065FC(ST04_ACTOR *wp)
     if (ctl->flags_0 & 8)
     {
         ctl->target_C = wp->value_180;
-        func_800341BC(&ctl->target_C, 0x20, 0, 0x8000, wp->value_1, &ctl->at_14, ctl->value_8 | 0x4880000, 0x800000, 0x80);
+        func_800341BC(&ctl->target_C, 0x20, 0, 0x8000, wp->work_id, &ctl->at_14, ctl->value_8 | 0x4880000, 0x800000, 0x80);
     }
     Model_Shadow_Trans(wp, 0x30, 0x200, 0);
     func_80051B68(wp, 1, -1, 0);
@@ -191,9 +191,9 @@ void func_801067A8(ST04_GUARD *wp)
     wp->rotation.x = 0;
     wp->rotation.z = 0;
     wp->value_64   = 0;
-    wp->flags_0 |= 2;
-    wp->rotation.y = (wp->u_C.b.byte_C << 9) & 0xE00;
-    Model_work_init(wp, &wp->variant_3);
+    wp->be_flag |= TRANS;
+    wp->rotation.y = (wp->u_C.b.work_0 << 9) & 0xE00;
+    Model_work_init(wp, &wp->type);
     wp->scale.words[0] = 0x02000200;
     wp->scale.words[1] = 0x200;
     wp->flags_348      = 0x1E;
@@ -203,13 +203,13 @@ void func_801067A8(ST04_GUARD *wp)
     Track_reset(wp->track_36C, 0, -0x60);
     wp->value_384    = 0;
     wp->value_386    = 0;
-    life             = D_80098844[wp->kind_2]->life_8;
+    life             = D_80098844[wp->id]->life_8;
     wp->data_78      = D_8010CA64;
     wp->data_10      = D_8010CA70;
     wp->life_6E      = life;
     wp->life_max_B0  = life;
     wp->life_prev_B2 = life;
-    switch (wp->variant_3)
+    switch (wp->type)
     {
         case 0:
             wp->routine_0             = 1;
@@ -585,7 +585,7 @@ void func_80107264(ST04_ACTOR *wp)
             wp->turn_64     = dir >> 3;
             ctl[1].value_1E = 0;
             D_80111D60      = D_800A395A[0];
-            pl->flags_0 &= ~2;
+            pl->be_flag &= ~TRANS;
             D_80111D64    = D_800A395A[1];
             D_800A395A[0] = 0x10;
             D_800A395A[1] = 0xF0;
@@ -607,7 +607,7 @@ void func_80107264(ST04_ACTOR *wp)
             {
                 wp->routine_2 = 2;
                 wp->anim_AC   = 8;
-                MojiTaskExec2(0, wp->value_D);
+                MojiTaskExec2(0, wp->work_1);
                 wp->ctl.timer_4 = 0x78;
             }
             break;
@@ -630,7 +630,7 @@ void func_80107264(ST04_ACTOR *wp)
                 D_800A395A[1]          = D_80111D64;
                 D_800A3988[0]          = D_800A3964;
                 Player_work.flags_bd &= 0x7F;
-                pl->flags_0 |= 2;
+                pl->be_flag |= TRANS;
                 wp->ctl.flags_0 |= 0x11;
             }
             else
@@ -651,7 +651,7 @@ void func_8010754C(ST04_ACTOR *wp)
         case 0:
             wp->routine_2 = 1;
             wp->anim_AC   = 1;
-            if (wp->variant_3 == 0)
+            if (wp->type == 0)
             {
                 ctl[1].at_14.goal.x = D_8010CA7C[wp->ctl2.value_1C].x + (D_8010CA7C[wp->ctl2.value_1C].w >> 1);
                 ctl[1].at_14.goal.y = 0;
@@ -754,8 +754,8 @@ void func_801078A0(ST04_ACTOR *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    D_8010CAA8[wp->variant_3](wp);
-    if (wp->flags_0 & 2)
+    D_8010CAA8[wp->type](wp);
+    if (wp->be_flag & TRANS)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
     }
@@ -872,8 +872,8 @@ void func_80107C24(ST04_ACTOR *wp)
     sint16 temp_v0;
 
     wp->turn_64 = 0x80;
-    wp->flags_0 |= 2;
-    Model_work_init(wp, &wp->variant_3);
+    wp->be_flag |= TRANS;
+    Model_work_init(wp, &wp->type);
     wp->scale.words[0]   = 0x02000200;
     wp->scale.words[1]   = 0x200;
     wp->scale.v.pad      = 0x4210;

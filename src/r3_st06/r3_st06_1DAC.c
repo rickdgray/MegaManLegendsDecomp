@@ -76,7 +76,7 @@ void func_80101F1C(STAGE_REC_S *rec)
                 Sce_flag_on(0x607);
                 obj->routine_1             = 3;
                 *(uint16 *)&obj->routine_2 = 0;
-                obj->u_C.b.byte_D          = 0;
+                obj->u_C.b.work_1          = 0;
                 rec->step_2++;
             }
             break;
@@ -87,7 +87,7 @@ void func_80101F1C(STAGE_REC_S *rec)
                 Sce_flag_off(0x607);
                 obj->routine_1             = 3;
                 *(uint16 *)&obj->routine_2 = 0;
-                obj->u_C.b.byte_D          = 1;
+                obj->u_C.b.work_1          = 1;
                 obj->rotation.y            = 0;
                 rec->step_2++;
             }
@@ -159,7 +159,7 @@ void func_8010214C(sint8 index)
         slot = group->list_4[i][0];
         Scene_obj_ent_open(group->list_4[i]);
         D_8012BE88[slot] = STAGE_SCENE_OBJ(slot);
-        D_8012BE88[slot]->flags_6 &= ~0x20;
+        D_8012BE88[slot]->flags &= ~0x20;
         D_801228A4 |= 0x80000000 >> slot;
     }
 }
@@ -186,15 +186,15 @@ void func_80102288(sint8 index)
     if (D_801228A4 & (0x80000000 >> index))
     {
         obj = D_8012BE88[index];
-        switch (func_8002FE74(obj->index_1))
+        switch (func_8002FE74(obj->work_id))
         {
             case 0x20:
                 obj->routine_0 = 2;
-                STAGE_SPAWNED_TABLE_3C0[obj->kind_2][obj->handler_4](obj);
+                STAGE_SPAWNED_TABLE_3C0[obj->id][obj->handler](obj);
                 break;
             case 0x60:
                 obj->routine_0 = 2;
-                STAGE_SPAWNED_TABLE_10C[obj->kind_2](obj);
+                STAGE_SPAWNED_TABLE_10C[obj->id](obj);
                 break;
         }
         D_801228A4 &= ~(0x80000000 >> index);

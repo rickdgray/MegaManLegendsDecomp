@@ -38,18 +38,18 @@ void func_8011232C(ST06_ACTOR *wp)
             wp->routine_2++;
             wp->anim_AC      = 1;
             wp->velocity.v.x = 0x2C;
-            wp->turn_64      = D_8012539C[wp->value_D].pad;
+            wp->turn_64      = D_8012539C[wp->work_1].pad;
             break;
         case 1:
             if (wp->value_A6 != 0)
             {
                 Sound_call(0xD7, 0, 0);
             }
-            wp->rotation.y = (wp->rotation.y + Muku(&wp->position, &D_8012539C[wp->value_D], wp->rotation.y, wp->turn_64)) & 0xFFF;
+            wp->rotation.y = (wp->rotation.y + Muku(&wp->position, &D_8012539C[wp->work_1], wp->rotation.y, wp->turn_64)) & 0xFFF;
             Obj_pos_set(wp, wp->velocity.v.x, wp->velocity.v.y, wp->velocity.v.z);
-            dx = wp->position.x - D_8012539C[wp->value_D].x;
-            dz = wp->position.z - D_8012539C[wp->value_D].z;
-            if (dx * dx + dz * dz < D_801253B4[wp->value_D])
+            dx = wp->position.x - D_8012539C[wp->work_1].x;
+            dz = wp->position.z - D_8012539C[wp->work_1].z;
+            if (dx * dx + dz * dz < D_801253B4[wp->work_1])
             {
                 wp->anim_AC      = 0;
                 wp->velocity.v.x = 0;
@@ -77,8 +77,8 @@ void func_801124BC(ST06_ACTOR *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    D_801253BC[wp->variant_3](wp);
-    if (wp->flags_0 & 2)
+    D_801253BC[wp->type](wp);
+    if (wp->be_flag & TRANS)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
     }
@@ -189,7 +189,7 @@ void func_801125AC(ST06_ACTOR *wp)
             }
             break;
         case 10:
-            wp->variant_3 = 1;
+            wp->type      = 1;
             wp->routine_0 = 1;
             wp->routine_1 = 0;
             break;
@@ -236,7 +236,7 @@ void func_8011283C(ST06_ACTOR *wp)
             if (func_8003A13C() == 0)
             {
                 pl->flags_bd &= ~0x40;
-                pl->flags_0 |= 2;
+                pl->be_flag |= TRANS;
                 wp->routine_0 = 1;
             }
             break;
@@ -253,7 +253,7 @@ void func_801129A4(ST06_ACTOR *wp)
     wp->velocity.v.z = 0;
     wp->velocity.v.y = 0;
     wp->velocity.v.x = 0;
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     Model_work_init(wp, NULL);
     wp->scale.words[0]   = 0x2000200;
     wp->scale.words[1]   = 0x200;
@@ -285,7 +285,7 @@ sint32 func_80112A60(ST06_ACTOR *wp)
             wp->turn_64 = (sint16)Muku(&wp->position, &pl->position, wp->rotation.y, 0x800) >> 3;
         }
         pl->target_184 = NULL;
-        pl->flags_0 &= ~2;
+        pl->be_flag &= ~TRANS;
         pl->flags_bd |= 0x40;
         D_8012BA60.x = wp->value_180.x;
         D_8012BA60.y = wp->value_180.y - 0x20;
@@ -299,11 +299,11 @@ sint32 func_80112A60(ST06_ACTOR *wp)
 void func_80112B90(ST06_ACTOR *wp)
 {
     wp->scale.v.pad = 0x4210;
-    if (wp->flags_0 & 2)
+    if (wp->be_flag & TRANS)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
     }
-    D_801253F0[wp->variant_3](wp);
+    D_801253F0[wp->type](wp);
     if (wp->routine_1 != 0)
     {
         func_80051B68(wp, 3, -1, 0);
@@ -326,7 +326,7 @@ void func_80112C60(STAGE_OBJ *wp)
 
 void func_80112C9C(ST06_ACTOR *wp)
 {
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     Model_work_init(wp, NULL);
     wp->data_10               = D_801253F8;
     wp->scale.words[0]        = 0x2000200;
@@ -355,8 +355,8 @@ void func_80112C9C(ST06_ACTOR *wp)
     wp->accel_4C.z            = 0;
     wp->routine_1             = 0;
     wp->turn_64               = 0x80;
-    func_800322A8(wp, wp->value_E, 0);
-    wp->value_D = 0;
+    func_800322A8(wp, wp->work_2, 0);
+    wp->work_1 = 0;
     wp->routine_0++;
 }
 
@@ -369,7 +369,7 @@ void func_80112DB8(ST06_ACTOR *wp)
     if (Player_work.target_184 == wp)
     {
         pl->target_184 = NULL;
-        pl->flags_0 &= ~2;
+        pl->be_flag &= ~TRANS;
         pl->flags_bd |= 0x80;
         cam.x = wp->value_180.x;
         cam.y = wp->value_180.y - 0x20;
@@ -380,32 +380,32 @@ void func_80112DB8(ST06_ACTOR *wp)
         wp->routine_0 = 2;
         return;
     }
-    if (wp->value_D == 0)
+    if (wp->work_1 == 0)
     {
         func_80032488(wp);
         return;
     }
-    func_800322A8(wp, wp->value_E, 0);
-    wp->value_D = 0;
+    func_800322A8(wp, wp->work_2, 0);
+    wp->work_1 = 0;
 }
 
 void func_80112ED0(STAGE_OBJ *wp)
 {
     Obj_pos_set(wp, wp->value_44.half[0], 0, 0);
-    if (wp->u_C.b.byte_D == 0)
+    if (wp->u_C.b.work_1 == 0)
     {
         func_80032488(wp);
     }
     else
     {
-        func_800322A8(wp, wp->u_E.b.byte_E, 0);
-        wp->u_C.b.byte_D = 0;
+        func_800322A8(wp, wp->u_E.b.work_2, 0);
+        wp->u_C.b.work_1 = 0;
     }
 }
 
 void func_80112F34(ST06_ACTOR *wp)
 {
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     Model_work_init(wp, NULL);
     wp->data_10               = D_801253F8;
     wp->scale.words[0]        = 0x2000200;
@@ -433,8 +433,8 @@ void func_80112F34(ST06_ACTOR *wp)
     wp->accel_4C.y            = 0;
     wp->accel_4C.z            = 0;
     wp->turn_64               = 0x80;
-    func_800322A8(wp, wp->value_E, 0);
-    wp->value_D = 0;
+    func_800322A8(wp, wp->work_2, 0);
+    wp->work_1 = 0;
     wp->routine_0++;
 }
 
@@ -482,7 +482,7 @@ void func_80113158(ST06_ACTOR *wp)
         func_800322A8(wp, 0, 0);
         wp->routine_1 = 0;
         pl->flags_bd &= ~0x80;
-        pl->flags_0 |= 2;
+        pl->be_flag |= TRANS;
         wp->routine_0 = 1;
     }
     else
@@ -496,7 +496,7 @@ void func_8011320C(STAGE_OBJ *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
-    D_80125404[wp->variant_3](wp);
+    D_80125404[wp->type](wp);
     if (wp->anim_prev_AD != wp->anim_AC)
     {
         func_800322A8(wp, wp->anim_AC, 0);
@@ -505,7 +505,7 @@ void func_8011320C(STAGE_OBJ *wp)
     {
         func_80032488(wp);
     }
-    if (wp->flags_0 & 2)
+    if (wp->be_flag & TRANS)
     {
         Model_Shadow_Trans(wp, 0x50, 0x200, 0);
     }

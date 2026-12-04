@@ -37,7 +37,7 @@ void func_80103438(STAGE_ROOM *wp)
             if (++wp->timer_C == 0x20)
             {
                 wp->routine_4++;
-                Player_work.flags_0 ^= 2;
+                Player_work.be_flag ^= TRANS;
                 Scene_obj_ent_open(D_8012391C);
             }
             break;
@@ -83,7 +83,7 @@ void func_80103438(STAGE_ROOM *wp)
                 D_800C356D = 0;
                 D_800C3571 = 0xFF;
                 D_800C3570 = 2;
-                Player_work.flags_0 &= ~3;
+                Player_work.be_flag &= ~(MOVE | TRANS);
                 Player_work.value_76 = 0;
                 wp->flags_0          = 0;
             }
@@ -188,7 +188,7 @@ void func_80103998(ST06_OBJ *wp)
                 break;
             case 1:
                 *(uint8 *)D_800BBA90 |= 3;
-                wp->flags_0 = 0;
+                wp->be_flag = 0;
                 break;
         }
     }
@@ -236,21 +236,21 @@ void func_80103B0C(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x32)
     {
         child               = wp->child_28;
-        child->u_C.b.byte_D = 0;
+        child->u_C.b.work_1 = 0;
     }
     if (wp->frame_10 == 0x78)
     {
         child               = wp->child_28;
         child->routine_1    = 3;
         child->routine_2    = 0;
-        child->u_C.b.byte_D = 0;
+        child->u_C.b.work_1 = 0;
     }
     if (wp->frame_10 == 0x1C2)
     {
         child               = wp->child_28;
         child->routine_1    = 4;
         child->routine_2    = 0;
-        child->u_C.b.byte_D = 0;
+        child->u_C.b.work_1 = 0;
     }
 }
 
@@ -267,7 +267,7 @@ void func_80103B98(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x1E)
     {
         child               = wp->child_28;
-        child->u_C.b.byte_D = 0;
+        child->u_C.b.work_1 = 0;
     }
 }
 
@@ -284,14 +284,14 @@ void func_80103BE4(STAGE_ROOM *wp)
         child               = wp->child_28;
         child->routine_1    = 6;
         child->routine_2    = 0;
-        child->u_C.b.byte_D = 0;
+        child->u_C.b.work_1 = 0;
     }
     if (wp->frame_10 == 0x1E)
     {
         child               = wp->child_28;
         child->routine_1    = 7;
         child->routine_2    = 0;
-        child->u_C.b.byte_D = 0;
+        child->u_C.b.work_1 = 0;
     }
 }
 
@@ -335,26 +335,26 @@ void func_80103CD8(STAGE_ROOM *wp)
         child            = wp->child_28;
         child->routine_1 = 9;
         child->routine_2 = 0;
-        child->u_C.b.byte_D++;
+        child->u_C.b.work_1++;
     }
     if (wp->frame_10 == 0x6E)
     {
         child               = wp->child_28;
-        child->u_C.b.byte_D = 0;
+        child->u_C.b.work_1 = 0;
     }
     if (wp->frame_10 == 0xBE)
     {
         child               = wp->child_28;
         child->routine_1    = 0xA;
         child->routine_2    = 0;
-        child->u_C.b.byte_D = 0;
+        child->u_C.b.work_1 = 0;
     }
     if (wp->frame_10 == 0xFA)
     {
         child               = wp->child_28;
         child->routine_1    = 0xB;
         child->routine_2    = 0;
-        child->u_C.b.byte_D = 0;
+        child->u_C.b.work_1 = 0;
     }
 }
 
@@ -371,7 +371,7 @@ void func_80103DC8(STAGE_ROOM *wp)
         child               = wp->child_28;
         child->routine_1    = 0xC;
         child->routine_2    = 0;
-        child->u_C.b.byte_D = 0;
+        child->u_C.b.work_1 = 0;
     }
 }
 
@@ -384,7 +384,7 @@ void func_80103DF4(STAGE_ROOM *wp)
         child               = wp->child_28;
         child->routine_1    = 0xD;
         child->routine_2    = 0;
-        child->u_C.b.byte_D = 0;
+        child->u_C.b.work_1 = 0;
     }
 }
 
@@ -398,25 +398,25 @@ void func_80103E20(STAGE_ROOM *wp)
             child               = wp->child_28;
             child->routine_1    = 0xE;
             child->routine_2    = 0;
-            child->u_C.b.byte_D = 0;
+            child->u_C.b.work_1 = 0;
             break;
         case 0x168:
             child               = wp->child_28;
             child->routine_1    = 0xF;
             child->routine_2    = 0;
-            child->u_C.b.byte_D = 0;
+            child->u_C.b.work_1 = 0;
             break;
         case 0x190:
             child               = wp->child_28;
             child->routine_1    = 0x10;
             child->routine_2    = 0;
-            child->u_C.b.byte_D = 0;
+            child->u_C.b.work_1 = 0;
             break;
         case 0x1E0:
             child               = wp->child_28;
             child->routine_1    = 0x11;
             child->routine_2    = 0;
-            child->u_C.b.byte_D = 0;
+            child->u_C.b.work_1 = 0;
             break;
     }
 }
@@ -430,7 +430,7 @@ void func_80103EA4(STAGE_ROOM *wp)
         child               = wp->child_28;
         child->routine_1    = 0x12;
         child->routine_2    = 0;
-        child->u_C.b.byte_D = 0;
+        child->u_C.b.work_1 = 0;
     }
 }
 
@@ -486,9 +486,9 @@ void func_8010400C(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x1E)
     {
         Scene_obj_ent_open(D_80123EFC);
-        wp->child_24->variant_3    = 0;
-        wp->child_24->u_E.b.byte_E = 0;
-        wp->child_24->u_C.b.byte_D = 1;
+        wp->child_24->type         = 0;
+        wp->child_24->u_E.b.work_2 = 0;
+        wp->child_24->u_C.b.work_1 = 1;
         wp->child_24->rotation.y   = 0x800;
         Sce_event_next();
     }
@@ -499,8 +499,8 @@ void func_80104084(STAGE_ROOM *wp)
     if (wp->frame_10 == 1)
     {
         wp->child_24->value_44.half[0] = 0x140;
-        wp->child_24->u_E.b.byte_E     = 2;
-        wp->child_24->u_C.b.byte_D     = 1;
+        wp->child_24->u_E.b.work_2     = 2;
+        wp->child_24->u_C.b.work_1     = 1;
         wp->child_24->routine_0        = 2;
     }
     if (wp->frame_10 == 0x5B)
@@ -524,8 +524,8 @@ void func_80104084(STAGE_ROOM *wp)
         wp->child_24->position_fixed.v.y = 0xFCFF0000;
         wp->child_24->position_fixed.v.z = 0x4C00000;
         wp->child_24->rotation.y         = 0xCF6;
-        wp->child_24->u_E.b.byte_E       = 0;
-        wp->child_24->u_C.b.byte_D       = 1;
+        wp->child_24->u_E.b.work_2       = 0;
+        wp->child_24->u_C.b.work_1       = 1;
         wp->child_24->value_44.half[0]   = 0;
         Sce_event_next();
     }
@@ -535,8 +535,8 @@ void func_801041FC(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0x1F)
     {
-        wp->child_24->u_E.b.byte_E = 8;
-        wp->child_24->u_C.b.byte_D = 1;
+        wp->child_24->u_E.b.work_2 = 8;
+        wp->child_24->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 6);
     }
     if (wp->frame_10 >= 0x33 && !(Moji_flag & 0x08000000))
@@ -556,8 +556,8 @@ void func_801041FC(STAGE_ROOM *wp)
         wp->child_24->position_fixed.v.y = 0xFCFF0000;
         wp->child_24->position_fixed.v.z = 0x3850000;
         wp->child_24->rotation.y         = 0x800;
-        wp->child_24->u_E.b.byte_E       = 1;
-        wp->child_24->u_C.b.byte_D       = 1;
+        wp->child_24->u_E.b.work_2       = 1;
+        wp->child_24->u_C.b.work_1       = 1;
         Sce_event_next();
     }
 }
@@ -601,7 +601,7 @@ void func_801043FC(STAGE_ROOM *wp)
         STAGE_PL.value_442   = 0x800;
         STAGE_PL.value_448   = 0x30;
         Scene_obj_ent_open(&D_80123EFC[0]);
-        wp->child_24->variant_3          = 0;
+        wp->child_24->type               = 0;
         wp->child_24->position.x         = 0x51;
         wp->child_24->position.y         = -1;
         wp->child_24->position.z         = -0x51;
@@ -609,8 +609,8 @@ void func_801043FC(STAGE_ROOM *wp)
         wp->child_24->position_fixed.v.y = 0xFFFF0000;
         wp->child_24->position_fixed.v.z = 0xFFAF0000;
         wp->child_24->rotation.y         = 0x800;
-        wp->child_24->u_E.b.byte_E       = 0;
-        wp->child_24->u_C.b.byte_D       = 1;
+        wp->child_24->u_E.b.work_2       = 0;
+        wp->child_24->u_C.b.work_1       = 1;
         wp->child_24->value_44.half[0]   = 0;
         Scene_obj_ent_open(&D_80123EFC[1]);
         Scene_obj_ent_open(&D_80123EFC[2]);
@@ -642,8 +642,8 @@ void func_801045B4(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x3D)
     {
         Sce_event_next();
-        STAGE_PL_OBJ->flags_0 &= ~2;
-        wp->child_24->flags_0 &= ~2;
+        STAGE_PL_OBJ->be_flag &= ~TRANS;
+        wp->child_24->be_flag &= ~TRANS;
     }
 }
 
@@ -653,9 +653,9 @@ void func_80104654(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x1F)
     {
         child               = wp->child_28;
-        child->u_E.b.byte_E = 8;
+        child->u_E.b.work_2 = 8;
         child               = wp->child_28;
-        child->u_C.b.byte_D = 1;
+        child->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 0x37);
     }
     if ((wp->frame_10 >= 0x33) && !(Moji_flag & 0x08000000))
@@ -671,14 +671,14 @@ void func_801046DC(STAGE_ROOM *wp)
     if (wp->frame_10 == 1)
     {
         child = wp->child_24;
-        child->flags_0 |= 2;
+        child->be_flag |= TRANS;
     }
     if (wp->frame_10 == 0x10)
     {
         child               = wp->child_24;
-        child->u_E.b.byte_E = 8;
+        child->u_E.b.work_2 = 8;
         child               = wp->child_24;
-        child->u_C.b.byte_D = 1;
+        child->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 0x38);
     }
     if ((wp->frame_10 >= 0x20) && !(Moji_flag & 0x08000000))
@@ -693,14 +693,14 @@ void func_8010478C(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 1)
     {
-        Player_work.flags_0 |= 2;
+        Player_work.be_flag |= TRANS;
     }
     if (wp->frame_10 == 0x10)
     {
         child               = wp->child_2C;
-        child->u_E.b.byte_E = 8;
+        child->u_E.b.work_2 = 8;
         child               = wp->child_2C;
-        child->u_C.b.byte_D = 1;
+        child->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 0x39);
     }
     if ((wp->frame_10 >= 0x20) && !(Moji_flag & 0x08000000))
@@ -715,9 +715,9 @@ void func_8010483C(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x10)
     {
         child               = wp->child_28;
-        child->u_E.b.byte_E = 8;
+        child->u_E.b.work_2 = 8;
         child               = wp->child_28;
-        child->u_C.b.byte_D = 1;
+        child->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 0x3AU);
     }
     if ((wp->frame_10 >= 0x20) && !(Moji_flag & 0x08000000))
@@ -732,9 +732,9 @@ void func_801048C4(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x10)
     {
         child               = wp->child_2C;
-        child->u_E.b.byte_E = 8;
+        child->u_E.b.work_2 = 8;
         child               = wp->child_2C;
-        child->u_C.b.byte_D = 1;
+        child->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 0x3BU);
     }
     if ((wp->frame_10 >= 0x20) && !(Moji_flag & 0x08000000))
@@ -754,11 +754,11 @@ void func_8010494C(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x1F)
     {
         Sound_call(0x18D, 0, 0);
-        wp->child_30->u_E.b.byte_E = 8;
-        wp->child_30->u_C.b.byte_D = 1;
+        wp->child_30->u_E.b.work_2 = 8;
+        wp->child_30->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 0x3C);
-        wp->child_24->u_E.b.byte_E = 1;
-        wp->child_24->u_C.b.byte_D = 1;
+        wp->child_24->u_E.b.work_2 = 1;
+        wp->child_24->u_C.b.work_1 = 1;
         Player_work.value_448      = 0xC;
     }
     if (wp->frame_10 >= 0x20 && wp->frame_10 < 0x3F)
@@ -769,8 +769,8 @@ void func_8010494C(STAGE_ROOM *wp)
     }
     if (wp->frame_10 == 0x3F)
     {
-        wp->child_24->u_E.b.byte_E = 0;
-        wp->child_24->u_C.b.byte_D = 1;
+        wp->child_24->u_E.b.work_2 = 0;
+        wp->child_24->u_C.b.work_1 = 1;
         Player_work.value_448      = 0x30;
     }
     if ((wp->frame_10 >= 0x4A) && !(Moji_flag & 0x08000000))
@@ -783,15 +783,15 @@ void func_80104AAC(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0x10)
     {
-        wp->child_30->u_E.b.byte_E            = 1;
-        wp->child_30->u_C.b.byte_D            = 1;
+        wp->child_30->u_E.b.work_2            = 1;
+        wp->child_30->u_C.b.work_1            = 1;
         wp->child_30->value_44.words.fraction = 0x3C;
         MojiTaskExec2(0, 0x3DU);
     }
     if (wp->frame_10 >= 0x56)
     {
-        wp->child_30->u_E.b.byte_E            = 0;
-        wp->child_30->u_C.b.byte_D            = 1;
+        wp->child_30->u_E.b.work_2            = 0;
+        wp->child_30->u_C.b.work_1            = 1;
         wp->child_30->value_44.words.fraction = 0;
     }
     if ((wp->frame_10 >= 0x57) && !(Moji_flag & 0x08000000))
@@ -806,9 +806,9 @@ void func_80104B74(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x10)
     {
         child               = wp->child_2C;
-        child->u_E.b.byte_E = 8;
+        child->u_E.b.work_2 = 8;
         child               = wp->child_2C;
-        child->u_C.b.byte_D = 1;
+        child->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 0x3EU);
     }
     if ((wp->frame_10 >= 0x20) && !(Moji_flag & 0x08000000))
@@ -821,13 +821,13 @@ void func_80104BFC(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0x10)
     {
-        wp->child_28->u_E.b.byte_E = 8;
-        wp->child_28->u_C.b.byte_D = 1;
+        wp->child_28->u_E.b.work_2 = 8;
+        wp->child_28->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 0x3F);
     }
     if (wp->frame_10 >= 0x20 && !(Moji_flag & 0x08000000))
     {
-        Player_work.flags_0 &= ~2;
+        Player_work.be_flag &= ~TRANS;
         Sce_event_next();
     }
 }
@@ -838,9 +838,9 @@ void func_80104C98(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x10)
     {
         child               = wp->child_2C;
-        child->u_E.b.byte_E = 8;
+        child->u_E.b.work_2 = 8;
         child               = wp->child_2C;
-        child->u_C.b.byte_D = 1;
+        child->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 0x40);
     }
     if ((wp->frame_10 >= 0x20) && !(Moji_flag & 0x08000000))
@@ -887,9 +887,9 @@ void func_80104DF8(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x1E)
     {
         Scene_obj_ent_open(D_80123EFC);
-        wp->child_24->variant_3    = 0;
-        wp->child_24->u_E.b.byte_E = 0;
-        wp->child_24->u_C.b.byte_D = 1;
+        wp->child_24->type         = 0;
+        wp->child_24->u_E.b.work_2 = 0;
+        wp->child_24->u_C.b.work_1 = 1;
         wp->child_24->rotation.y   = 0x800;
         Sce_event_next();
     }
@@ -900,8 +900,8 @@ void func_80104E70(STAGE_ROOM *wp)
     if (wp->frame_10 == 1)
     {
         wp->child_24->value_44.half[0] = 0x140;
-        wp->child_24->u_E.b.byte_E     = 2;
-        wp->child_24->u_C.b.byte_D     = 1;
+        wp->child_24->u_E.b.work_2     = 2;
+        wp->child_24->u_C.b.work_1     = 1;
         wp->child_24->routine_0        = 2;
     }
     if (wp->frame_10 == 0x5B)
@@ -925,8 +925,8 @@ void func_80104E70(STAGE_ROOM *wp)
         wp->child_24->position_fixed.v.y = 0xFCFF0000;
         wp->child_24->position_fixed.v.z = 0x4C00000;
         wp->child_24->rotation.y         = 0xCF6;
-        wp->child_24->u_E.b.byte_E       = 0;
-        wp->child_24->u_C.b.byte_D       = 1;
+        wp->child_24->u_E.b.work_2       = 0;
+        wp->child_24->u_C.b.work_1       = 1;
         wp->child_24->value_44.half[0]   = 0;
         Sce_event_next();
     }
@@ -938,9 +938,9 @@ void func_80104FE8(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x1F)
     {
         child               = wp->child_24;
-        child->u_E.b.byte_E = 8;
+        child->u_E.b.work_2 = 8;
         child               = wp->child_24;
-        child->u_C.b.byte_D = 1;
+        child->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 8);
     }
     if ((wp->frame_10 >= 0x33) && !(Moji_flag & 0x08000000))
@@ -966,8 +966,8 @@ void func_801050EC(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0x1F)
     {
-        wp->child_24->u_E.b.byte_E = 0x12;
-        wp->child_24->u_C.b.byte_D = 1;
+        wp->child_24->u_E.b.work_2 = 0x12;
+        wp->child_24->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 0xA);
     }
     if (wp->frame_10 >= 0x33 && !(Moji_flag & 0x08000000))
@@ -987,8 +987,8 @@ void func_801050EC(STAGE_ROOM *wp)
         wp->child_24->position_fixed.v.y = 0xFCFF0000;
         wp->child_24->position_fixed.v.z = 0x3850000;
         wp->child_24->rotation.y         = 0x800;
-        wp->child_24->u_E.b.byte_E       = 1;
-        wp->child_24->u_C.b.byte_D       = 1;
+        wp->child_24->u_E.b.work_2       = 1;
+        wp->child_24->u_C.b.work_1       = 1;
         Sce_event_next();
     }
 }
@@ -1032,7 +1032,7 @@ void func_801052F0(STAGE_ROOM *wp)
         STAGE_PL.value_442   = 0x800;
         STAGE_PL.value_448   = 0x30;
         Scene_obj_ent_open(&D_80123EFC[0]);
-        wp->child_24->variant_3          = 0;
+        wp->child_24->type               = 0;
         wp->child_24->position.x         = 0x51;
         wp->child_24->position.y         = -1;
         wp->child_24->position.z         = -0x51;
@@ -1040,8 +1040,8 @@ void func_801052F0(STAGE_ROOM *wp)
         wp->child_24->position_fixed.v.y = 0xFFFF0000;
         wp->child_24->position_fixed.v.z = 0xFFAF0000;
         wp->child_24->rotation.y         = 0x800;
-        wp->child_24->u_E.b.byte_E       = 0;
-        wp->child_24->u_C.b.byte_D       = 1;
+        wp->child_24->u_E.b.work_2       = 0;
+        wp->child_24->u_C.b.work_1       = 1;
         wp->child_24->value_44.half[0]   = 0;
         Scene_obj_ent_open(&D_80123EFC[1]);
         Scene_obj_ent_open(&D_80123EFC[2]);
@@ -1073,8 +1073,8 @@ void func_801054A8(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x3D)
     {
         Sce_event_next();
-        STAGE_PL_OBJ->flags_0 &= ~2;
-        wp->child_24->flags_0 &= ~2;
+        STAGE_PL_OBJ->be_flag &= ~TRANS;
+        wp->child_24->be_flag &= ~TRANS;
     }
 }
 
@@ -1084,9 +1084,9 @@ void func_80105548(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x1F)
     {
         child               = wp->child_28;
-        child->u_E.b.byte_E = 8;
+        child->u_E.b.work_2 = 8;
         child               = wp->child_28;
-        child->u_C.b.byte_D = 1;
+        child->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 0x37);
     }
     if ((wp->frame_10 >= 0x33) && !(Moji_flag & 0x08000000))
@@ -1102,14 +1102,14 @@ void func_801055D0(STAGE_ROOM *wp)
     if (wp->frame_10 == 1)
     {
         child = wp->child_24;
-        child->flags_0 |= 2;
+        child->be_flag |= TRANS;
     }
     if (wp->frame_10 == 0x10)
     {
         child               = wp->child_24;
-        child->u_E.b.byte_E = 8;
+        child->u_E.b.work_2 = 8;
         child               = wp->child_24;
-        child->u_C.b.byte_D = 1;
+        child->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 0x38);
     }
     if ((wp->frame_10 >= 0x20) && !(Moji_flag & 0x08000000))
@@ -1124,14 +1124,14 @@ void func_80105680(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 1)
     {
-        Player_work.flags_0 |= 2;
+        Player_work.be_flag |= TRANS;
     }
     if (wp->frame_10 == 0x10)
     {
         child               = wp->child_2C;
-        child->u_E.b.byte_E = 8;
+        child->u_E.b.work_2 = 8;
         child               = wp->child_2C;
-        child->u_C.b.byte_D = 1;
+        child->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 0x41);
     }
     if ((wp->frame_10 >= 0x20) && !(Moji_flag & 0x08000000))
@@ -1146,9 +1146,9 @@ void func_80105730(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x10)
     {
         child               = wp->child_28;
-        child->u_E.b.byte_E = 8;
+        child->u_E.b.work_2 = 8;
         child               = wp->child_28;
-        child->u_C.b.byte_D = 1;
+        child->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 0x42);
     }
     if ((wp->frame_10 >= 0x20) && !(Moji_flag & 0x08000000))
@@ -1163,9 +1163,9 @@ void func_801057B8(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x10)
     {
         child               = wp->child_2C;
-        child->u_E.b.byte_E = 8;
+        child->u_E.b.work_2 = 8;
         child               = wp->child_2C;
-        child->u_C.b.byte_D = 1;
+        child->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 0x43);
     }
     if ((wp->frame_10 >= 0x20) && !(Moji_flag & 0x08000000))
@@ -1185,11 +1185,11 @@ void func_80105840(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x1F)
     {
         Sound_call(0x18D, 0, 0);
-        wp->child_30->u_E.b.byte_E = 8;
-        wp->child_30->u_C.b.byte_D = 1;
+        wp->child_30->u_E.b.work_2 = 8;
+        wp->child_30->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 0x3C);
-        wp->child_24->u_E.b.byte_E = 1;
-        wp->child_24->u_C.b.byte_D = 1;
+        wp->child_24->u_E.b.work_2 = 1;
+        wp->child_24->u_C.b.work_1 = 1;
         Player_work.value_448      = 0xC;
     }
     if (wp->frame_10 >= 0x20 && wp->frame_10 < 0x3F)
@@ -1200,8 +1200,8 @@ void func_80105840(STAGE_ROOM *wp)
     }
     if (wp->frame_10 == 0x3F)
     {
-        wp->child_24->u_E.b.byte_E = 0;
-        wp->child_24->u_C.b.byte_D = 1;
+        wp->child_24->u_E.b.work_2 = 0;
+        wp->child_24->u_C.b.work_1 = 1;
         Player_work.value_448      = 0x30;
     }
     if ((wp->frame_10 >= 0x4A) && !(Moji_flag & 0x08000000))
@@ -1214,15 +1214,15 @@ void func_801059A0(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0x10)
     {
-        wp->child_30->u_E.b.byte_E            = 1;
-        wp->child_30->u_C.b.byte_D            = 1;
+        wp->child_30->u_E.b.work_2            = 1;
+        wp->child_30->u_C.b.work_1            = 1;
         wp->child_30->value_44.words.fraction = 0x3C;
         MojiTaskExec2(0, 0x3DU);
     }
     if (wp->frame_10 >= 0x56)
     {
-        wp->child_30->u_E.b.byte_E            = 0;
-        wp->child_30->u_C.b.byte_D            = 1;
+        wp->child_30->u_E.b.work_2            = 0;
+        wp->child_30->u_C.b.work_1            = 1;
         wp->child_30->value_44.words.fraction = 0;
     }
     if ((wp->frame_10 >= 0x57) && !(Moji_flag & 0x08000000))
@@ -1237,9 +1237,9 @@ void func_80105A68(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x10)
     {
         child               = wp->child_2C;
-        child->u_E.b.byte_E = 8;
+        child->u_E.b.work_2 = 8;
         child               = wp->child_2C;
-        child->u_C.b.byte_D = 1;
+        child->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 0x3EU);
     }
     if ((wp->frame_10 >= 0x20) && !(Moji_flag & 0x08000000))
@@ -1252,13 +1252,13 @@ void func_80105AF0(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0x10)
     {
-        wp->child_28->u_E.b.byte_E = 8;
-        wp->child_28->u_C.b.byte_D = 1;
+        wp->child_28->u_E.b.work_2 = 8;
+        wp->child_28->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 0x3F);
     }
     if (wp->frame_10 >= 0x20 && !(Moji_flag & 0x08000000))
     {
-        Player_work.flags_0 &= ~2;
+        Player_work.be_flag &= ~TRANS;
         Sce_event_next();
     }
 }
@@ -1269,9 +1269,9 @@ void func_80105B8C(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x10)
     {
         child               = wp->child_2C;
-        child->u_E.b.byte_E = 8;
+        child->u_E.b.work_2 = 8;
         child               = wp->child_2C;
-        child->u_C.b.byte_D = 1;
+        child->u_C.b.work_1 = 1;
         MojiTaskExec2(0, 0x40);
     }
     if ((wp->frame_10 >= 0x20) && !(Moji_flag & 0x08000000))

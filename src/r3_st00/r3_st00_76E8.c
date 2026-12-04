@@ -28,14 +28,14 @@ void func_801076E8(STAGE_STCOM15_WORK_4E0 *wp)
         Model_pose_unpack(wp);
         Model_parts_mtx_set_y(wp);
     }
-    if (wp->flags_0 & 2)
+    if (wp->be_flag & TRANS)
     {
         Model_Shadow_Trans(wp, 0x100, 0x200, 0);
     }
-    if ((wp->flags_0 & 1) && (ctl->flags_0 & 8))
+    if ((wp->be_flag & MOVE) && (ctl->flags_0 & 8))
     {
         ctl->pos_C = wp->joints_180[0];
-        func_800341BC(&ctl->pos_C, 0xD0, 0, 0x8000, wp->value_1, &ctl->hit_14, ctl->value_8 | 0x4880008, 0x800000, 0);
+        func_800341BC(&ctl->pos_C, 0xD0, 0, 0x8000, wp->work_id, &ctl->hit_14, ctl->value_8 | 0x4880008, 0x800000, 0);
     }
     ctl->hit_14 = 0;
 }
@@ -48,13 +48,13 @@ void func_801078B8(STAGE_STCOM15_WORK_4E0 *wp)
     ctl = &wp->ctl;
     if ((((ST00_PAIR_CTL *)&wp->ctl)->part_34 = Open_SHL_WORK()) != NULL)
     {
-        ((ST00_PAIR_CTL *)&wp->ctl)->part_34->flags_0      = 0x25;
-        ((ST00_PAIR_CTL *)&wp->ctl)->part_34->kind_2       = 0xA;
-        ((ST00_PAIR_CTL *)&wp->ctl)->part_34->variant_3    = 0;
-        ((ST00_PAIR_CTL *)&wp->ctl)->part_34->u_C.b.byte_C = wp->value_1;
-        ((ST00_PAIR_CTL *)&wp->ctl)->part_34->u_C.b.byte_D = 2;
-        ((ST00_PAIR_CTL *)&wp->ctl)->part_34->u_E.b.byte_E = 0x40;
-        ((ST00_PAIR_CTL *)&wp->ctl)->part_34->u_E.b.byte_F = 1;
+        ((ST00_PAIR_CTL *)&wp->ctl)->part_34->be_flag      = 0x25;
+        ((ST00_PAIR_CTL *)&wp->ctl)->part_34->id           = 0xA;
+        ((ST00_PAIR_CTL *)&wp->ctl)->part_34->type         = 0;
+        ((ST00_PAIR_CTL *)&wp->ctl)->part_34->u_C.b.work_0 = wp->work_id;
+        ((ST00_PAIR_CTL *)&wp->ctl)->part_34->u_C.b.work_1 = 2;
+        ((ST00_PAIR_CTL *)&wp->ctl)->part_34->u_E.b.work_2 = 0x40;
+        ((ST00_PAIR_CTL *)&wp->ctl)->part_34->u_E.b.work_3 = 1;
     }
     else
     {
@@ -62,18 +62,18 @@ void func_801078B8(STAGE_STCOM15_WORK_4E0 *wp)
     }
     if ((((ST00_PAIR_CTL *)ctl)->part_38 = Open_SHL_WORK()) != NULL)
     {
-        ((ST00_PAIR_CTL *)ctl)->part_38->flags_0      = 0x25;
-        ((ST00_PAIR_CTL *)ctl)->part_38->kind_2       = 0xA;
-        ((ST00_PAIR_CTL *)ctl)->part_38->variant_3    = 1;
-        ((ST00_PAIR_CTL *)ctl)->part_38->u_C.b.byte_C = wp->value_1;
-        ((ST00_PAIR_CTL *)ctl)->part_38->u_C.b.byte_D = 4;
-        if (wp->variant_3 != 0)
+        ((ST00_PAIR_CTL *)ctl)->part_38->be_flag      = 0x25;
+        ((ST00_PAIR_CTL *)ctl)->part_38->id           = 0xA;
+        ((ST00_PAIR_CTL *)ctl)->part_38->type         = 1;
+        ((ST00_PAIR_CTL *)ctl)->part_38->u_C.b.work_0 = wp->work_id;
+        ((ST00_PAIR_CTL *)ctl)->part_38->u_C.b.work_1 = 4;
+        if (wp->type != 0)
         {
-            ((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.byte_E = 1;
+            ((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.work_2 = 1;
         }
         else
         {
-            ((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.byte_E = 0;
+            ((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.work_2 = 0;
         }
     }
     else
@@ -84,7 +84,7 @@ void func_801078B8(STAGE_STCOM15_WORK_4E0 *wp)
     wp->rotation.x          = 0;
     wp->rotation.z          = 0;
     *(uint32 *)&wp->turn_64 = 0;
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     Model_work_init(wp, NULL);
     wp->scale.words[0]       = 0x02000200;
     wp->scale.words[1]       = 0x200;
@@ -93,8 +93,8 @@ void func_801078B8(STAGE_STCOM15_WORK_4E0 *wp)
     *(uint32 *)&ctl->value_8 = 0;
     ctl->hit_14              = 0;
     ctl->value_18            = 0;
-    Track_reset(ctl->track_24, D_8009884C[wp->kind_2][wp->variant_3].value_F, -0x60);
-    life                 = D_8009884C[wp->kind_2][wp->variant_3].life_8 << 5;
+    Track_reset(ctl->track_24, D_8009884C[wp->id][wp->type].value_F, -0x60);
+    life                 = D_8009884C[wp->id][wp->type].life_8 << 5;
     wp->data_78          = D_8011C0A4;
     wp->data_10          = NULL;
     wp->life_6E          = life;
@@ -102,7 +102,7 @@ void func_801078B8(STAGE_STCOM15_WORK_4E0 *wp)
     wp->life_prev_B2     = life;
     wp->position.y       = Obj_ceiling_height_get(wp);
     wp->position_fixed.y = wp->position.y << 16;
-    if (wp->variant_3 != 0)
+    if (wp->type != 0)
     {
         ((ST00_10C *)wp)->value_107 = -1;
         wp->routine_0               = 1;
@@ -156,12 +156,12 @@ void func_80107B48(STAGE_STCOM15_WORK_4E0 *wp)
             switch (wp->routine_1)
             {
                 case 3:
-                    wp->routine_1 = wp->param_D;
+                    wp->routine_1 = wp->work_1;
                     break;
                 case 0:
                 case 4:
                     wp->routine_1 = 3;
-                    wp->param_D   = 1;
+                    wp->work_1    = 1;
                     break;
                 case 2:
                     wp->routine_1 = 1;
@@ -211,7 +211,7 @@ void func_80107D04(STAGE_STCOM15_WORK_4E0 *wp)
         {
             case 3:
             case 10:
-                wp->routine_1 = wp->param_D;
+                wp->routine_1 = wp->work_1;
                 break;
             case 4:
                 if (wp->life_6E <= 0)
@@ -235,14 +235,14 @@ void func_80107D04(STAGE_STCOM15_WORK_4E0 *wp)
     {
         (*(sint16 *)&ctl->u_3C)--;
     }
-    if (wp->flags_0 & 2)
+    if (wp->be_flag & TRANS)
     {
         Model_Shadow_Trans(wp, 0x100, 0x200, 0);
     }
-    if ((wp->flags_0 & 1) && (ctl->flags_0 & 8))
+    if ((wp->be_flag & MOVE) && (ctl->flags_0 & 8))
     {
         ctl->pos_C = wp->joints_180[0];
-        func_800341BC(&ctl->pos_C, 0xD0, 0, 0x8000, wp->value_1, &ctl->hit_14, ctl->value_8 | 0x4880000, 0x800000, 0);
+        func_800341BC(&ctl->pos_C, 0xD0, 0, 0x8000, wp->work_id, &ctl->hit_14, ctl->value_8 | 0x4880000, 0x800000, 0);
     }
     ctl->hit_14 = 0;
 }
@@ -302,7 +302,7 @@ void func_80107FAC(STAGE_STCOM15_WORK_4E0 *wp)
                 else
                 {
                     wp->routine_1 = 3;
-                    wp->param_D   = 6;
+                    wp->work_1    = 6;
                 }
                 *(uint16 *)&wp->routine_2 = 0;
                 break;
@@ -316,7 +316,7 @@ void func_80107FAC(STAGE_STCOM15_WORK_4E0 *wp)
                 else
                 {
                     wp->routine_1 = 3;
-                    wp->param_D   = 2;
+                    wp->work_1    = 2;
                 }
                 *(uint16 *)&wp->routine_2 = 0;
                 ctl->level_6              = 0x3C;
@@ -333,7 +333,7 @@ void func_80107FAC(STAGE_STCOM15_WORK_4E0 *wp)
             if (STCOM_ABS(wp->position.y - wp->position_prev.y) > 0x20)
             {
                 wp->routine_1             = 3;
-                wp->param_D               = 1;
+                wp->work_1                = 1;
                 *(uint16 *)&wp->routine_2 = 0;
                 wp->anim_AC               = wp->anim_prev_AD;
                 wp->position              = wp->position_prev;
@@ -342,7 +342,7 @@ void func_80107FAC(STAGE_STCOM15_WORK_4E0 *wp)
             else if (hit & 0xF00)
             {
                 wp->routine_1             = 3;
-                wp->param_D               = 1;
+                wp->work_1                = 1;
                 *(uint16 *)&wp->routine_2 = 0;
                 wp->anim_AC               = wp->anim_prev_AD;
             }
@@ -372,7 +372,7 @@ void func_80108220(STAGE_STCOM15_WORK_4E0 *wp)
             if (dx < ST00_AREA_TBL[0].w && dz < ST00_AREA_TBL[0].d)
             {
                 wp->routine_1 = 10;
-                wp->param_D   = 9;
+                wp->work_1    = 9;
             }
             else
             {
@@ -391,7 +391,7 @@ void func_80108220(STAGE_STCOM15_WORK_4E0 *wp)
                     if (func_80031DCC(&wp->position_fixed, wp->rotation.y, 0x80, &pl->position_fixed, pl->rotation.y, 0x800) == 0)
                     {
                         wp->routine_1 = 3;
-                        wp->param_D   = 0xD;
+                        wp->work_1    = 0xD;
                     }
                     else
                     {
@@ -403,7 +403,7 @@ void func_80108220(STAGE_STCOM15_WORK_4E0 *wp)
                     if (func_80031DCC(&wp->position_fixed, wp->rotation.y, 0x400, &pl->position_fixed, pl->rotation.y, 0x800) == 0)
                     {
                         wp->routine_1 = 3;
-                        wp->param_D   = 0xC;
+                        wp->work_1    = 0xC;
                     }
                     else
                     {
@@ -467,7 +467,7 @@ void func_801084D4(STAGE_STCOM15_WORK_4E0 *wp)
             if (STCOM_ABS(wp->position.y - wp->position_prev.y) > 0x20)
             {
                 wp->routine_1             = 3;
-                wp->param_D               = 2;
+                wp->work_1                = 2;
                 *(uint16 *)&wp->routine_2 = 0;
                 wp->anim_AC               = wp->anim_prev_AD;
                 wp->position              = wp->position_prev;
@@ -477,7 +477,7 @@ void func_801084D4(STAGE_STCOM15_WORK_4E0 *wp)
             else if (hit & 0xF00)
             {
                 wp->routine_1             = 3;
-                wp->param_D               = 2;
+                wp->work_1                = 2;
                 *(uint16 *)&wp->routine_2 = 0;
                 wp->anim_AC               = wp->anim_prev_AD;
                 ctl->level_6              = ctl->timer_4;
@@ -485,7 +485,7 @@ void func_801084D4(STAGE_STCOM15_WORK_4E0 *wp)
             else if (func_80031E60(&pl->position_fixed, pl->rotation.y, 0x800, &wp->position_fixed, wp->rotation.y, 0x400) != 0)
             {
                 wp->routine_1             = 3;
-                wp->param_D               = 1;
+                wp->work_1                = 1;
                 *(uint16 *)&wp->routine_2 = 0;
                 wp->anim_AC               = wp->anim_prev_AD;
                 ctl->level_6              = ctl->timer_4;
@@ -497,9 +497,9 @@ void func_801084D4(STAGE_STCOM15_WORK_4E0 *wp)
                     fx = func_80031618();
                     if (fx != NULL)
                     {
-                        fx->flags_0   = 5;
-                        fx->kind_2    = 0x80;
-                        fx->variant_3 = 0x42;
+                        fx->be_flag = MOVE | MODEL;
+                        fx->id      = 0x80;
+                        fx->type    = 0x42;
                         Obj_pos_set(wp, D_8011C14C[i], 0, 0);
                         fx->sprite.position   = wp->position;
                         fx->sprite.position.y = Obj_ceiling_height_get(wp);
@@ -578,10 +578,10 @@ void func_801087D0(STAGE_STCOM15_WORK_4E0 *wp)
                     fx = func_80031618();
                     if (fx != NULL)
                     {
-                        fx->flags_0   = 5;
-                        fx->kind_2    = 0x80;
-                        fx->variant_3 = 0x42;
-                        fx->value_D   = 2;
+                        fx->be_flag = MOVE | MODEL;
+                        fx->id      = 0x80;
+                        fx->type    = 0x42;
+                        fx->value_D = 2;
                         Obj_pos_set(wp, D_8011C154[i], 0, 0);
                         fx->sprite.position   = wp->position;
                         fx->sprite.position.y = Obj_ceiling_height_get(wp);
@@ -606,10 +606,10 @@ void func_801087D0(STAGE_STCOM15_WORK_4E0 *wp)
                     fx = func_80031618();
                     if (fx != NULL)
                     {
-                        fx->flags_0   = 5;
-                        fx->kind_2    = 0x80;
-                        fx->variant_3 = 0x42;
-                        fx->value_D   = 2;
+                        fx->be_flag = MOVE | MODEL;
+                        fx->id      = 0x80;
+                        fx->type    = 0x42;
+                        fx->value_D = 2;
                         Obj_pos_set(wp, D_8011C154[i], 0, 0);
                         fx->sprite.position = wp->position;
                         wp->position        = wp->position_prev;
@@ -821,9 +821,9 @@ void func_80109180(STAGE_STCOM15_WORK_4E0 *wp)
                     fx = func_80031618();
                     if (fx != NULL)
                     {
-                        fx->flags_0    = 5;
-                        fx->kind_2     = 0x80;
-                        fx->variant_3  = 0x40;
+                        fx->be_flag    = MOVE | MODEL;
+                        fx->id         = 0x80;
+                        fx->type       = 0x40;
                         pos            = wp->position;
                         fixed          = wp->position_fixed;
                         wp->rotation.y = (wp->rotation.y + D_8011C15C[wp->routine_3]) & 0xFFF;
@@ -859,11 +859,11 @@ void func_80109180(STAGE_STCOM15_WORK_4E0 *wp)
             wp->position_fixed.y = wp->position.y << 16;
             if (Obj_map_push_out(wp) & 0x1000)
             {
-                wp->flags_0 &= ~2;
+                wp->be_flag &= ~TRANS;
                 i = func_80031E60(&pl->position_fixed, pl->rotation.y, 0x800, &wp->position_fixed, wp->rotation.y, 0x400);
-                if (!(((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.byte_E & 1))
+                if (!(((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.work_2 & 1))
                 {
-                    if ((((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.byte_E & 0x10) || i != 0)
+                    if ((((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.work_2 & 0x10) || i != 0)
                     {
                         ((ST00_PAIR_CTL *)ctl)->part_34->routine_1 = 2;
                     }
@@ -872,9 +872,9 @@ void func_80109180(STAGE_STCOM15_WORK_4E0 *wp)
                         ((ST00_PAIR_CTL *)ctl)->part_34->routine_1 = 1;
                     }
                 }
-                if (!(((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.byte_E & 1))
+                if (!(((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.work_2 & 1))
                 {
-                    if ((((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.byte_E & 0x10) || i != 0)
+                    if ((((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.work_2 & 0x10) || i != 0)
                     {
                         ((ST00_PAIR_CTL *)ctl)->part_38->routine_1 = 2;
                     }
@@ -892,9 +892,9 @@ void func_80109180(STAGE_STCOM15_WORK_4E0 *wp)
                     {
                         break;
                     }
-                    fx->flags_0                      = 5;
-                    fx->kind_2                       = 0x80;
-                    fx->variant_3                    = 0x40;
+                    fx->be_flag                      = MOVE | MODEL;
+                    fx->id                           = 0x80;
+                    fx->type                         = 0x40;
                     fx->sprite.position              = wp->joints_180[i];
                     ST00_PART_FLAGS_F8(wp)[i].hide_3 = -1;
                 }
@@ -904,13 +904,13 @@ void func_80109180(STAGE_STCOM15_WORK_4E0 *wp)
             wp->position_fixed.y = wp->position.y << 16;
             break;
         case 4:
-            if ((((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.byte_E & 1) && (((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.byte_E & 1))
+            if ((((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.work_2 & 1) && (((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.work_2 & 1))
             {
                 func_8005D6E8(wp);
                 func_8003187C(wp);
                 Close_SHL_WORK(((ST00_PAIR_CTL *)ctl)->part_34);
                 Close_SHL_WORK(((ST00_PAIR_CTL *)ctl)->part_38);
-                func_80047228(wp, &wp->joints_180[0], wp->variant_3);
+                func_80047228(wp, &wp->joints_180[0], wp->type);
             }
             break;
     }
@@ -969,9 +969,9 @@ void func_80109638(STAGE_STCOM15_WORK_4E0 *wp)
                         fx = func_80031618();
                         if (fx != NULL)
                         {
-                            fx->flags_0   = 5;
-                            fx->kind_2    = 0x80;
-                            fx->variant_3 = 0x42;
+                            fx->be_flag = MOVE | MODEL;
+                            fx->id      = 0x80;
+                            fx->type    = 0x42;
                             Obj_pos_set(wp, D_8011C168[i], 0, 0);
                             fx->sprite.position = wp->position;
                             wp->position        = wp->position_prev;
@@ -1055,10 +1055,10 @@ void func_801098F0(STAGE_STCOM15_WORK_4E0 *wp)
                         fx = func_80031618();
                         if (fx != NULL)
                         {
-                            fx->flags_0   = 5;
-                            fx->kind_2    = 0x80;
-                            fx->variant_3 = 0x42;
-                            fx->value_D   = 2;
+                            fx->be_flag = MOVE | MODEL;
+                            fx->id      = 0x80;
+                            fx->type    = 0x42;
+                            fx->value_D = 2;
                             Obj_pos_set(wp, D_8011C170[i], 0, 0);
                             fx->sprite.position = wp->position;
                             wp->position        = wp->position_prev;
@@ -1088,14 +1088,14 @@ void func_801098F0(STAGE_STCOM15_WORK_4E0 *wp)
             if (wp->value_80 <= 0xC7FFF)
             {
                 wp->routine_1             = 3;
-                wp->param_D               = 0xD;
+                wp->work_1                = 0xD;
                 *(uint16 *)&wp->routine_2 = 0;
                 wp->anim_AC               = wp->anim_prev_AD;
             }
             else
             {
                 wp->routine_1             = 0xA;
-                wp->param_D               = 8;
+                wp->work_1                = 8;
                 *(uint16 *)&wp->routine_2 = 0;
                 wp->anim_AC               = wp->anim_prev_AD;
             }
@@ -1138,11 +1138,11 @@ void func_80109BD8(STAGE_STCOM15_WORK_4E0 *wp)
                 }
                 else if (ctl->timer_4 == 8)
                 {
-                    if (!(((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.byte_E & 1))
+                    if (!(((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.work_2 & 1))
                     {
                         ((ST00_PAIR_CTL *)ctl)->part_34->routine_1 = 4;
                     }
-                    if (!(((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.byte_E & 1))
+                    if (!(((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.work_2 & 1))
                     {
                         ((ST00_PAIR_CTL *)ctl)->part_38->routine_1 = 4;
                     }
@@ -1154,15 +1154,15 @@ void func_80109BD8(STAGE_STCOM15_WORK_4E0 *wp)
             }
             // fall through
         case 2:
-            if (ctl->timer_4 == 0 && (((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.byte_E & 5) &&
-                (((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.byte_E & 5))
+            if (ctl->timer_4 == 0 && (((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.work_2 & 5) &&
+                (((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.work_2 & 5))
             {
                 wp->routine_2 = 3;
                 wp->anim_AC++;
                 ctl->timer_4 = 10;
                 mask         = ~4;
-                ((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.byte_E &= mask;
-                ((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.byte_E &= mask;
+                ((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.work_2 &= mask;
+                ((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.work_2 &= mask;
             }
             else
             {
@@ -1174,15 +1174,15 @@ void func_80109BD8(STAGE_STCOM15_WORK_4E0 *wp)
             }
             // fall through
         case 3:
-            if (ctl->timer_4 == 0 && (((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.byte_E & 3) &&
-                (((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.byte_E & 3))
+            if (ctl->timer_4 == 0 && (((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.work_2 & 3) &&
+                (((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.work_2 & 3))
             {
                 wp->routine_2 = 4;
                 wp->anim_AC++;
                 ctl->timer_4 = 0xB;
                 mask         = ~2;
-                ((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.byte_E &= mask;
-                ((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.byte_E &= mask;
+                ((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.work_2 &= mask;
+                ((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.work_2 &= mask;
             }
             else
             {
@@ -1192,8 +1192,8 @@ void func_80109BD8(STAGE_STCOM15_WORK_4E0 *wp)
                 }
                 else
                 {
-                    ((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.byte_E |= 8;
-                    ((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.byte_E |= 8;
+                    ((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.work_2 |= 8;
+                    ((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.work_2 |= 8;
                 }
                 break;
             }
@@ -1210,7 +1210,7 @@ void func_80109BD8(STAGE_STCOM15_WORK_4E0 *wp)
             else
             {
                 wp->routine_1 = 3;
-                wp->param_D   = 2;
+                wp->work_1    = 2;
             }
             *(uint16 *)&wp->routine_2 = 0;
             ctl->level_6              = 0x3C;
@@ -1254,11 +1254,11 @@ void func_80109F6C(STAGE_STCOM15_WORK_4E0 *wp)
                 }
                 else if (ctl->timer_4 == 8)
                 {
-                    if (!(((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.byte_E & 1))
+                    if (!(((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.work_2 & 1))
                     {
                         ((ST00_PAIR_CTL *)ctl)->part_34->routine_1 = 4;
                     }
-                    if (!(((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.byte_E & 1))
+                    if (!(((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.work_2 & 1))
                     {
                         ((ST00_PAIR_CTL *)ctl)->part_38->routine_1 = 4;
                     }
@@ -1270,15 +1270,15 @@ void func_80109F6C(STAGE_STCOM15_WORK_4E0 *wp)
             }
             // fall through
         case 2:
-            if (ctl->timer_4 == 0 && (((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.byte_E & 5) &&
-                (((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.byte_E & 5))
+            if (ctl->timer_4 == 0 && (((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.work_2 & 5) &&
+                (((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.work_2 & 5))
             {
                 wp->routine_2 = 3;
                 wp->anim_AC++;
                 ctl->timer_4 = 10;
                 mask         = ~4;
-                ((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.byte_E &= mask;
-                ((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.byte_E &= mask;
+                ((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.work_2 &= mask;
+                ((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.work_2 &= mask;
             }
             else
             {
@@ -1290,15 +1290,15 @@ void func_80109F6C(STAGE_STCOM15_WORK_4E0 *wp)
             }
             // fall through
         case 3:
-            if (ctl->timer_4 == 0 && (((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.byte_E & 3) &&
-                (((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.byte_E & 3))
+            if (ctl->timer_4 == 0 && (((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.work_2 & 3) &&
+                (((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.work_2 & 3))
             {
                 wp->routine_2 = 4;
                 wp->anim_AC++;
                 ctl->timer_4 = 0xB;
                 mask         = ~2;
-                ((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.byte_E &= mask;
-                ((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.byte_E &= mask;
+                ((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.work_2 &= mask;
+                ((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.work_2 &= mask;
             }
             else
             {
@@ -1308,8 +1308,8 @@ void func_80109F6C(STAGE_STCOM15_WORK_4E0 *wp)
                 }
                 else
                 {
-                    ((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.byte_E |= 8;
-                    ((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.byte_E |= 8;
+                    ((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.work_2 |= 8;
+                    ((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.work_2 |= 8;
                 }
                 break;
             }
@@ -1320,7 +1320,7 @@ void func_80109F6C(STAGE_STCOM15_WORK_4E0 *wp)
                 break;
             }
             wp->routine_1             = 0xA;
-            wp->param_D               = 8;
+            wp->work_1                = 8;
             *(uint16 *)&wp->routine_2 = 0;
             ctl->level_6              = 0x3C;
             ctl->u_3C.flag            = 0x78;
@@ -1409,7 +1409,7 @@ sint32 func_8010A448(STAGE_STCOM15_WORK_4E0 *wp)
                 {
                     wp->life_6E               = 0;
                     wp->ctl.flags_0           = (wp->ctl.flags_0 & ~2) | 4;
-                    damage                    = D_8009884C[wp->kind_2][wp->variant_3].limit_9;
+                    damage                    = D_8009884C[wp->id][wp->type].limit_9;
                     wp->routine_1             = 4;
                     *(uint16 *)&wp->routine_2 = 0;
                 }
@@ -1426,7 +1426,7 @@ sint32 func_8010A448(STAGE_STCOM15_WORK_4E0 *wp)
             if (ctl->flags_0 & 4)
             {
                 ctl->timer_A += (damage < 10) ? 10 : damage;
-                limit = D_8009884C[wp->kind_2][wp->variant_3].limit_9 * 4;
+                limit = D_8009884C[wp->id][wp->type].limit_9 * 4;
                 if (damage < limit && ctl->timer_A < limit)
                 {
                     Sound_call2(0xA0, &wp->position);
@@ -1441,12 +1441,12 @@ sint32 func_8010A448(STAGE_STCOM15_WORK_4E0 *wp)
             }
             else
             {
-                limit = D_8009884C[wp->kind_2][wp->variant_3].limit_9 * 4;
+                limit = D_8009884C[wp->id][wp->type].limit_9 * 4;
                 Sound_call2((damage >= limit || ctl->timer_A >= limit) ? 0xA2 : 0xA0, &wp->position);
             }
             wp->scale.v.pad = 0x7FFF;
-            ((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.byte_E |= 0x20;
-            ((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.byte_E |= 0x20;
+            ((ST00_PAIR_CTL *)ctl)->part_34->u_E.b.work_2 |= 0x20;
+            ((ST00_PAIR_CTL *)ctl)->part_38->u_E.b.work_2 |= 0x20;
         }
         else
         {

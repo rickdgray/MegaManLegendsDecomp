@@ -11,7 +11,7 @@ void func_8010A284(ST04_EV *wp)
     ST04_SLOT *slot;
 
     slot = Scene_obj_ent_open(D_80111D2C);
-    slot->flags_6 &= ~0x20;
+    slot->flags &= ~0x20;
     wp->slot_1C   = slot;
     wp->routine_0 = 1;
 }
@@ -73,7 +73,7 @@ void func_8010A32C(ST04_EV *wp)
             if (!func_8003A13C())
             {
                 func_80042314(pl);
-                pl->flags_0 |= 2;
+                pl->be_flag |= TRANS;
                 func_8001E3F0(0x1A);
                 wp->routine_1++;
             }

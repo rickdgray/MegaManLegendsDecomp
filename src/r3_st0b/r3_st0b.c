@@ -173,7 +173,7 @@ void func_80100844(STAGE_ROOM *wp)
             {
                 pl->routine_0 = 3;
                 pl->routine_1 = 0;
-                pl->flags_0 |= 1;
+                pl->be_flag |= MOVE;
                 pl->flags_BD |= 0x10;
                 wp->routine_5++;
             }
@@ -264,7 +264,7 @@ void func_80100AF8(STAGE_ROOM *wp)
                 pl = &Player_work;
                 func_80042314(pl);
                 STAGE_PL.value_76 = 0;
-                pl->flags_0 |= 3;
+                pl->be_flag |= MOVE | TRANS;
                 wp->routine_5++;
                 break;
             case 3:
@@ -291,7 +291,7 @@ void func_80100C34(STAGE_ROOM *wp)
     if (wp->frame_10 == 0x64)
     {
         child               = wp->child_24;
-        child->u_C.b.byte_D = 0;
+        child->u_C.b.work_1 = 0;
     }
 }
 
@@ -305,13 +305,13 @@ void func_80100CAC(STAGE_ROOM *wp)
             child               = wp->child_24;
             child->routine_1    = 2;
             child->routine_2    = 0;
-            child->u_C.b.byte_D = 0;
+            child->u_C.b.work_1 = 0;
             break;
         case 40:
-            wp->child_28->u_C.b.byte_D = 0;
+            wp->child_28->u_C.b.work_1 = 0;
             break;
         case 50:
-            wp->child_2C->u_C.b.byte_D = 0;
+            wp->child_2C->u_C.b.work_1 = 0;
             break;
     }
 }
@@ -336,9 +336,9 @@ void func_80100D74(STAGE_ROOM *wp)
         fx = (STAGE_FX *)func_80031618();
         if (fx != NULL)
         {
-            fx->flags_0 = 1;
-            fx->kind_2  = 5;
-            fx->value_C = 5;
+            fx->be_flag = MOVE;
+            fx->id      = 5;
+            fx->work_0  = 5;
             fx->frame_E = 2;
             fx->x_1C    = -0x1068;
             fx->y_1E    = -0x1CF;
@@ -348,9 +348,9 @@ void func_80100D74(STAGE_ROOM *wp)
         fx = (STAGE_FX *)func_80031618();
         if (fx != NULL)
         {
-            fx->flags_0 = 1;
-            fx->kind_2  = 5;
-            fx->value_C = 5;
+            fx->be_flag = MOVE;
+            fx->id      = 5;
+            fx->work_0  = 5;
             fx->frame_E = 2;
             fx->x_1C    = -0x1068;
             fx->y_1E    = -0x1CF;
@@ -411,7 +411,7 @@ void func_80100F84(STAGE_ROOM *wp)
     if (wp->frame_10 == 0xA)
     {
         child               = wp->child_28;
-        child->u_C.b.byte_D = 0;
+        child->u_C.b.work_1 = 0;
     }
 }
 
