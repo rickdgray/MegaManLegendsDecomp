@@ -1,0 +1,11 @@
+{
+    "$schema": "https://recomp.fyi/schema/v1.json",
+    "game": "Mega Man Legends",
+    "wikidata": "Q3179262",
+    "system": "PS1",
+    "type": "decomp",
+    "status": "in-progress",
+    "toolchain": "Splat",
+    "original": {"region":"USA","serial":"SLUS-00603","sha1":"904489e2e8d06e1c44e60d8925329f9472b2d037"},
+    "maintainers": [{"name":"Rick Gray"}]
+}
