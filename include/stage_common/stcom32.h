@@ -40,8 +40,12 @@ typedef struct
     uint8 reserved04[4]; // 04
     uint8 routine_0;     // 08
     uint8 routine_1;     // 09
-    uint8 timer_A;       // 0A: also the model's turn
-    uint8 reserved0B[5]; // 0B
+    uint8 routine_2;     // 0A: also a timer: also the model's turn
+    uint8 routine_3;     // 0B
+    uint8 work_0;        // 0C
+    uint8 work_1;        // 0D
+    uint8 work_2;        // 0E
+    uint8 work_3;        // 0F
     void *model_10;      // 10
     union
     {

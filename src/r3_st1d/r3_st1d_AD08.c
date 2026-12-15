@@ -7,7 +7,7 @@ void func_8010AD08(ST1D_ARM *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->scale.v.pad         = 0x4210;
     wp->ctl.rand_46         = rand();
-    wp->rotation.y          = (Angle_xz_svector(&func_80036294(wp->parent_C)->position, &wp->position) + 0x800) & 0xFFF;
+    wp->rotation.y          = (Angle_xz_svector(&func_80036294(wp->parent)->position, &wp->position) + 0x800) & 0xFFF;
     D_80114D50[wp->routine_0](wp);
     wp->ctl.hit_18[0].hit = 0;
     wp->ctl.hit_18[1].hit = 0;
@@ -28,7 +28,7 @@ void func_8010ADCC(ST1D_ARM *wp)
     wp->anim_prev_AD   = 0;
     wp->anim_AC        = 0;
     func_80032304(wp, 0, 0);
-    owner          = (ST1D_ARM_OWNER *)func_80036294(wp->owner_D);
+    owner          = (ST1D_ARM_OWNER *)func_80036294(wp->owner);
     wp->matrix_160 = *ST1D_BONE_MATRIX(owner, wp->type);
     Model_parts_mtx_set(wp,
                         (STCOM_MATRIX *)((uint8 *)owner + (wp->type * 32 + 0x208))); // offset first
@@ -36,7 +36,7 @@ void func_8010ADCC(ST1D_ARM *wp)
     wp->value_78     = 0;
     wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E = D_80098844[wp->id]->life_8 << 6;
     wp->power_73                                     = D_80098844[wp->id]->value_A;
-    wp->flags_E |= 2;
+    wp->flags |= 2;
 }
 
 void func_8010AF10(ST1D_ARM *wp)
@@ -46,15 +46,15 @@ void func_8010AF10(ST1D_ARM *wp)
     ST1D_ARM_OWNER *owner;
     sint16 damage;
     ctl    = &wp->ctl;
-    parent = (ST1D_ARM_OWNER *)func_80036294(wp->parent_C);
-    owner  = (ST1D_ARM_OWNER *)func_80036294(wp->owner_D);
+    parent = (ST1D_ARM_OWNER *)func_80036294(wp->parent);
+    owner  = (ST1D_ARM_OWNER *)func_80036294(wp->owner);
     if (wp->routine_1 != 2)
     {
         if (ctl->value_42 != 0)
         {
             ctl->value_42--;
         }
-        if (!(wp->flags_E & 2))
+        if (!(wp->flags & 2))
         {
             damage = ctl->hit_18[1].hit;
             if (damage != 0)
@@ -65,15 +65,15 @@ void func_8010AF10(ST1D_ARM *wp)
                 parent->life_6E -= damage;
                 if (wp->type != 0)
                 {
-                    parent->timer_F = 2;
+                    parent->timer = 2;
                 }
                 else
                 {
-                    parent->timer_F = 1;
+                    parent->timer = 1;
                 }
                 if (wp->life_6E < 0)
                 {
-                    parent         = (ST1D_ARM_OWNER *)func_80036294(wp->parent_C);
+                    parent         = (ST1D_ARM_OWNER *)func_80036294(wp->parent);
                     wp->routine_1  = 2;
                     ctl->timer_48  = 0x3C;
                     wp->matrix_160 = *ST1D_BONE_MATRIX(owner, wp->type);
@@ -94,7 +94,7 @@ void func_8010AF10(ST1D_ARM *wp)
                     if (ctl->value_42 >= D_80098844[wp->id]->limit_9)
                     {
                         ctl->value_42 = 0;
-                        parent->flags_C |= 0x40;
+                        parent->flags |= 0x40;
                         Sound_call2(0xA2, &wp->position);
                     }
                     else
@@ -120,10 +120,10 @@ void func_8010AF10(ST1D_ARM *wp)
                 }
             }
         }
-        else if (parent->timer_F != 0)
+        else if (parent->timer != 0)
         {
             wp->scale.v.pad = 0x7FFF;
-            parent->timer_F--;
+            parent->timer--;
         }
         else
         {
@@ -146,7 +146,7 @@ void func_8010AF10(ST1D_ARM *wp)
         }
         if (wp->routine_1 != 2)
         {
-            if (!(wp->flags_E & 0x40))
+            if (!(wp->flags & 0x40))
             {
                 wp->routine_1 = 0;
             }
@@ -162,7 +162,7 @@ void func_8010AF10(ST1D_ARM *wp)
         func_80032538(wp);
         wp->matrix_160 = *ST1D_BONE_MATRIX(owner, wp->type);
         Model_parts_mtx_set(wp, (STCOM_MATRIX *)((uint8 *)owner + (wp->type * 32 + 0x208)));
-        if (parent->flags_C & 0x80)
+        if (parent->flags & 0x80)
         {
             func_80032538(wp);
             wp->matrix_160 = *ST1D_BONE_MATRIX(owner, wp->type);
@@ -215,23 +215,23 @@ void func_8010B5B4(STAGE_OBJ *wp)
 
 void func_8010B5D4(ST1D_ARM *wp)
 {
-    if (!(((ST1D_ARM_OWNER *)func_80036294(wp->parent_C))->flags_C & 1))
+    if (!(((ST1D_ARM_OWNER *)func_80036294(wp->parent))->flags & 1))
     {
         ST1D_ARM_ANIM(wp, 1);
     }
-    else if (wp->flags_E & 4)
+    else if (wp->flags & 4)
     {
         ST1D_ARM_ANIM(wp, 0);
     }
-    else if (wp->flags_E & 8)
+    else if (wp->flags & 8)
     {
         ST1D_ARM_ANIM(wp, 3);
     }
-    else if (wp->flags_E & 0x10)
+    else if (wp->flags & 0x10)
     {
         ST1D_ARM_ANIM(wp, 4);
     }
-    else if (wp->flags_E & 0x20)
+    else if (wp->flags & 0x20)
     {
         ST1D_ARM_ANIM(wp, 5);
     }
@@ -283,7 +283,7 @@ void func_8010B77C(ST1D_VIEW *wp)
                 fx->be_flag           = MOVE | MODEL;
                 fx->id                = 0x80;
                 fx->type              = 0x40;
-                fx->value_D           = spark->value_46 & 3;
+                fx->work_1            = spark->value_46 & 3;
                 fx->sprite.position.x = wp->vec_180[joint].x + spark->offset_38.x;
                 fx->sprite.position.y = wp->vec_180[joint].y + spark->offset_38.y;
                 fx->sprite.position.z = wp->vec_180[joint].z + spark->offset_38.z;
@@ -894,7 +894,7 @@ void func_8010C84C(ST1D_VIEW *wp)
                 fx->be_flag           = MOVE | MODEL;
                 fx->id                = 0x80;
                 fx->type              = 0x40;
-                fx->value_D           = 3;
+                fx->work_1            = 3;
                 fx->sprite.position.x = wp->vec_180[0].x;
                 fx->sprite.position.y = wp->vec_180[0].y;
                 fx->sprite.position.z = wp->vec_180[0].z;
@@ -911,7 +911,7 @@ void func_8010C84C(ST1D_VIEW *wp)
                 fx->be_flag           = MOVE | MODEL;
                 fx->id                = 0x80;
                 fx->type              = 0x40;
-                fx->value_D           = D_80114DF0[wp->value_1DD].look_1;
+                fx->work_1            = D_80114DF0[wp->value_1DD].look_1;
                 fx->sprite.position.x = wp->vec_180[joint].x;
                 fx->sprite.position.y = wp->vec_180[joint].y;
                 fx->sprite.position.z = wp->vec_180[joint].z;

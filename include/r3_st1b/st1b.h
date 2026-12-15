@@ -37,7 +37,7 @@ typedef struct
     uint8 routine_1;                        // 09
     uint8 routine_2;                        // 0A
     uint8 routine_3;                        // 0B
-    sint8 timer_C;                          // 0C (Capcom: work_0)
+    sint8 timer;                            // 0x0C (Capcom: work_0)
     sint8 work_1;                           // 0D
     sint8 work_2;                           // 0E
     sint8 work_3;                           // 0F
@@ -165,13 +165,17 @@ typedef struct
 {
     uint8 be_flag;                          // 00
     uint8 work_id;                          // 01
-    uint8 reserved02[6];                    // 02
+    uint8 id;                               // 02
+    uint8 type;                             // 03
+    uint8 reserved04[4];                    // 04
     uint8 routine_0;                        // 08
-    uint8 reserved09[3];                    // 09
-    sint8 value_C;                          // 0C: nonzero: func_8002F9EC sets it up
-    sint8 radius_D;                         // 0D: radius / 10
-    sint8 speed_E;                          // 0E
-    sint8 reverse_F;                        // 0F: runs the other way round
+    uint8 routine_1;                        // 09
+    uint8 routine_2;                        // 0A
+    uint8 routine_3;                        // 0B
+    sint8 work_0;                           // 0C: nonzero: func_8002F9EC sets it up
+    sint8 radius;                           // 0x0D: radius / 10 (Capcom: work_1)
+    sint8 speed;                            // 0x0E (Capcom: work_2)
+    sint8 reverse;                          // 0x0F: runs the other way round (Capcom: work_3)
     uint8 reserved10[4];                    // 10
     STCOM_SVECTOR position;                 // 14
     STCOM_FIXED_VECTOR position_fixed;      // 1C

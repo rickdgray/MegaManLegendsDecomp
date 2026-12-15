@@ -659,12 +659,12 @@ void func_80101638(STAGE_WORK *wp)
     switch (wp->routine_2)
     {
         case 0:
-            wp->timer_C = 0;
+            wp->timer = 0;
             func_800322A8(wp, 3, 0);
             wp->routine_2++;
             break;
         case 1:
-            if (++wp->timer_C == 0x18)
+            if (++wp->timer == 0x18)
             {
                 wp->routine_2++;
             }
@@ -856,7 +856,7 @@ void func_80101C90(STAGE_WORK *wp)
             wp->position_fixed.v.z += -0x10000;
             break;
     }
-    wp->position_fixed.v.y = rsin(++wp->timer_C << 5) * 0xA0;
+    wp->position_fixed.v.y = rsin(++wp->timer << 5) * 0xA0;
 }
 
 void func_80101D4C(STAGE_WORK *wp)
@@ -911,7 +911,7 @@ void func_80101E80(STAGE_WORK *wp)
             wp->position_fixed.v.z += -0x10000;
             break;
     }
-    wp->position_fixed.v.y = rsin(++wp->timer_C << 5) * 0xA0;
+    wp->position_fixed.v.y = rsin(++wp->timer << 5) * 0xA0;
 }
 
 void func_80101F3C(STAGE_WORK *wp)

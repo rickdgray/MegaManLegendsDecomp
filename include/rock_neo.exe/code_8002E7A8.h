@@ -97,7 +97,7 @@ typedef struct
     uint8 routine_2;
     uint8 routine_3;
     sint8 work_0; // work_0 to work_3 are cleared by one word store (on open); the stage events'
-                  // timer (r3 overlays' STAGE_EVENT.timer_C)
+                  // timer (r3 overlays' STAGE_EVENT.timer)
     sint8 work_1;
     sint8 work_2;
     sint8 work_3;
@@ -182,10 +182,10 @@ typedef struct
     uint8 routine_1; // set (with routine_2 cleared) by the event steps of code_800680BC
     uint8 routine_2;
     uint8 routine_3;
-    sint8 work_0;    // work_0 to timer_F are cleared by one word store (on open)
-    sint8 slot_D;    // nonzero: play the sound of work_2 (func_800150E0) (Capcom: work_1)
-    sint8 work_2;    // sound: 0-2 repeat every timer_F frames, 3-4 play once
-    sint8 timer_F;   // frames to the next repeat of the sound (Capcom: work_3)
+    sint8 work_0;    // work_0 to work_3 are cleared by one word store (on open)
+    sint8 slot;      // 0x0D: nonzero: play the sound of work_2 (func_800150E0) (Capcom: work_1)
+    sint8 work_2;    // sound: 0-2 repeat every timer frames, 3-4 play once
+    sint8 timer;     // 0x0F: frames to the next repeat of the sound (Capcom: work_3)
     HIT_ENT *box_10; // 0x10: box the player's search in front tests (front_box_search), or 0
     // 0x14-0x5C: the MODEL_WORK layout (a model kind).
     SVECTOR pos;     // 0x14: position (x, height, z)
@@ -354,7 +354,7 @@ typedef struct
     sint8 work_0;    // work_0 to work_3 are cleared by one word store (on open); id of the owning
                      // player for the kinds of D_8008A0CC (func_800433C0); read with lb
                      // (func_800435F8, func_80043E78), passed to func_80036294 as (uint8)
-    sint8 slot_D;    // slot claimed by func_8003545C (Capcom: work_1)
+    sint8 slot;      // 0x0D: slot claimed by func_8003545C (Capcom: work_1)
     sint8 work_2;
     uint8 work_3;
     uint32 field_10;
@@ -437,7 +437,7 @@ typedef struct
     uint8 routine_2;
     uint8 routine_3;
     sint8 work_0; // work_0 to work_3 are cleared by one word store (on open)
-    sint8 slot_D; // set and cleared by the event steps (func_800687D8, func_8006854C) (Capcom: work_1)
+    sint8 slot;   // 0x0D: set and cleared by the event steps (func_800687D8, func_8006854C) (Capcom: work_1)
     sint8 work_2;
     uint8 work_3;
     HIT_ENT *box_10; // 0x10: box the player's search in front tests (front_box_search), or 0

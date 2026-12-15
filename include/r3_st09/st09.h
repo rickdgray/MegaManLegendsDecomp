@@ -101,7 +101,7 @@ typedef struct
     void *child_518;          // 518
 } ST09_PAIR_OBJ;
 
-// The boss a part follows (func_80036294 of the part's parent_C): its joints' positions and
+// The boss a part follows (func_80036294 of the part's parent): its joints' positions and
 // matrices.
 typedef struct
 {
@@ -145,9 +145,9 @@ typedef struct
     uint8 routine_1;                        // 09
     uint8 routine_2;                        // 0A
     uint8 routine_3;                        // 0B
-    sint8 parent_C;                         // 0C: the boss's id (Capcom: work_0)
-    sint8 index_D;                          // 0D: its joint (Capcom: work_1)
-    uint8 flags_E;                          // 0E: 1 broken, 0x20 flash, 0x40 falls to the left (Capcom: work_2)
+    sint8 parent;                           // 0x0C: the boss's id (Capcom: work_0)
+    sint8 index;                            // 0x0D: its joint (Capcom: work_1)
+    uint8 flags;                            // 0x0E: 1 broken, 0x20 flash, 0x40 falls to the left (Capcom: work_2)
     uint8 work_3;                           // 0F
     sint32 value_10;                        // 10
     STCOM_SVECTOR position;                 // 14
@@ -752,11 +752,12 @@ typedef struct
 // lifts (func_8011720C).
 typedef struct
 {
-    uint8 be_flag;       // 00
-    uint8 work_id;       // 01
-    uint8 reserved02[2]; // 02
-    uint8 value_4;       // 04
-    uint8 delay_5[3];    // 05: per lift
+    uint8 be_flag;    // 00
+    uint8 work_id;    // 01
+    uint8 id;         // 02
+    uint8 type;       // 03
+    uint8 value_4;    // 04
+    uint8 delay_5[3]; // 05: per lift
     union
     {
         sint8 state[4];  // 08: per lift: 0 rising, 1 sinking
@@ -812,9 +813,11 @@ typedef struct
     uint8 routine_0;        // 08
     uint8 routine_1;        // 09
     uint8 routine_2;        // 0A
-    uint8 value_B;          // 0B
-    sint8 timer_C;          // 0C
-    uint8 reserved0D[3];    // 0D
+    uint8 routine_3;        // 0B
+    sint8 timer;            // 0x0C (Capcom: work_0)
+    uint8 work_1;           // 0D
+    uint8 work_2;           // 0E
+    uint8 work_3;           // 0F
     void *model_10;         // 10
     uint8 reserved14[4];    // 14
     ST09_BOX_MATRIX matrix; // 18
@@ -955,7 +958,7 @@ typedef struct
     uint8 routine_1;                        // 09
     uint8 routine_2;                        // 0A
     uint8 routine_3;                        // 0B
-    sint8 timer_C;                          // 0C (Capcom: work_0)
+    sint8 timer;                            // 0x0C (Capcom: work_0)
     sint8 work_1;                           // 0D
     sint8 work_2;                           // 0E
     uint8 work_3;                           // 0F

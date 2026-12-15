@@ -16,7 +16,7 @@ typedef struct
     uint8 routine_1;                        // 09
     uint8 routine_2;                        // 0A
     uint8 routine_3;                        // 0B
-    sint8 timer_C;                          // 0C (Capcom: work_0)
+    sint8 timer;                            // 0x0C (Capcom: work_0)
     uint8 work_1;                           // 0D
     uint8 work_2;                           // 0E
     uint8 work_3;                           // 0F
@@ -50,9 +50,11 @@ typedef struct
     uint8 routine_0;       // 08
     uint8 routine_1;       // 09
     uint8 routine_2;       // 0A
-    uint8 reserved0B;      // 0B
-    sint8 index_C;         // 0C
-    uint8 reserved0D[3];   // 0D
+    uint8 routine_3;       // 0B
+    sint8 index;           // 0x0C (Capcom: work_0)
+    uint8 work_1;          // 0D
+    uint8 work_2;          // 0E
+    uint8 work_3;          // 0F
     void *model_10;        // 10
     uint8 reserved14[4];   // 14
     STCOM_MATRIX matrix;   // 18

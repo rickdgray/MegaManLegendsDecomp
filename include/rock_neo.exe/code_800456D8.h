@@ -155,8 +155,8 @@ typedef struct
     uint8 routine_2;
     uint8 routine_3;
     sint8 work_0;
-    sint8 idx_D;   // index into the records of D_8008A730/D_8008A748 (func_80048390) (Capcom: work_1)
-    uint8 timer_E; // counts down per record (Capcom: work_2)
+    sint8 idx;   // 0x0D: index into the records of D_8008A730/D_8008A748 (func_80048390) (Capcom: work_1)
+    uint8 timer; // 0x0E: counts down per record (Capcom: work_2)
     uint8 work_3;
     uint32 field_10;
     uint32 code_14;   // packed start word
@@ -176,7 +176,7 @@ typedef struct
 {
     uint16 val_0; // low byte copied to W48_8A_WORK.field_22
     uint16 val_2; // low byte copied to W48_8A_WORK.field_23
-    uint8 time_4; // copied to W48_8A_WORK.timer_E
+    uint8 time_4; // copied to W48_8A_WORK.timer
     uint8 pad_5;
 } W48_8A_REC;
 

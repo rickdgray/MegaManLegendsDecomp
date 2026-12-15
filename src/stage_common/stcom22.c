@@ -32,7 +32,7 @@ void stcom22_func_0078(STCOM22_WORK *wp)
     STCOM22_IDENTITY(&wp->matrix);
     wp->matrix.f.ctl.rot.x = 0;
     wp->matrix.f.ctl.rot.z = 0;
-    wp->matrix.f.ctl.rot.y = wp->value_F << 4;
+    wp->matrix.f.ctl.rot.y = wp->work_3 << 4;
     RotMatrixYXZ(&wp->matrix.f.ctl.rot, &wp->matrix.m);
     pl  = STCOM22_PL;
     ctl = &wp->matrix.f.ctl;
@@ -42,9 +42,9 @@ void stcom22_func_0078(STCOM22_WORK *wp)
     }
     else
     {
-        Model_work_init(wp, (uint8 *)&wp->value_C);
+        Model_work_init(wp, (uint8 *)&wp->work_0);
     }
-    wp->value_B = wp->value_D;
+    wp->routine_3 = wp->work_1;
     if (Game_work.value_50 == 0xE || Game_work.value_50 == 0x14 || STCOM_STAGE_ROOM == 0x13)
     {
         wp->model_10 = stcom22_D_000C;
@@ -64,7 +64,7 @@ void stcom22_func_0078(STCOM22_WORK *wp)
             {
                 wp->pos_38.y = -1;
             }
-            wp->value_E = 8;
+            wp->work_2 = 8;
         }
         else
         {
@@ -94,7 +94,7 @@ void stcom22_func_0078(STCOM22_WORK *wp)
                 pl->rot_440.z                  = 0;
                 pl->value_448                  = 0;
                 pl->rot_440.y = pl->rotation.y = (ctl->rot.y + 0x800) & 0xFFF;
-                wp->value_E                    = 8;
+                wp->work_2                     = 8;
                 wp->routine_1                  = 2;
                 ctl->value                     = func_80048EA4(&wp->pos_38, stcom22_D_0000, 0, 0xFFFF);
                 Sound_call2(0x176, &wp->pos_38);
@@ -116,14 +116,14 @@ void stcom22_func_0078(STCOM22_WORK *wp)
                 {
                     wp->pos_38.y = -1;
                 }
-                wp->value_E             = 8;
+                wp->work_2              = 8;
                 STCOM22_GAME->value_194 = 1;
             }
         }
     }
     else
     {
-        if (wp->value_F == 0)
+        if (wp->work_3 == 0)
         {
             wp->model_10 = stcom22_D_000C;
         }
@@ -151,7 +151,7 @@ void stcom22_func_0078(STCOM22_WORK *wp)
         else
         {
             ctl->value = wp->pos_38.y;
-            if (wp->value_B == 0)
+            if (wp->routine_3 == 0)
             {
                 height = STCOM22_GAME->value_196;
             }
@@ -169,7 +169,7 @@ void stcom22_func_0078(STCOM22_WORK *wp)
     }
     wp->routine_0 = 1;
     wp->color_40  = 0x2C808080;
-    wp->value_D   = 0x78;
+    wp->work_1    = 0x78;
     stcom22_func_04B4(wp);
 }
 
@@ -239,8 +239,8 @@ void stcom22_func_0530(STCOM22_WORK *wp)
         if (Game_work.value_50 == 0xE || Game_work.value_50 == 0x14 || STCOM_STAGE_ROOM == 0x13)
         {
             wp->routine_1 = 1;
-            wp->value_D   = -0x61;
-            wp->value_E *= -1;
+            wp->work_1    = -0x61;
+            wp->work_2 *= -1;
             Sound_call2(0x178, &wp->pos_38);
             return;
         }
@@ -266,14 +266,14 @@ void stcom22_func_0530(STCOM22_WORK *wp)
                 {
                     if (Sce_flag_test(0x6B))
                     {
-                        wp->value_E   = 4;
+                        wp->work_2    = 4;
                         wp->routine_1 = 2;
                         pl->rot_440.y = 0x7FF;
                         Sound_call2(0x176, &wp->pos_38);
                     }
                     else
                     {
-                        wp->value_E = 0xC;
+                        wp->work_2 = 0xC;
                         Sce_flag_on(0x6B);
                         MojiTaskExec2(0, 0x13);
                         wp->routine_1 = 5;
@@ -282,14 +282,14 @@ void stcom22_func_0530(STCOM22_WORK *wp)
                 }
                 else
                 {
-                    wp->value_E   = 0xC;
+                    wp->work_2    = 0xC;
                     wp->routine_1 = 2;
                     Sound_call2(0x176, &wp->pos_38);
                 }
             }
             else
             {
-                wp->value_E   = -0xC;
+                wp->work_2    = -0xC;
                 wp->routine_1 = 1;
                 Sound_call2(0x178, &wp->pos_38);
             }
@@ -309,10 +309,10 @@ void stcom22_func_0864(STCOM22_WORK *wp)
 
     if (Game_work.value_50 == 0xE || Game_work.value_50 == 0x14 || STCOM_STAGE_ROOM == 0x13)
     {
-        if (wp->value_D != 0x30)
+        if (wp->work_1 != 0x30)
         {
-            wp->pos_38.y += wp->value_E;
-            wp->value_D--;
+            wp->pos_38.y += wp->work_2;
+            wp->work_1--;
         }
         else
         {
@@ -321,7 +321,7 @@ void stcom22_func_0864(STCOM22_WORK *wp)
         }
         return;
     }
-    wp->pos_38.y += wp->value_E;
+    wp->pos_38.y += wp->work_2;
     if ((wp->value_5 & 0xF0) == 0)
     {
         diff = wp->pos_38.y - wp->matrix.f.ctl.value;
@@ -333,7 +333,7 @@ void stcom22_func_0864(STCOM22_WORK *wp)
             wp->routine_2 = 0;
             Sound_call2(0x179, &wp->pos_38);
             wp->value_5 = (wp->value_5 & 0xF0) | 2;
-            if (wp->value_B == 0)
+            if (wp->routine_3 == 0)
             {
                 STCOM22_GAME->value_196 = wp->pos_38.y;
             }
@@ -365,8 +365,8 @@ void stcom22_func_0A24(STCOM22_WORK *wp)
     ctl = &wp->matrix.f.ctl;
     if (Game_work.value_50 == 0xE || Game_work.value_50 == 0x14 || STCOM_STAGE_ROOM == 0x13)
     {
-        wp->pos_38.y += wp->value_E;
-        pl->pos_438.y += wp->value_E;
+        wp->pos_38.y += wp->work_2;
+        pl->pos_438.y += wp->work_2;
         pl->fixed_428.y = pl->pos_438.y << 16;
         if (wp->pos_38.y >= ctl->value)
         {
@@ -380,8 +380,8 @@ void stcom22_func_0A24(STCOM22_WORK *wp)
     }
     else if ((wp->value_5 & 0xF0) == 0)
     {
-        wp->pos_38.y += wp->value_E;
-        STCOM22_PL->pos_438.y += wp->value_E;
+        wp->pos_38.y += wp->work_2;
+        STCOM22_PL->pos_438.y += wp->work_2;
         STCOM22_PL->fixed_428.y = STCOM22_PL->pos_438.y << 16;
         if (wp->pos_38.y >= wp->matrix.f.ctl.value)
         {
@@ -391,7 +391,7 @@ void stcom22_func_0A24(STCOM22_WORK *wp)
             wp->routine_2 = 0;
             wp->value_5   = (wp->value_5 & 0xF0) | 1;
             Sound_call2(0x177, &wp->pos_38);
-            if (wp->value_B == 0)
+            if (wp->routine_3 == 0)
             {
                 STCOM22_GAME->value_196 = 0;
             }
@@ -405,8 +405,8 @@ void stcom22_func_0A24(STCOM22_WORK *wp)
     {
         if (STCOM22_PL->rotation.y == 0x7FF)
         {
-            wp->pos_38.y += wp->value_E;
-            STCOM22_PL->pos_438.y += wp->value_E;
+            wp->pos_38.y += wp->work_2;
+            STCOM22_PL->pos_438.y += wp->work_2;
             STCOM22_PL->fixed_428.y = STCOM22_PL->pos_438.y << 16;
         }
         diff = wp->pos_38.y - wp->matrix.f.ctl.value;
@@ -488,7 +488,7 @@ void stcom22_func_0EA8(STCOM22_WORK *wp)
 {
     if (!(Moji_flag & 0x8000000))
     {
-        wp->value_E   = 4;
+        wp->work_2    = 4;
         wp->routine_1 = 2;
         Sound_call2(0x176, &wp->pos_38);
         MojiTaskExec2(0, 0x1B);
@@ -534,7 +534,7 @@ void stcom22_func_1030(STCOM22_WORK *wp)
         wp->type      = 2;
         Sound_call2(0x113, &wp->pos_38);
         Model_work_init(wp, &wp->type);
-        wp->value_D = 0x1E;
+        wp->work_1 = 0x1E;
     }
     func_80051B68(wp, 5, -1, 0);
 }
@@ -543,9 +543,9 @@ void stcom22_func_10B8(STCOM22_WORK *wp)
 {
     STCOM_SVECTOR pos;
 
-    if (wp->value_D != 0)
+    if (wp->work_1 != 0)
     {
-        wp->value_D--;
+        wp->work_1--;
         func_80051B68(wp, 5, -1, 0);
         return;
     }
@@ -639,10 +639,10 @@ void stcom22_func_14A8(STCOM22_WORK *wp)
     Model_work_init(wp, &wp->type);
     wp->routine_0 = 1;
     wp->color_40  = 0x2C808080;
-    wp->value_D   = 0x28;
+    wp->work_1    = 0x28;
     wp->routine_1 = 0;
-    wp->value_E   = 0x78;
-    if (wp->value_C == 0)
+    wp->work_2    = 0x78;
+    if (wp->work_0 == 0)
     {
         pos.x = -0x900;
         pos.y = -0x12B;
@@ -678,7 +678,7 @@ void stcom22_func_15C4(STCOM22_WORK *wp)
         if (func_80031DCC(&fixed, wp->matrix.f.ctl.rot.y + 0x400, 0x100, &pl->position_fixed, Player_work.rotation.y, 0x800))
         {
             wp->routine_1 = 1;
-            if (wp->value_C == 0)
+            if (wp->work_0 == 0)
             {
                 pos.x = -0x900;
                 pos.y = -0x12B;
@@ -807,14 +807,14 @@ void stcom22_func_195C(STCOM22_WORK *wp)
     }
     ctl->value    = 0x10;
     wp->routine_1 = 2;
-    wp->value_B   = 0x80;
+    wp->routine_3 = 0x80;
 }
 
 void stcom22_func_1A2C(STCOM22_WORK *wp)
 {
-    if (wp->value_B != 0)
+    if (wp->routine_3 != 0)
     {
-        wp->value_B--;
+        wp->routine_3--;
     }
     else
     {
@@ -866,7 +866,7 @@ void stcom22_func_1B28(STCOM22_WORK *wp)
     }
     else
     {
-        Model_work_init(wp, (uint8 *)&wp->value_C);
+        Model_work_init(wp, (uint8 *)&wp->work_0);
     }
     wp->color_40  = 0x2E808080;
     wp->routine_0 = 1;
@@ -879,10 +879,10 @@ void stcom22_func_1B28(STCOM22_WORK *wp)
         gate->be_flag   = MOVE;
         gate->id        = 0x16;
         gate->type      = 0;
-        gate->value_C   = 0;
-        gate->value_D   = 0;
-        gate->value_E   = 0;
-        gate->value_F   = 0;
+        gate->work_0    = 0;
+        gate->work_1    = 0;
+        gate->work_2    = 0;
+        gate->work_3    = 0;
         gate->routine_0 = 0;
         gate->routine_1 = 0;
         gate->routine_2 = 0;
@@ -929,10 +929,10 @@ void stcom22_func_1C5C(STCOM22_WORK *wp)
         {
             if ((Moji_flag & 0xFF) == 0)
             {
-                if (wp->value_B == 0)
+                if (wp->routine_3 == 0)
                 {
                     Sound_call2(0x17A, &wp->pos_38);
-                    wp->value_B++;
+                    wp->routine_3++;
                 }
                 if (ctl->value != 0)
                 {

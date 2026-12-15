@@ -7,7 +7,7 @@ void func_801048E0(ST03_PL *wp)
     sint32 turn;
 
     scene = &Scene_work;
-    switch (wp->value_D)
+    switch (wp->work_1)
     {
         case 0:
             wp->pos_438.x   = 0x174B;
@@ -19,17 +19,17 @@ void func_801048E0(ST03_PL *wp)
             wp->fixed_428.x = wp->pos_438.x << 16;
             wp->fixed_428.y = wp->pos_438.y << 16;
             wp->fixed_428.z = wp->pos_438.z << 16;
-            wp->value_D++;
+            wp->work_1++;
             // fall through
         case 1:
             wp->anim_448   = 0x30;
             wp->target_184 = NULL;
-            wp->value_D++;
+            wp->work_1++;
             break;
         case 2:
             if (scene->u_8.byte[1] == 3)
             {
-                wp->value_D++;
+                wp->work_1++;
             }
             break;
         case 3:
@@ -42,15 +42,15 @@ void func_801048E0(ST03_PL *wp)
             if ((sint16)turn == 0)
             {
                 wp->anim_448 = 0xC;
-                wp->timer_E  = 0xA;
-                wp->value_D++;
+                wp->timer    = 0xA;
+                wp->work_1++;
             }
             break;
         }
         case 4:
-            if (--wp->timer_E == 0)
+            if (--wp->timer == 0)
             {
-                wp->value_D++;
+                wp->work_1++;
             }
             break;
         case 5:
@@ -61,7 +61,7 @@ void func_801048E0(ST03_PL *wp)
 
 void func_80104A74(ST03_PL *wp)
 {
-    D_80116790[wp->routine_C](wp);
+    D_80116790[wp->routine](wp);
     func_80030150(&wp->fixed_428, &wp->pos_438);
     func_80030150(&wp->position_fixed, &wp->position);
 }
@@ -142,7 +142,7 @@ void func_80104D04(ST03_PL *wp)
     STAGE_SCENE_WORK *scene;
 
     scene = &Scene_work;
-    switch (wp->value_D)
+    switch (wp->work_1)
     {
         case 0:
             wp->pos_438.x   = 0x16F7;
@@ -156,18 +156,18 @@ void func_80104D04(ST03_PL *wp)
             wp->fixed_428.x = wp->pos_438.x << 16;
             wp->fixed_428.y = wp->pos_438.y << 16;
             wp->fixed_428.z = wp->pos_438.z << 16;
-            wp->value_D++;
+            wp->work_1++;
             break;
         case 1:
             wp->rot_440.y =
                 (wp->rot_440.y + Muku(&wp->position, &((STAGE_OBJ *)STAGE_SCENE_OBJ(1))->position, wp->rotation.y, 0x800)) & 0xFFF;
-            wp->value_D++;
+            wp->work_1++;
             // fall through
         case 2:
             if (scene->u_8.byte[1] == 1)
             {
                 MojiTaskExec2(0, 0xB3);
-                wp->value_D++;
+                wp->work_1++;
             }
             break;
         case 4:
@@ -175,21 +175,21 @@ void func_80104D04(ST03_PL *wp)
             {
                 wp->rot_440.y =
                     (wp->rot_440.y + Muku(&wp->position, &((STAGE_OBJ *)STAGE_SCENE_OBJ(0))->position, wp->rotation.y, 0x800)) & 0xFFF;
-                wp->value_D++;
+                wp->work_1++;
             }
             break;
         case 5:
             if (scene->u_8.byte[1] == 6)
             {
                 MojiTaskExec2(0, 0xB8);
-                wp->value_D++;
+                wp->work_1++;
             }
             break;
         case 3:
         case 6:
             if (!(Moji_flag & 0x8000000))
             {
-                wp->value_D++;
+                wp->work_1++;
                 Sce_event_next();
             }
             break;
@@ -198,7 +198,7 @@ void func_80104D04(ST03_PL *wp)
 
 void func_80104EBC(ST03_PL *wp)
 {
-    D_80116860[wp->routine_C](wp);
+    D_80116860[wp->routine](wp);
     func_80030150(&wp->fixed_428, &wp->pos_438);
     func_80030150(&wp->position_fixed, &wp->position);
 }
@@ -329,10 +329,10 @@ void func_80105360(ST03_ACTOR *wp)
     {
         wp->rotation.x = 0;
         wp->rotation.z = 0;
-        wp->rotation.y = (wp->timer_C << 9) & 0xE00;
+        wp->rotation.y = (wp->timer << 9) & 0xE00;
     }
     *(uint32 *)&wp->turn_64 = 0;
-    wp->timer_C &= 0xF0;
+    wp->timer &= 0xF0;
     Model_work_init(wp, NULL);
     wp->scale.words[0]       = 0x02000200;
     wp->scale.words[1]       = 0x200;
@@ -388,7 +388,7 @@ void func_80105360(ST03_ACTOR *wp)
     }
     *(uint16 *)&wp->routine_2 = 0;
     wp->type &= 0xF;
-    if (wp->timer_C != 0)
+    if (wp->timer != 0)
     {
         ctl->other_38 = (ST03_HELD *)Open_SHL_WORK();
         if (ctl->other_38 != NULL)
@@ -430,7 +430,7 @@ void func_80105694(ST03_ACTOR *wp)
             case 5:
             case 6:
             case 7:
-                if (wp->type < 2 && wp->timer_C == 0)
+                if (wp->type < 2 && wp->timer == 0)
                 {
                     wp->routine_1 = 3;
                 }
@@ -464,7 +464,7 @@ void func_80105694(ST03_ACTOR *wp)
             default:
                 if (ctl->flags_0 & 0x10)
                 {
-                    if (wp->type < 2 && wp->timer_C == 0)
+                    if (wp->type < 2 && wp->timer == 0)
                     {
                         wp->routine_1 = 3;
                     }
@@ -487,7 +487,7 @@ void func_80105694(ST03_ACTOR *wp)
         *(uint16 *)&wp->routine_2 = 0;
         ctl->flags_0 &= ~1;
     }
-    if (wp->timer_C != 0)
+    if (wp->timer != 0)
     {
         ctl->other_38->position.x       = wp->position.x;
         ctl->other_38->position.y       = wp->position.y - 0x64;
@@ -526,7 +526,7 @@ void func_8010593C(ST03_ACTOR *wp)
             wp->ctl.timer_4 = 0x40;
             wp->accel_4C.y  = 0x40;
             wp->ctl.value_6 = 0;
-            wp->timer_C     = 0;
+            wp->timer       = 0;
             wp->anim_AC     = 0;
             wp->accel_4C.x  = 0x30;
             wp->ctl.flags_0 &= ~2;
@@ -713,7 +713,7 @@ void func_80105F14(ST03_ACTOR *wp)
             wp->routine_2    = 1;
             wp->velocity.v.x = 8;
             wp->spin_66      = 0x10;
-            if (wp->timer_C != 0)
+            if (wp->timer != 0)
             {
                 ctl->range_34 = 0x80000;
                 wp->anim_AC   = 9;
@@ -741,7 +741,7 @@ void func_80105F14(ST03_ACTOR *wp)
             turn = Muku(&wp->position, &pl->position, wp->rotation.y, wp->spin_66);
             if (STCOM_ABS(turn) < 0x10 && wp->value_80 < ctl->range_34)
             {
-                if (wp->timer_C != 0)
+                if (wp->timer != 0)
                 {
                     wp->routine_1 = 6;
                 }
@@ -789,7 +789,7 @@ void func_8010616C(ST03_ACTOR *wp)
             wp->velocity.v.x = 0xC;
             wp->spin_66      = 0x18;
             wp->anim_AC      = 9;
-            if (wp->timer_C != 0)
+            if (wp->timer != 0)
             {
                 ctl->range_34 = 0x80000;
             }
@@ -808,7 +808,7 @@ void func_8010616C(ST03_ACTOR *wp)
             turn = STCOM_ABS(turn);
             if (turn < 0x10 && wp->value_80 < ctl->range_34)
             {
-                if (wp->timer_C != 0)
+                if (wp->timer != 0)
                 {
                     wp->routine_1 = 6;
                 }
@@ -884,7 +884,7 @@ void func_8010641C(ST03_ACTOR *wp)
             wp->ctl.value_8 = 0;
             // fall through
         case 1:
-            if (wp->type < 2 && wp->timer_C == 0)
+            if (wp->type < 2 && wp->timer == 0)
             {
                 turn = Muku(&Player_work.position, &wp->position, wp->rotation.y, wp->spin_66);
             }
@@ -926,7 +926,7 @@ void func_80106508(ST03_ACTOR *wp)
             ctl->other_38->turn_64   = wp->rotation.y;
             ctl->other_38->value_9C  = 0x20;
             ctl->other_38->value_A0  = 0x10;
-            wp->timer_C              = 0;
+            wp->timer                = 0;
             ctl->timer_4             = 8;
             wp->routine_2            = 2;
             // fall through
@@ -1072,13 +1072,13 @@ void func_80106950(ST03_ACTOR *wp)
             wp->value_110    = 7;
             wp->ctl.flags_0 &= ~8;
             wp->rotation.y &= 0xFFF;
-            if (wp->timer_C != 0)
+            if (wp->timer != 0)
             {
                 wp->ctl.other_38->routine_0 = 0;
                 wp->ctl.other_38->turn_64   = wp->rotation.y;
                 wp->ctl.other_38->value_9C  = 0x20;
                 wp->ctl.other_38->value_A0  = 0x10;
-                wp->timer_C                 = 0;
+                wp->timer                   = 0;
             }
             // fall through
         case 1:
@@ -1153,13 +1153,13 @@ void func_80106BBC(ST03_ACTOR *wp)
             wp->velocity.v.y = -0x18;
             wp->value_110    = 7;
             wp->rotation.y &= 0xFFF;
-            if (wp->timer_C != 0)
+            if (wp->timer != 0)
             {
                 ctl->other_38->routine_0 = 0;
                 ctl->other_38->turn_64   = (wp->rotation.y + 0x800) & 0xFFF;
                 ctl->other_38->value_9C  = 0x20;
                 ctl->other_38->value_A0  = 0x10;
-                wp->timer_C              = 0;
+                wp->timer                = 0;
             }
             // fall through
         case 1:
@@ -1285,13 +1285,13 @@ void func_80106E54(ST03_ACTOR *wp)
                         ctl->timer_4  = 0xE;
                         wp->routine_2 = 4;
                         wp->anim_AC += 3;
-                        if (wp->timer_C != 0)
+                        if (wp->timer != 0)
                         {
                             ctl->other_38->routine_0 = 0;
                             ctl->other_38->turn_64   = (wp->rotation.y + 0x800) & 0xFFF;
                             ctl->other_38->value_9C  = 0x20;
                             ctl->other_38->value_A0  = 0x10;
-                            wp->timer_C              = 0;
+                            wp->timer                = 0;
                         }
                         wp->value_110 = 7;
                     }
@@ -1470,7 +1470,7 @@ void func_801072F4(ST03_ACTOR *wp)
             ctl->other_38->turn_64   = wp->rotation.y;
             ctl->other_38->value_9C  = 0x18;
             ctl->other_38->value_A0  = 8;
-            wp->timer_C              = 0;
+            wp->timer                = 0;
             ctl->timer_4             = 8;
             wp->routine_2            = 2;
             // fall through
@@ -1537,7 +1537,7 @@ void func_8010758C(ST03_ACTOR *wp)
                 break;
             }
             wp->routine_2                    = 2;
-            wp->timer_C                      = 0;
+            wp->timer                        = 0;
             ctl->timer_4                     = 8;
             held->routine_1                  = 2;
             *(uint16 *)&held->routine_2      = 0;

@@ -103,7 +103,7 @@ void func_80111A9C(ST0B_ACTOR_B *wp, uint16 *bob)
         fx->id      = 0x15;
         fx->type    = 0;
         fx->work_0  = wp->work_id;
-        fx->timer_D = 0;
+        fx->timer   = 0;
         fx->flags |= 0x20;
     }
     fx = (STAGE_FX *)func_80031618();
@@ -131,7 +131,7 @@ void func_80111BB4(ST0B_ACTOR_C *wp, uint16 *bob)
             wp->position_fixed.y = wp->position.y << 16;
             break;
         case 1:
-            wp->timer_C          = 1;
+            wp->timer            = 1;
             wp->position.y       = bob[1];
             wp->position_fixed.y = wp->position.y << 16;
             wp->routine_1++;
@@ -214,7 +214,7 @@ void func_80111E90(ST0B_LIFT *wp, ST0B_PATH_B *path)
         fx->id      = 0x15;
         fx->type    = 0;
         fx->work_0  = wp->work_id;
-        fx->timer_D = 0;
+        fx->timer   = 0;
         fx->flags |= 0x20;
     }
     fx = (STAGE_FX *)func_80031618();
@@ -399,7 +399,7 @@ void func_801127A0(ST0B_ACTOR *wp, uint16 *bob)
     }
     wp->color_B4     = 0x808080;
     wp->data_10      = D_8011BBC0;
-    wp->timer_C      = 0;
+    wp->timer        = 0;
     wp->work_2       = 1;
     bob[0]           = 0;
     bob[1]           = wp->position.y;
@@ -678,7 +678,7 @@ void func_8011325C(STAGE_OBJ *wp)
         ep->be_flag         = MOVE | MODEL;
         ep->id              = 0x10;
         ep->type            = 0;
-        ep->value_C         = 0;
+        ep->work_0          = 0;
         ep->sprite.position = wp->position;
     }
     ep = func_80031618();
@@ -687,7 +687,7 @@ void func_8011325C(STAGE_OBJ *wp)
         ep->be_flag         = MOVE | MODEL;
         ep->id              = 0x10;
         ep->type            = 1;
-        ep->value_C         = 0;
+        ep->work_0          = 0;
         ep->sprite.position = wp->position;
     }
     func_80115068(1, 0, 8, &wp->position);
@@ -722,12 +722,12 @@ void func_80113410(STAGE_SPARK *wp)
     STAGE_OBJ *owner;
 
     owner = wp->owner_2C;
-    if (--wp->timer_D == 0 || owner->routine_0 == 2)
+    if (--wp->timer == 0 || owner->routine_0 == 2)
     {
-        wp->timer_D = 0;
+        wp->timer = 0;
         wp->routine_0++;
     }
-    wp->color_18 = wp->timer_D + (wp->timer_D << 8) + (wp->timer_D << 16) + 0x2E000000;
+    wp->color_18 = wp->timer + (wp->timer << 8) + (wp->timer << 16) + 0x2E000000;
     wp->w_24 += wp->type_F;
     wp->y_1E += wp->rise_28;
 }
@@ -763,14 +763,14 @@ void func_8011352C(ST0B_SPARK *wp)
             ep->type     = 1;
             ep->flags    = wp->flags;
             ep->work_0   = 0;
-            ep->timer_D  = (rand() & 7) * 2 + 0x40;
+            ep->timer    = (rand() & 7) * 2 + 0x40;
             ep->x_1C     = wp->x_1C + (rand() & 0xF);
             ep->y_1E     = wp->y_1E;
             ep->z_20     = wp->z_20 + (rand() & 0xF);
             ep->mode_14  = 0x3D48004E;
             ep->u_22     = ((rand() & 3) << 5) + 0x20;
             ep->v_23     = 0;
-            ep->w_24     = wp->width_E;
+            ep->w_24     = wp->width;
             ep->type_F   = wp->type_F;
             ep->rise_28  = wp->rise_28;
             ep->owner_2C = wp;
@@ -811,7 +811,7 @@ ST0B_SPARK *func_801136D4(STCOM_SVECTOR *pos, sint32 width, sint32 type, sint32 
         ep->id       = 0;
         ep->type     = 0;
         ep->work_0   = 0;
-        ep->width_E  = width;
+        ep->width    = width;
         ep->type_F   = type;
         ep->x_1C     = pos->x;
         ep->y_1E     = pos->y;

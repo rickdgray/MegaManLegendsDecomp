@@ -20,14 +20,17 @@ typedef struct
 {
     uint8 be_flag;                          // 00
     uint8 work_id;                          // 01
-    uint8 reserved02;                       // 02
+    uint8 id;                               // 02
     uint8 type;                             // 03: stcom04_D_0000 handler
     uint8 reserved04[4];                    // 04
     uint8 routine_0;                        // 08
     uint8 routine_1;                        // 09: also a counter
-    uint8 reserved0A[2];                    // 0A
-    sint8 count_C;                          // 0C
-    uint8 reserved0D[3];                    // 0D
+    uint8 routine_2;                        // 0A
+    uint8 routine_3;                        // 0B
+    sint8 count;                            // 0x0C (Capcom: work_0)
+    uint8 work_1;                           // 0D
+    uint8 work_2;                           // 0E
+    uint8 work_3;                           // 0F
     uint32 value_10;                        // 10
     STCOM_SVECTOR position;                 // 14
     STCOM_FIXED_VECTOR position_fixed;      // 1C: position as 16.16

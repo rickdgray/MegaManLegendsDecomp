@@ -105,11 +105,11 @@ typedef struct
     uint8 routine_0;     // 08
     uint8 routine_1;     // 09: also a frame counter (stcom14)
     uint8 routine_2;     // 0A
-    uint8 timer_B;       // 0B: frames (stcom35)
-    uint8 value_C;       // 0C
-    sint8 value_D;       // 0D
-    sint8 timer_E;       // 0E: frames left
-    sint8 value_F;       // 0F
+    uint8 routine_3;     // 0B: also a timer: frames (stcom35)
+    uint8 work_0;        // 0C
+    sint8 work_1;        // 0D
+    sint8 timer;         // 0x0E: frames left (Capcom: work_2)
+    sint8 work_3;        // 0F
     uint8 reserved10[4]; // 10
     STCOM_SPRITE sprite; // 14 (position at 38)
 } STCOM_EFFECT;
@@ -119,11 +119,13 @@ typedef struct
 {
     uint8 be_flag;                     // 00
     uint8 work_id;                     // 01
-    uint8 reserved02[6];               // 02
+    uint8 id;                          // 02
+    uint8 type;                        // 03
+    uint8 reserved04[4];               // 04
     uint8 routine_0;                   // 08
     uint8 routine_1;                   // 09
-    uint8 value_0a;                    // 0A
-    uint8 reserved0B;                  // 0B
+    uint8 routine_2;                   // 0A
+    uint8 routine_3;                   // 0B
     sint32 value_C;                    // 0C
     uint8 reserved10[4];               // 10
     STCOM_SVECTOR position;            // 14

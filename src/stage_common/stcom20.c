@@ -25,7 +25,7 @@ void stcom20_func_0048(STCOM20_WORK *wp)
     Model_work_init(wp, NULL);
     wp->data_78            = stcom20_D_0000;
     wp->value_74           = 1;
-    wp->param_C            = 0;
+    wp->param              = 0;
     wp->velocity.v.x       = 0;
     wp->rotation.y         = rand() & 0xFFF;
     ctl                    = &wp->ctl;
@@ -189,7 +189,7 @@ void stcom20_func_05FC(STCOM20_WORK *wp)
     STCOM_EFFECT *effect;
     sint16 angle;
 
-    if (wp->param_C == 1)
+    if (wp->param == 1)
     {
         angle          = wp->rotation.y + 400;
         wp->rotation.y = angle;
@@ -223,7 +223,7 @@ void stcom20_func_06E8(STCOM20_WORK *wp)
     {
         if (wp->ctl.hit_1C & 0x20000000)
         {
-            wp->param_C   = 1;
+            wp->param     = 1;
             wp->routine_1 = 2;
             wp->angle_66  = Angle_xz(0, 0, wp->ctl.x_24, wp->ctl.z_28);
         }

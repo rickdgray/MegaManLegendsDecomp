@@ -39,7 +39,7 @@ void func_80117CCC(STAGE_FX *wp)
 void func_80117D14(STAGE_FX *wp)
 {
 
-    wp->frame_E = 0;
+    wp->frame = 0;
     wp->be_flag |= TRANS;
     if (Game_work.value_50 == 0x16)
     {
@@ -89,7 +89,7 @@ void func_80117D80(STAGE_FX *wp)
     wp->w_24 = wp->z_34.value >> 16;
     wp->u_22 = D_8011CE10[wp->h_26].u;
     wp->v_23 = D_8011CE10[wp->h_26].v;
-    if (++wp->frame_E == 4)
+    if (++wp->frame == 4)
     {
         ep = (STAGE_FX *)func_80031618();
         if (ep != NULL)
@@ -98,7 +98,7 @@ void func_80117D80(STAGE_FX *wp)
             ep->id             = 6;
             ep->type           = 0;
             ep->work_0         = 6;
-            ep->timer_D        = 1;
+            ep->timer          = 1;
             angle              = rand() & 0xFFF;
             radius             = (rand() & 0x1F) + 0x64;
             ep->mode_14        = 0x3C48002E;
@@ -113,13 +113,13 @@ void func_80117D80(STAGE_FX *wp)
             ep->z_34.value     = wp->value_38.value;
             ep->value_38.value = wp->value_3C.value;
         }
-        wp->frame_E = 0;
+        wp->frame = 0;
     }
 }
 
 void func_80117F94(STAGE_FX *wp)
 {
-    if (wp->timer_D == 0)
+    if (wp->timer == 0)
     {
         if (wp->routine_0 == 0)
         {
@@ -177,7 +177,7 @@ void func_80118050(STAGE_FX *wp)
 
 void func_80118190(STAGE_FX *wp)
 {
-    if (wp->timer_D == 0)
+    if (wp->timer == 0)
     {
         if (wp->routine_0 == 0)
         {
@@ -244,8 +244,8 @@ void func_801182C0(STAGE_FX *wp)
         ep->id      = 6;
         ep->type    = 2;
         ep->work_0  = 6;
-        ep->timer_D = 1;
-        ep->frame_E = 0;
+        ep->timer   = 1;
+        ep->frame   = 0;
         ep->type_F  = 0;
         if (Game_work.value_50 == 0x16)
         {
@@ -270,8 +270,8 @@ void func_801182C0(STAGE_FX *wp)
         ep->id      = 6;
         ep->type    = 2;
         ep->work_0  = 6;
-        ep->timer_D = 1;
-        ep->frame_E = 1;
+        ep->timer   = 1;
+        ep->frame   = 1;
         ep->type_F  = 0;
         if (Game_work.value_50 == 0x16)
         {
@@ -293,7 +293,7 @@ void func_801182C0(STAGE_FX *wp)
 
 void func_801184B4(STAGE_FX *wp)
 {
-    if (wp->timer_D == 0)
+    if (wp->timer == 0)
     {
         if (wp->routine_0 == 0)
         {
@@ -339,7 +339,7 @@ STAGE_FX *func_801185BC(STAGE_OBJ *owner, sint32 x, sint32 y, sint32 z, uint8 va
         fx->be_flag      = MOVE;
         fx->id           = 6;
         fx->type         = variant;
-        fx->timer_D      = 0;
+        fx->timer        = 0;
         fx->u_28.object  = owner;
         fx->x_2C.half[0] = x;
         fx->x_2C.half[1] = y;
@@ -360,8 +360,8 @@ void func_80118648(STCOM_SVECTOR *pos, sint16 a1, sint16 a2, ST00_POINT_FX *owne
         fx->id       = 9;
         fx->type     = variant;
         fx->work_0   = 9;
-        fx->timer_D  = 1;
-        fx->frame_E  = 0x1E;
+        fx->timer    = 1;
+        fx->frame    = 0x1E;
         fx->mode_14  = 0x3D48002E;
         fx->u_22     = (rand() & 3) * 32 + 0x20;
         fx->v_23     = 0;

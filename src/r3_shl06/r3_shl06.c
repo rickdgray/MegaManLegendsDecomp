@@ -16,7 +16,7 @@ void func_800D8854(SHL_WORK *wp)
     MATRIX m;
     SHL_WORK *np;
 
-    func_800354E0(wp->bit_d);
+    func_800354E0(wp->bit);
     rot.vx = func_80039B80();
     func_800D8E44(wp, rot.vx, wp->rot_y);
     np = Open_PL_SHL_WORK();
@@ -80,7 +80,7 @@ void func_800D8A6C(SHL_WORK *wp)
     wp->vel.vx += wp->ax;
     wp->vel.vy += wp->ay;
     wp->vel.vz += wp->az;
-    if (wp->timer_b++ >= 90)
+    if (wp->routine_3++ >= 90)
     {
         Close_PL_SHL_WORK(wp);
         return;
@@ -117,9 +117,9 @@ void func_800D8C2C(SHL_WORK *wp)
         {
             level = 2;
         }
-        fx->value_d = level;
-        fx->value_e = 1;
-        fx->pos_38  = wp->pos;
+        fx->work_1 = level;
+        fx->work_2 = 1;
+        fx->pos_38 = wp->pos;
     }
 }
 
@@ -148,7 +148,7 @@ void func_800D8D28(SHL_WORK *wp)
     sint32 flags;
 
     flags = func_800375D4(&Player_work, 6);
-    if (wp->index_c)
+    if (wp->index)
     {
         func_8003430C(&wp->pos, 0x20, &wp->old_pos, 0x20, 0x200, 0x6000, wp->work_id, &wp->col_c4, flags | 0x88000000, 0, 0x80);
     }
@@ -161,8 +161,8 @@ void func_800D8D28(SHL_WORK *wp)
 void func_800D8DD8(SHL_WORK *wp, SHL_WORK *np)
 {
     np->be_flag = MOVE;
-    np->value_2 = wp->value_2;
-    np->index_c = wp->index_c;
+    np->id      = wp->id;
+    np->index   = wp->index;
     np->pos     = wp->pos;
     np->fpos    = wp->fpos;
     np->rot_y   = wp->rot_y;
@@ -210,11 +210,11 @@ void func_800D8E44(SHL_WORK *wp, sint32 rx, sint32 ry)
     wp->draw.spr.scale_96          = D_800D909C[0].scale_96;
     wp->draw.spr.scale_97          = D_800D909C[0].scale_97;
     wp->draw.spr.size_98           = 0x18;
-    wp->timer_b                    = 0;
+    wp->routine_3                  = 0;
     func_800D8CB8(wp, &m);
     wp->routine_1 = 0;
     wp->routine_0++;
-    if (wp->mode_a)
+    if (wp->routine_2)
     {
         wp->old_pos.pad = wp->pos.pad = 0x6208;
     }

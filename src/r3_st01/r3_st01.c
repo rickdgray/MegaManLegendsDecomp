@@ -204,14 +204,14 @@ void func_801006A8(STAGE_WORK *wp)
     switch (wp->routine_2)
     {
         case 0:
-            wp->timer_C = 4;
-            wp->work_1  = 5;
+            wp->timer  = 4;
+            wp->work_1 = 5;
             wp->routine_2++;
             break;
         case 1:
-            if (--wp->timer_C <= 0)
+            if (--wp->timer <= 0)
             {
-                wp->timer_C = 4;
+                wp->timer = 4;
                 wp->position.x--;
             }
             if (--wp->work_1 <= 0)
@@ -225,19 +225,19 @@ void func_801006A8(STAGE_WORK *wp)
             }
             break;
         case 2:
-            if (--wp->timer_C <= 0)
+            if (--wp->timer <= 0)
             {
                 wp->position.x--;
-                wp->timer_C = 4;
+                wp->timer = 4;
                 if (wp->position.x < -0x121)
                 {
-                    wp->timer_C = 0x1E;
+                    wp->timer = 0x1E;
                     wp->routine_2++;
                 }
             }
             break;
         case 3:
-            if (--wp->timer_C <= 0)
+            if (--wp->timer <= 0)
             {
                 func_80031824(wp);
             }

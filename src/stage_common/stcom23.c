@@ -61,7 +61,7 @@ void stcom23_func_003C(STCOM23_WORK *wp)
     wp->trail[3].v         = wp->trail[2].v;
     wp->color_B4           = 0x808080;
     wp->routine_0++;
-    wp->life_B = stcom23_D_0000[wp->type].life_20;
+    wp->routine_3 = stcom23_D_0000[wp->type].life_20;
     stcom23_func_0954(wp);
     stcom23_D_0134[stcom23_D_0000[wp->type].type_1C](wp);
 }
@@ -93,7 +93,7 @@ void stcom23_func_03E4(STCOM23_WORK *wp)
     wp->trail[2].v    = wp->trail[1].v;
     wp->trail[1].v    = wp->trail[0].v;
     wp->trail[0].v    = wp->position;
-    if (wp->life_B-- != 0)
+    if (wp->routine_3-- != 0)
     {
         d.x = wp->target_B8->x - wp->position.x;
         d.y = wp->target_B8->y - wp->position.y;
@@ -151,7 +151,7 @@ void stcom23_func_0864(STCOM23_WORK *wp)
 
 void stcom23_func_0888(STCOM23_WORK *wp)
 {
-    wp->timer_C = 10;
+    wp->timer = 10;
     Sound_call2(0x141, &wp->position);
 }
 
@@ -161,13 +161,13 @@ void stcom23_func_08B8(STCOM23_WORK *wp)
 
 void stcom23_func_08C0(STCOM23_WORK *wp)
 {
-    if (wp->timer_C != 0)
+    if (wp->timer != 0)
     {
-        if (wp->timer_C == 1)
+        if (wp->timer == 1)
         {
             Sound_call2(0x142, &wp->position);
         }
-        wp->timer_C--;
+        wp->timer--;
     }
 }
 

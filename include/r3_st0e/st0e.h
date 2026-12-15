@@ -57,7 +57,7 @@ typedef struct
     uint8 routine_1;                        // 09
     uint8 routine_2;                        // 0A
     uint8 routine_3;                        // 0B
-    sint8 timer_C;                          // 0C (Capcom: work_0)
+    sint8 timer;                            // 0x0C (Capcom: work_0)
     sint8 work_1;                           // 0D
     sint8 work_2;                           // 0E
     uint8 work_3;                           // 0F
@@ -127,7 +127,7 @@ typedef struct
     uint8 routine_1;          // 09
     uint8 routine_2;          // 0A
     uint8 routine_3;          // 0B
-    sint8 timer_C;            // 0C (Capcom: work_0)
+    sint8 timer;              // 0x0C (Capcom: work_0)
     sint8 work_1;             // 0D
     uint8 work_2;             // 0E
     uint8 work_3;             // 0F
@@ -169,7 +169,7 @@ struct ST0E_LEVER
 {
     uint8 be_flag;          // 00
     uint8 work_id;          // 01
-    uint8 reserved02;       // 02
+    uint8 id;               // 02
     uint8 type;             // 03
     uint8 reserved04;       // 04
     uint8 value_5;          // 05: picks the scene flag
@@ -221,12 +221,12 @@ typedef struct
 {
     uint8 be_flag;        // 00
     uint8 work_id;        // 01
-    uint8 reserved02;     // 02
+    uint8 id;             // 02
     uint8 type;           // 03
     uint8 reserved04[4];  // 04
     uint8 routine_0;      // 08
     uint8 routine_1;      // 09
-    sint8 value_A;        // 0A
+    sint8 routine_2;      // 0A
     uint8 routine_3;      // 0B
     uint32 cell_C;        // 0C: the cell's value word
     uint8 reserved10[4];  // 10
@@ -306,7 +306,7 @@ typedef struct
     uint8 routine_1;                   // 09
     uint8 routine_2;                   // 0A
     uint8 routine_3;                   // 0B
-    sint8 flag_C;                      // 0C: which scene flag the hit sets (Capcom: work_0)
+    sint8 flag;                        // 0x0C: which scene flag the hit sets (Capcom: work_0)
     uint8 work_1;                      // 0D
     uint8 work_2;                      // 0E
     uint8 work_3;                      // 0F

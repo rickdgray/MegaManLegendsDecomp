@@ -16,8 +16,8 @@ void func_80106108(STAGE_EV *wp)
             ep->be_flag = MOVE;
             ep->id      = 6;
             ep->type    = i;
-            ep->step_D  = 0;
-            ep->timer_C = 0;
+            ep->step    = 0;
+            ep->timer   = 0;
             ep->work_3  = 1;
             ep->key_1C  = Stage_hed_model_get(D_80107E24[i + base]);
             if (wp->flags & 0x20)
@@ -127,17 +127,17 @@ void func_8010652C(STAGE_EV *wp)
     sint32 x;
     sint32 y;
 
-    if (++wp->timer_C == D_80107E88[wp->step_D].hold)
+    if (++wp->timer == D_80107E88[wp->step].hold)
     {
-        wp->step_D++;
-        wp->timer_C = 0;
-        if (wp->step_D == 0xC)
+        wp->step++;
+        wp->timer = 0;
+        if (wp->step == 0xC)
         {
-            wp->step_D = 0;
+            wp->step = 0;
         }
     }
-    x       = (uint8)(D_80107E88[wp->step_D].frame % 6) * 0x28;
-    y       = (uint8)(D_80107E88[wp->step_D].frame / 6) * 0x28;
+    x       = (uint8)(D_80107E88[wp->step].frame % 6) * 0x28;
+    y       = (uint8)(D_80107E88[wp->step].frame / 6) * 0x28;
     u       = func_8002DC84((void *)wp->key_1C, 0, 7);
     uv      = func_8002DD1C(u.c, 0);
     uv.b[0] = x + 0x23;

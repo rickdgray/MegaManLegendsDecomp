@@ -175,7 +175,7 @@ void func_801041C8(ST03_ROOM_WORK *wp)
                 wp->child_24->position.z       = 0x413C;
                 wp->child_24->position_fixed.z = 0x413C0000;
             }
-            wp->child_24->timer_C   = 0x69;
+            wp->child_24->timer     = 0x69;
             wp->child_24->work_1    = 0;
             wp->child_24->routine_0 = 0;
             wp->child_24->value_4   = 0;

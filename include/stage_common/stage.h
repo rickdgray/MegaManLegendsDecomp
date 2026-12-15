@@ -264,14 +264,14 @@ struct STAGE_WORK
 {
     sint8 be_flag;       // 00
     uint8 work_id;       // 01
-    uint8 reserved02;    // 02
+    uint8 id;            // 02
     uint8 type;          // 03
     uint8 reserved04[4]; // 04
     uint8 routine_0;     // 08
     uint8 routine_1;     // 09
     uint8 routine_2;     // 0A
     uint8 routine_3;     // 0B
-    sint8 timer_C;       // 0C (Capcom: work_0)
+    sint8 timer;         // 0x0C (Capcom: work_0)
     sint8 work_1;        // 0D
     union
     {
@@ -330,8 +330,8 @@ struct STAGE_EFFECT
     uint8 routine_2;     // 0A
     uint8 routine_3;     // 0B
     sint8 work_0;        // 0C
-    sint8 timer_D;       // 0D (Capcom: work_1)
-    sint8 frame_E;       // 0E (Capcom: work_2)
+    sint8 timer;         // 0x0D (Capcom: work_1)
+    sint8 frame;         // 0x0E (Capcom: work_2)
     sint8 type_F;        // 0F (Capcom: work_3)
     uint8 reserved10[4]; // 10
     uint32 mode_14;      // 14
@@ -381,12 +381,17 @@ typedef struct
 {
     uint8 be_flag;       // 00
     uint8 work_id;       // 01
-    uint8 reserved02[6]; // 02
+    uint8 id;            // 02
+    uint8 type;          // 03
+    uint8 reserved04[4]; // 04
     uint8 routine_0;     // 08
-    uint8 reserved09[3]; // 09
+    uint8 routine_1;     // 09
+    uint8 routine_2;     // 0A
+    uint8 routine_3;     // 0B
     uint16 angle_C;      // 0C
-    uint8 level_E;       // 0E: light level
-    uint8 reserved0F[9]; // 0F
+    uint8 level;         // 0x0E: light level (Capcom: work_2)
+    uint8 work_3;        // 0F
+    uint8 reserved10[8]; // 10
     STAGE_MATRIX matrix; // 18
     uint8 reserved38[8]; // 38
     sint32 color_40;     // 40
@@ -398,10 +403,17 @@ typedef struct
     uint8 be_flag;         // 00
     uint8 work_id;         // 01
     uint8 id;              // 02
-    uint8 reserved03[9];   // 03
-    sint8 timer_C;         // 0C
-    sint8 step_D;          // 0D
-    uint8 reserved0E[0xE]; // 0E
+    uint8 type;            // 03
+    uint8 reserved04[4];   // 04
+    uint8 routine_0;       // 08
+    uint8 routine_1;       // 09
+    uint8 routine_2;       // 0A
+    uint8 routine_3;       // 0B
+    sint8 timer;           // 0x0C (Capcom: work_0)
+    sint8 step;            // 0x0D (Capcom: work_1)
+    uint8 work_2;          // 0E
+    uint8 work_3;          // 0F
+    uint8 reserved10[0xC]; // 10
     uint32 key_1C;         // 1C
     uint8 reserved20[4];   // 20
 } STAGE_EVENT;
@@ -602,8 +614,8 @@ struct STAGE_FX
     uint8 routine_2;     // 0A
     uint8 routine_3;     // 0B
     sint8 work_0;        // 0C
-    sint8 timer_D;       // 0D (Capcom: work_1)
-    sint8 frame_E;       // 0E (Capcom: work_2)
+    sint8 timer;         // 0x0D (Capcom: work_1)
+    sint8 frame;         // 0x0E (Capcom: work_2)
     sint8 type_F;        // 0F (Capcom: work_3)
     uint8 reserved10[4]; // 10
     uint32 mode_14;      // 14
@@ -764,8 +776,8 @@ typedef struct
     uint8 routine_1;       // 09
     uint8 routine_2;       // 0A
     uint8 routine_3;       // 0B
-    sint8 timer_C;         // 0C (Capcom: work_0)
-    sint8 step_D;          // 0D (Capcom: work_1)
+    sint8 timer;           // 0x0C (Capcom: work_0)
+    sint8 step;            // 0x0D (Capcom: work_1)
     sint8 work_2;          // 0E
     sint8 work_3;          // 0F
     uint8 reserved10[0xC]; // 10
@@ -784,7 +796,14 @@ typedef struct
     uint8 flags;            // 06
     uint8 reserved07;       // 07
     uint8 routine_0;        // 08
-    uint8 reserved09[0x2F]; // 09
+    uint8 routine_1;        // 09
+    uint8 routine_2;        // 0A
+    uint8 routine_3;        // 0B
+    uint8 work_0;           // 0C
+    uint8 work_1;           // 0D
+    uint8 work_2;           // 0E
+    uint8 work_3;           // 0F
+    uint8 reserved10[0x28]; // 10
     STCOM_SVECTOR pos_38;   // 38
     sint32 color_40;        // 40
     uint8 reserved44[0xC];  // 44
@@ -820,7 +839,7 @@ struct STAGE_ACTOR
     uint8 routine_1;                        // 09
     uint8 routine_2;                        // 0A
     uint8 routine_3;                        // 0B
-    sint8 timer_C;                          // 0C (Capcom: work_0)
+    sint8 timer;                            // 0x0C (Capcom: work_0)
     sint8 work_1;                           // 0D
     sint8 work_2;                           // 0E
     uint8 work_3;                           // 0F
@@ -925,11 +944,16 @@ typedef struct
 {
     uint8 be_flag;          // 00
     uint8 work_id;          // 01
-    uint8 reserved02[6];    // 02
+    uint8 id;               // 02
+    uint8 type;             // 03
+    uint8 reserved04[4];    // 04
     uint8 routine_0;        // 08
-    uint8 reserved09[4];    // 09
-    sint8 timer_D;          // 0D
-    uint8 reserved0E;       // 0E
+    uint8 routine_1;        // 09
+    uint8 routine_2;        // 0A
+    uint8 routine_3;        // 0B
+    uint8 work_0;           // 0C
+    sint8 timer;            // 0x0D (Capcom: work_1)
+    uint8 work_2;           // 0E
     sint8 type_F;           // 0F
     uint8 reserved10[8];    // 10
     uint32 color_18;        // 18
@@ -952,11 +976,13 @@ typedef struct
 {
     uint8 be_flag;                     // 00
     uint8 work_id;                     // 01
-    uint8 reserved2[6];                // 02
+    uint8 id;                          // 02
+    uint8 type;                        // 03
+    uint8 reserved04[4];               // 04
     uint8 routine_0;                   // 08
     uint8 routine_1;                   // 09
-    uint8 value_0a;                    // 0A
-    uint8 reservedB;                   // 0B
+    uint8 routine_2;                   // 0A
+    uint8 routine_3;                   // 0B
     sint32 value_C;                    // 0C
     uint8 reserved10[0x4];             // 10
     STCOM_SVECTOR position;            // 14
@@ -1105,12 +1131,14 @@ typedef struct
 {
     uint8 be_flag;          // 00
     uint8 work_id;          // 01
-    uint8 reserved02[6];    // 02
+    uint8 id;               // 02
+    uint8 type;             // 03
+    uint8 reserved04[4];    // 04
     uint8 routine_0;        // 08
     uint8 routine_1;        // 09
     uint8 routine_2;        // 0A
     uint8 routine_3;        // 0B
-    sint8 index_C;          // 0C (Capcom: work_0)
+    sint8 index;            // 0x0C (Capcom: work_0)
     uint8 work_1;           // 0D
     uint8 work_2;           // 0E
     uint8 work_3;           // 0F
@@ -1207,19 +1235,19 @@ typedef struct
 {
     uint8 be_flag; // 00
     uint8 work_id; // 01
-    uint8 value_2; // 02
+    uint8 id;      // 02
     uint8 type;    // 03: 0x40 set for a shot fired by another object
     uint8 reserved04[2];
     uint8 flags; // 06
     uint8 reserved07;
     uint8 routine_0; // 08
     uint8 routine_1; // 09
-    uint8 mode_a;    // 0A
-    uint8 timer_b;   // 0B
-    sint8 index_c;   // 0C
-    sint8 bit_d;     // 0D
-    sint8 value_e;   // 0E
-    sint8 value_f;   // 0F
+    uint8 routine_2; // 0A: also a mode
+    uint8 routine_3; // 0B: also a timer
+    sint8 index;     // 0x0C (Capcom: work_0)
+    sint8 bit;       // 0x0D (Capcom: work_1)
+    sint8 work_2;    // 0E
+    sint8 work_3;    // 0F
     uint8 reserved10[4];
     STCOM_SVECTOR pos;         // 14
     STAGE_SHOT_FIXED fpos;     // 1C
@@ -1257,12 +1285,21 @@ typedef struct
 {
     sint8 be_flag; // 00
     uint8 work_id;
-    uint8 id;   // 02
-    uint8 type; // 03
-    uint8 reserved04[0x18];
-    sint16 x_1c; // 1C
-    sint16 y_1e; // 1E
-    sint16 z_20; // 20
+    uint8 id;              // 02
+    uint8 type;            // 03
+    uint8 reserved04[4];   // 04
+    uint8 routine_0;       // 08
+    uint8 routine_1;       // 09
+    uint8 routine_2;       // 0A
+    uint8 routine_3;       // 0B
+    uint8 work_0;          // 0C
+    uint8 work_1;          // 0D
+    uint8 work_2;          // 0E
+    uint8 work_3;          // 0F
+    uint8 reserved10[0xC]; // 10
+    sint16 x_1c;           // 1C
+    sint16 y_1e;           // 1E
+    sint16 z_20;           // 20
     uint8 reserved22[0xE];
     sint16 vx_30; // 30
     sint16 vy_32; // 32
@@ -1283,11 +1320,18 @@ typedef struct
 {
     uint8 be_flag;                     // 00
     uint8 work_id;                     // 01
-    uint8 reserved02[10];              // 02
+    uint8 id;                          // 02
+    uint8 type;                        // 03
+    uint8 reserved04[4];               // 04
+    uint8 routine_0;                   // 08
+    uint8 routine_1;                   // 09
+    uint8 routine_2;                   // 0A
+    uint8 routine_3;                   // 0B
     sint8 routine_C;                   // 0C
     sint8 routine_D;                   // 0D
-    sint8 timer_E;                     // 0E
-    uint8 reserved0F[0x5];             // 0F
+    sint8 timer;                       // 0x0E (Capcom: work_2)
+    uint8 work_3;                      // 0F
+    uint8 reserved10[4];               // 10
     STCOM_SVECTOR position;            // 14
     STCOM_FIXED_VECTOR position_fixed; // 1C
     uint8 reserved2C[0x3FC];           // 2C
@@ -1347,11 +1391,14 @@ typedef struct
     uint8 type;                // 03: 0xFF for the spawner
     uint8 reserved04[4];       // 04
     uint8 routine_0;           // 08
-    uint8 reserved09[2];       // 09
-    uint8 timer_B;             // 0B
-    sint8 dir_C;               // 0C: rotation.y / 0x400
-    uint8 value_D;             // 0D
-    uint8 reserved0E[0xA];     // 0E
+    uint8 routine_1;           // 09
+    uint8 routine_2;           // 0A
+    uint8 routine_3;           // 0B: also a timer
+    sint8 dir;                 // 0x0C: rotation.y / 0x400 (Capcom: work_0)
+    uint8 work_1;              // 0D
+    uint8 work_2;              // 0E
+    uint8 work_3;              // 0F
+    uint8 reserved10[8];       // 10
     STAGE_PANEL_MATRIX matrix; // 18: words[5] and words[6] hold the cell values to restore
     STCOM_SVECTOR pos_38;      // 38
     uint32 color_40;           // 40
@@ -1377,7 +1424,16 @@ typedef struct
     uint8 work_id;                     // 01
     uint8 id;                          // 02
     uint8 type;                        // 03
-    uint8 reserved04[0x10];            // 04
+    uint8 reserved04[4];               // 04
+    uint8 routine_0;                   // 08
+    uint8 routine_1;                   // 09
+    uint8 routine_2;                   // 0A
+    uint8 routine_3;                   // 0B
+    uint8 work_0;                      // 0C
+    uint8 work_1;                      // 0D
+    uint8 work_2;                      // 0E
+    uint8 work_3;                      // 0F
+    uint8 reserved10[4];               // 10
     STCOM_SVECTOR position;            // 14
     STCOM_FIXED_VECTOR position_fixed; // 1C
     uint8 reserved2C[0x38];            // 2C

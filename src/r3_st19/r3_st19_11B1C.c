@@ -101,8 +101,8 @@ void func_80111DE4(sint32 variant)
             fx->id        = 0x1F;
             fx->type      = variant;
             fx->work_0    = i;
-            fx->timer_D   = 0;
-            fx->frame_E   = 0;
+            fx->timer     = 0;
+            fx->frame     = 0;
             fx->type_F    = 1;
             fx->routine_1 = i;
             fx->routine_2 = 0;

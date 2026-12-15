@@ -581,7 +581,7 @@ void func_801087D0(STAGE_STCOM15_WORK_4E0 *wp)
                         fx->be_flag = MOVE | MODEL;
                         fx->id      = 0x80;
                         fx->type    = 0x42;
-                        fx->value_D = 2;
+                        fx->work_1  = 2;
                         Obj_pos_set(wp, D_8011C154[i], 0, 0);
                         fx->sprite.position   = wp->position;
                         fx->sprite.position.y = Obj_ceiling_height_get(wp);
@@ -609,7 +609,7 @@ void func_801087D0(STAGE_STCOM15_WORK_4E0 *wp)
                         fx->be_flag = MOVE | MODEL;
                         fx->id      = 0x80;
                         fx->type    = 0x42;
-                        fx->value_D = 2;
+                        fx->work_1  = 2;
                         Obj_pos_set(wp, D_8011C154[i], 0, 0);
                         fx->sprite.position = wp->position;
                         wp->position        = wp->position_prev;
@@ -1058,7 +1058,7 @@ void func_801098F0(STAGE_STCOM15_WORK_4E0 *wp)
                             fx->be_flag = MOVE | MODEL;
                             fx->id      = 0x80;
                             fx->type    = 0x42;
-                            fx->value_D = 2;
+                            fx->work_1  = 2;
                             Obj_pos_set(wp, D_8011C170[i], 0, 0);
                             fx->sprite.position = wp->position;
                             wp->position        = wp->position_prev;

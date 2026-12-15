@@ -1287,7 +1287,7 @@ void func_801080B8(ST09_ACTOR *wp)
                 else if ((sint32)Moji_flag >= 0)
                 {
                     ctl->timer_4 = 0x1C2;
-                    MojiTaskExec2(4, wp->timer_C + 4);
+                    MojiTaskExec2(4, wp->timer + 4);
                 }
             }
             else if (ctl->hit_14 & 0xFFFFFF)
@@ -1295,7 +1295,7 @@ void func_801080B8(ST09_ACTOR *wp)
                 if ((sint32)Moji_flag >= 0)
                 {
                     ctl->timer_4 = 0x1C2;
-                    MojiTaskExec2(4, wp->timer_C + 5);
+                    MojiTaskExec2(4, wp->timer + 5);
                 }
             }
             else if ((uint32)dx >= D_8011DF64.w || (uint32)dz >= D_8011DF64.d)
@@ -1304,7 +1304,7 @@ void func_801080B8(ST09_ACTOR *wp)
                 {
                     ctl->timer_4 = 0x1C2;
                     ctl->flags_0 &= ~4;
-                    MojiTaskExec2(4, wp->timer_C);
+                    MojiTaskExec2(4, wp->timer);
                 }
             }
             else if (!(ctl->flags_0 & 4))
@@ -1312,7 +1312,7 @@ void func_801080B8(ST09_ACTOR *wp)
                 ctl->flags_0 |= 4;
                 Sce_flag_off(0x60A);
                 Sce_flag_off(0x60B);
-                MojiTaskExec2(4, wp->timer_C);
+                MojiTaskExec2(4, wp->timer);
             }
             break;
         case 2: // an empty case: retail's compare chain tests 1, then < 2
@@ -1329,7 +1329,7 @@ void func_80108384(ST09_ACTOR *wp)
             {
                 wp->routine_2++;
                 wp->anim_AC = 0x15;
-                func_80063BC8(&wp->position, 2, 0, wp->timer_C + 6);
+                func_80063BC8(&wp->position, 2, 0, wp->timer + 6);
             }
             break;
         case 1:

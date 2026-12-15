@@ -259,7 +259,7 @@ void func_80101990(STAGE_OBJ *wp)
             ep->id      = 0x1A;
             ep->type    = 1;
             ep->work_0  = wp->work_id;
-            ep->timer_D = i;
+            ep->timer   = i;
         }
     }
 }

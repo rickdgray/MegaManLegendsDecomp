@@ -402,8 +402,8 @@ void func_801255CC(ST1A_50 *wp)
         fx->be_flag = MOVE;
         fx->id      = 0x1C;
         fx->type    = 0;
-        fx->value_C = wp->work_id;
-        fx->value_D = wp->type;
+        fx->work_0  = wp->work_id;
+        fx->work_1  = wp->type;
     }
 }
 

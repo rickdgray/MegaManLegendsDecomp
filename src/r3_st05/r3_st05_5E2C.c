@@ -1076,10 +1076,10 @@ void func_80107FF0(ST05_VILLAGER *wp)
     {
         wp->rotation.x = 0;
         wp->rotation.z = 0;
-        wp->rotation.y = (wp->timer_C << 9) & 0xE00;
+        wp->rotation.y = (wp->timer << 9) & 0xE00;
     }
     *(uint32 *)&wp->turn_64 = 0;
-    wp->timer_C &= 0xF0;
+    wp->timer &= 0xF0;
     Model_work_init(wp, NULL);
     wp->scale.words[0]       = 0x02000200;
     wp->scale.words[1]       = 0x200;
@@ -1135,7 +1135,7 @@ void func_80107FF0(ST05_VILLAGER *wp)
     }
     *(uint16 *)&wp->routine_2 = 0;
     wp->type &= 0xF;
-    if (wp->timer_C != 0)
+    if (wp->timer != 0)
     {
         ctl->other_38 = (ST05_HELD *)Open_SHL_WORK();
         if (ctl->other_38 != NULL)
@@ -1177,7 +1177,7 @@ void func_80108324(ST05_VILLAGER *wp)
             case 5:
             case 6:
             case 7:
-                if (wp->type < 2 && wp->timer_C == 0)
+                if (wp->type < 2 && wp->timer == 0)
                 {
                     wp->routine_1 = 3;
                 }
@@ -1211,7 +1211,7 @@ void func_80108324(ST05_VILLAGER *wp)
             default:
                 if (ctl->flags_0 & 0x10)
                 {
-                    if (wp->type < 2 && wp->timer_C == 0)
+                    if (wp->type < 2 && wp->timer == 0)
                     {
                         wp->routine_1 = 3;
                     }
@@ -1234,7 +1234,7 @@ void func_80108324(ST05_VILLAGER *wp)
         *(uint16 *)&wp->routine_2 = 0;
         ctl->flags_0 &= ~1;
     }
-    if (wp->timer_C != 0)
+    if (wp->timer != 0)
     {
         ctl->other_38->position.x       = wp->position.x;
         ctl->other_38->position.y       = wp->position.y - 0x64;
@@ -1273,7 +1273,7 @@ void func_801085CC(ST05_VILLAGER *wp)
             wp->ctl.timer_4 = 0x40;
             wp->accel_4C.y  = 0x40;
             wp->ctl.value_6 = 0;
-            wp->timer_C     = 0;
+            wp->timer       = 0;
             wp->anim_AC     = 0;
             wp->accel_4C.x  = 0x30;
             wp->ctl.flags_0 &= ~2;
@@ -1461,7 +1461,7 @@ void func_80108BA4(ST05_VILLAGER *wp)
             wp->routine_2    = 1;
             wp->velocity.v.x = 8;
             wp->spin_66      = 0x10;
-            if (wp->timer_C != 0)
+            if (wp->timer != 0)
             {
                 ctl->range_34 = 0x80000;
                 wp->anim_AC   = 9;
@@ -1489,7 +1489,7 @@ void func_80108BA4(ST05_VILLAGER *wp)
             turn = Muku(&wp->position, &pl->position, wp->rotation.y, wp->spin_66);
             if (STCOM_ABS(turn) < 0x10 && wp->value_80 < ctl->range_34)
             {
-                if (wp->timer_C != 0)
+                if (wp->timer != 0)
                 {
                     wp->routine_1 = 6;
                 }
@@ -1537,7 +1537,7 @@ void func_80108DFC(ST05_VILLAGER *wp)
             wp->velocity.v.x = 0xC;
             wp->spin_66      = 0x18;
             wp->anim_AC      = 9;
-            if (wp->timer_C != 0)
+            if (wp->timer != 0)
             {
                 ctl->range_34 = 0x80000;
             }
@@ -1556,7 +1556,7 @@ void func_80108DFC(ST05_VILLAGER *wp)
             turn = STCOM_ABS(turn);
             if (turn < 0x10 && wp->value_80 < ctl->range_34)
             {
-                if (wp->timer_C != 0)
+                if (wp->timer != 0)
                 {
                     wp->routine_1 = 6;
                 }
@@ -1632,7 +1632,7 @@ void func_801090AC(ST05_ACTOR *wp)
             wp->ctl.value_8 = 0;
             // fall through
         case 1:
-            if (wp->type < 2 && wp->timer_C == 0)
+            if (wp->type < 2 && wp->timer == 0)
             {
                 turn = Muku(&STAGE_PL.position, &wp->position, wp->rotation.y, wp->spin_66);
             }
@@ -1674,7 +1674,7 @@ void func_80109198(ST05_VILLAGER *wp)
             ctl->other_38->turn_64   = wp->rotation.y;
             ctl->other_38->value_9C  = 0x20;
             ctl->other_38->value_A0  = 0x10;
-            wp->timer_C              = 0;
+            wp->timer                = 0;
             ctl->timer_4             = 8;
             wp->routine_2            = 2;
             // fall through
@@ -1822,13 +1822,13 @@ void func_801095E0(ST05_VILLAGER *wp)
             wp->value_110    = 7;
             wp->ctl.flags_0 &= ~8;
             wp->rotation.y &= 0xFFF;
-            if (wp->timer_C != 0)
+            if (wp->timer != 0)
             {
                 wp->ctl.other_38->routine_0 = 0;
                 wp->ctl.other_38->turn_64   = wp->rotation.y;
                 wp->ctl.other_38->value_9C  = 0x20;
                 wp->ctl.other_38->value_A0  = 0x10;
-                wp->timer_C                 = 0;
+                wp->timer                   = 0;
             }
             // fall through
         case 1:
@@ -1903,13 +1903,13 @@ void func_8010984C(ST05_VILLAGER *wp)
             wp->velocity.v.y = -0x18;
             wp->value_110    = 7;
             wp->rotation.y &= 0xFFF;
-            if (wp->timer_C != 0)
+            if (wp->timer != 0)
             {
                 ctl->other_38->routine_0 = 0;
                 ctl->other_38->turn_64   = (wp->rotation.y + 0x800) & 0xFFF;
                 ctl->other_38->value_9C  = 0x20;
                 ctl->other_38->value_A0  = 0x10;
-                wp->timer_C              = 0;
+                wp->timer                = 0;
             }
             // fall through
         case 1:
@@ -2035,13 +2035,13 @@ void func_80109AE4(ST05_VILLAGER *wp)
                         ctl->timer_4  = 0xE;
                         wp->routine_2 = 4;
                         wp->anim_AC += 3;
-                        if (wp->timer_C != 0)
+                        if (wp->timer != 0)
                         {
                             ctl->other_38->routine_0 = 0;
                             ctl->other_38->turn_64   = (wp->rotation.y + 0x800) & 0xFFF;
                             ctl->other_38->value_9C  = 0x20;
                             ctl->other_38->value_A0  = 0x10;
-                            wp->timer_C              = 0;
+                            wp->timer                = 0;
                         }
                         wp->value_110 = 7;
                     }
@@ -2220,7 +2220,7 @@ void func_80109F84(ST05_VILLAGER *wp)
             ctl->other_38->turn_64   = wp->rotation.y;
             ctl->other_38->value_9C  = 0x18;
             ctl->other_38->value_A0  = 8;
-            wp->timer_C              = 0;
+            wp->timer                = 0;
             ctl->timer_4             = 8;
             wp->routine_2            = 2;
             // fall through
@@ -2288,7 +2288,7 @@ void func_8010A21C(ST05_VILLAGER *wp)
                 break;
             }
             wp->routine_2                        = 2;
-            wp->timer_C                          = 0;
+            wp->timer                            = 0;
             ctl->timer_4                         = 8;
             held->routine_1                      = 2;
             *(uint16 *)&held->routine_2          = 0;

@@ -548,15 +548,15 @@ void func_8010AE94(ST0B_ACTOR *wp, ST0B_ACTOR_CTL *ctl)
     wp->work_2         = 0x14;
     if (wp->type != 0)
     {
-        wp->timer_C           = 0x1C;
+        wp->timer             = 0x1C;
         *(sint8 *)&wp->work_3 = -0x10;
     }
     else
     {
-        wp->timer_C = 0x20;
-        wp->work_3  = 0x10;
+        wp->timer  = 0x20;
+        wp->work_3 = 0x10;
     }
-    ctl->flags_0 = wp->timer_C * 10;
+    ctl->flags_0 = wp->timer * 10;
     ctl->value_2 = wp->work_1 * 10;
     ctl->timer_4 = wp->work_2 * 10;
     ctl->value_6 = (sint8)wp->work_3;
@@ -1057,8 +1057,8 @@ void func_8010BBA0(STAGE_OBJ *wp, ST0B_BOB *bob)
             ep->be_flag = MOVE;
             ep->id      = 0x15;
             ep->type    = 0;
-            ep->value_C = wp->work_id;
-            ep->value_D = 1;
+            ep->work_0  = wp->work_id;
+            ep->work_1  = 1;
         }
         ep = func_80031618();
         if (ep != NULL)
@@ -1066,8 +1066,8 @@ void func_8010BBA0(STAGE_OBJ *wp, ST0B_BOB *bob)
             ep->be_flag = MOVE;
             ep->id      = 0x15;
             ep->type    = 2;
-            ep->value_C = wp->work_id;
-            ep->value_D = 1;
+            ep->work_0  = wp->work_id;
+            ep->work_1  = 1;
         }
         bob->flags_14 &= ~0x1000;
     }
@@ -2207,10 +2207,10 @@ void func_8010DEF4(STAGE_OBJ *wp, ST0B_HIT_B *ctl)
             ep->be_flag         = MOVE;
             ep->id              = 0xB;
             ep->type            = 3;
-            ep->timer_E         = 0x14;
-            ep->value_C         = 0;
-            ep->value_D         = 0;
-            ep->value_F         = 8;
+            ep->timer           = 0x14;
+            ep->work_0          = 0;
+            ep->work_1          = 0;
+            ep->work_3          = 8;
             ep->sprite.pos_8[0] = wp->position.x;
             ep->sprite.pos_8[1] = wp->position.y;
             ep->sprite.pos_8[2] = wp->position.z;

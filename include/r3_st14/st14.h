@@ -28,7 +28,7 @@ typedef struct
     uint8 routine_1;          // 09
     uint8 routine_2;          // 0A
     uint8 routine_3;          // 0B
-    sint8 timer_C;            // 0C (Capcom: work_0)
+    sint8 timer;              // 0x0C (Capcom: work_0)
     sint8 work_1;             // 0D
     uint8 work_2;             // 0E
     uint8 work_3;             // 0F
@@ -88,7 +88,7 @@ typedef struct
     uint8 routine_1;                        // 09
     uint8 routine_2;                        // 0A
     uint8 routine_3;                        // 0B
-    sint8 timer_C;                          // 0C (Capcom: work_0)
+    sint8 timer;                            // 0x0C (Capcom: work_0)
     sint8 work_1;                           // 0D
     sint8 work_2;                           // 0E
     uint8 work_3;                           // 0F
@@ -149,7 +149,16 @@ typedef struct
     uint8 work_id;                     // 01
     uint8 id;                          // 02
     uint8 type;                        // 03
-    uint8 reserved04[0x10];            // 04
+    uint8 reserved04[4];               // 04
+    uint8 routine_0;                   // 08
+    uint8 routine_1;                   // 09
+    uint8 routine_2;                   // 0A
+    uint8 routine_3;                   // 0B
+    uint8 work_0;                      // 0C
+    uint8 work_1;                      // 0D
+    uint8 work_2;                      // 0E
+    uint8 work_3;                      // 0F
+    uint8 reserved10[4];               // 10
     STCOM_SVECTOR position;            // 14
     STCOM_FIXED_VECTOR position_fixed; // 1C
     uint8 reserved2C[0x38];            // 2C
@@ -337,17 +346,20 @@ typedef void (*ST14_SPLASH_FUNC)(ST14_SPLASH *wp);
 
 struct ST14_SPLASH
 {
-    uint8 be_flag;         // 00
-    uint8 work_id;         // 01
-    uint8 id;              // 02
-    uint8 type;            // 03
-    uint8 reserved04[4];   // 04
-    uint8 routine_0;       // 08
-    uint8 routine_1;       // 09
-    uint8 alpha_A;         // 0A
-    uint8 timer_B;         // 0B
-    uint8 value_C;         // 0C: bit 0 picks the larger splash
-    uint8 reserved0D[0xB]; // 0D
+    uint8 be_flag;       // 00
+    uint8 work_id;       // 01
+    uint8 id;            // 02
+    uint8 type;          // 03
+    uint8 reserved04[4]; // 04
+    uint8 routine_0;     // 08
+    uint8 routine_1;     // 09
+    uint8 routine_2;     // 0A: also an alpha
+    uint8 routine_3;     // 0B: also a timer
+    uint8 work_0;        // 0C: bit 0 picks the larger splash
+    uint8 work_1;        // 0D
+    uint8 work_2;        // 0E
+    uint8 work_3;        // 0F
+    uint8 reserved10[8]; // 10
     union
     {
         STCOM_MATRIX matrix;
@@ -394,7 +406,7 @@ struct ST14_PROP
     sint8 work_0;                           // 0C
     sint8 work_1;                           // 0D
     sint8 work_2;                           // 0E
-    sint8 count_F;                          // 0F (Capcom: work_3)
+    sint8 count;                            // 0x0F (Capcom: work_3)
     void *data_10;                          // 10
     STCOM_SVECTOR position;                 // 14
     STAGE_FIXED_VECTOR position_fixed;      // 1C

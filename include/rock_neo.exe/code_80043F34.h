@@ -22,12 +22,12 @@ typedef struct
     uint8 routine_1;
     uint8 routine_2; // also a value: the colour's fade level (func_8004441C)
     uint8 routine_3; // also a counter: the spin, RotMatrixY(++routine_3 << 7) (func_8004441C)
-    sint8 sound_C;   // nonzero: func_80043F70 plays sound 0xA1 after the init (Capcom: work_0)
-    sint8 size_D;    // column of D_8008A138 (func_80043F70) and index into D_80097DDC, the size (Capcom: work_1)
-                     // passed to func_800341BC (func_800441CC)
-    sint8 variant_E; // index into D_80097DE0 (the model id), nonzero sets bit 7 of be_flag (Capcom: work_2)
-                     // (func_80043F70); 0 or 1 selects func_800441CC's func_800341BC call
-    sint8 level_F;   // nonzero in variant 0, type 6: adds 0x20/0x30/0x40 to Player_work's owner (Capcom: work_3)
+    sint8 sound;     // 0x0C: nonzero: func_80043F70 plays sound 0xA1 after the init (Capcom: work_0)
+    sint8 size;      // 0x0D: column of D_8008A138 (func_80043F70) and index into D_80097DDC, the size
+                     // passed to func_800341BC (func_800441CC) (Capcom: work_1)
+    sint8 variant;   // 0x0E: index into D_80097DE0 (the model id), nonzero sets bit 7 of be_flag
+                     // (func_80043F70); 0 or 1 selects func_800441CC's func_800341BC call (Capcom: work_2)
+    sint8 level;     // 0x0F: nonzero in variant 0, type 6: adds 0x20/0x30/0x40 to Player_work's owner (Capcom: work_3)
     uint32 field_10;
     uint8 *data_14;  // model data of the EBD entry, set by Model_work_init
     MATRIX mtx;      // 0x18: rotation and scale (diagonal = pos_38.pad)
@@ -39,7 +39,7 @@ typedef struct
 
 typedef void (*W48_80_FUNC)(W48_80_WORK *wp);
 
-// Per-size_D scale limits of func_8004441C (type 0, 1 and 3; D_8008A1C8 uses only limit)
+// Per-size scale limits of func_8004441C (type 0, 1 and 3; D_8008A1C8 uses only limit)
 typedef struct
 {
     sint16 limit; // the scale under which the object ends
@@ -251,13 +251,13 @@ extern INIT_48 D_80097DF0[]; // 2 entries; func_80045274
 // file not identified yet)
 extern SLOT_OWNER D_800986C0;
 
-// W48_80_WORK.hw_44[0] and [1] of func_80043F70, [type & 0xF][size_D] (splat labels the
+// W48_80_WORK.hw_44[0] and [1] of func_80043F70, [type & 0xF][size] (splat labels the
 // second halfword D_8008A13A)
 extern uint16 D_8008A138[][4][2];
 
-extern W48_80_SCALE D_8008A1A8[]; // 4 entries, by size_D; splat labels speed D_8008A1AA and
+extern W48_80_SCALE D_8008A1A8[]; // 4 entries, by size; splat labels speed D_8008A1AA and
                                   // the rest D_8008A1AC
-extern W48_80_SCALE D_8008A1C8[]; // 4 entries, by size_D
-extern W48_80_FADE D_8008A1E8[];  // 4 entries, by size_D; splat labels step D_8008A1EA
+extern W48_80_SCALE D_8008A1C8[]; // 4 entries, by size
+extern W48_80_FADE D_8008A1E8[];  // 4 entries, by size; splat labels step D_8008A1EA
 
 #endif

@@ -24,9 +24,9 @@ void func_80118FF4(STAGE_EVENT *ep)
         wp->set_18[i] = (ST00_TEX_SET *)(set & 0xFFFFFF);
     }
     wp->routine_0++;
-    wp->scroll_C = 0;
-    wp->value_14 = 0;
-    wp->timer_B  = 0;
+    wp->scroll_C  = 0;
+    wp->value_14  = 0;
+    wp->routine_3 = 0;
     Mem_copy32((void *)(wp->set_18[0]->clut_18->data_8 & 0xFFFFFF), D_80122640[0], 1);
     Mem_copy32((void *)(wp->set_18[0]->clut_1C->data_8 & 0xFFFFFF), D_80122640[1], 1);
     Mem_copy32((void *)(wp->set_18[1]->clut_18->data_8 & 0xFFFFFF), D_80122640[2], 1);
@@ -57,9 +57,9 @@ void func_8011917C(ST00_CLUT_SCROLL *wp)
         wrap = 1;
     }
     k = (wp->scroll_C >> 12) & 0x3F;
-    if ((uint8)++wp->timer_B * 128 >= 0x800)
+    if ((uint8)++wp->routine_3 * 128 >= 0x800)
     {
-        wp->timer_B = 0;
+        wp->routine_3 = 0;
     }
     add = k | k << 16;
     for (i = 0; i < 3; i++)
@@ -102,8 +102,8 @@ void func_80119398(STAGE_OBJ *wp)
 void func_801193D4(STCOM02_WORK *wp)
 {
     wp->script_1C = wp->step_20 = D_8011CF28[wp->type];
-    wp->count_C                 = wp->step_20->count;
-    wp->frame_D                 = 0;
+    wp->count                   = wp->step_20->count;
+    wp->frame                   = 0;
     wp->dst_18                  = &Clut_buf[wp->script_1C->lo + (wp->script_1C->hi << 8)];
     if (func_8011974C(wp))
     {
@@ -117,7 +117,7 @@ void func_80119470(STCOM02_WORK *wp)
     STCOM02_STEP *step;
 
     step = wp->step_20;
-    if (wp->count_C < ++wp->frame_D && func_8011974C(wp) != 0)
+    if (wp->count < ++wp->frame && func_8011974C(wp) != 0)
     {
         func_80031988(wp);
     }
@@ -131,7 +131,7 @@ void func_80119470(STCOM02_WORK *wp)
 
 void func_80119518(STCOM02_WORK *wp)
 {
-    if (wp->count_C < ++wp->frame_D && func_8011974C(wp) != 0)
+    if (wp->count < ++wp->frame && func_8011974C(wp) != 0)
     {
         func_80031988(wp);
     }
@@ -156,19 +156,19 @@ void func_80119580(STCOM02_WORK *wp)
             src = wp->src_14[i];
             dst = wp->dst_18[i];
             r   = src & 0x1F;
-            dr  = ((dst & 0x1F) - r) * wp->frame_D / wp->count_C;
+            dr  = ((dst & 0x1F) - r) * wp->frame / wp->count;
             g   = (src & 0x3E0) >> 5;
             // A one-pass block (perhaps a Capcom macro) weights these registers as retail does.
             do
             {
-                dg = (((dst & 0x3E0) >> 5) - g) * wp->frame_D / wp->count_C;
+                dg = (((dst & 0x3E0) >> 5) - g) * wp->frame / wp->count;
                 b  = (src & 0x7C00) >> 10;
-                db = (((dst & 0x7C00) >> 10) - b) * wp->frame_D / wp->count_C;
+                db = (((dst & 0x7C00) >> 10) - b) * wp->frame / wp->count;
             } while (0);
             Clut_buf[offset + i] = (r + dr) | (((g + dg) << 5) | 0x8000) | ((b + db) << 10);
         }
     }
-    else if (wp->frame_D == 0)
+    else if (wp->frame == 0)
     {
         Mem_copy32(wp->src_14, &Clut_buf[offset], 1);
     }
@@ -187,7 +187,7 @@ sint32 func_8011974C(STCOM02_WORK *wp)
     {
         if (next == -1)
         {
-            if (wp->count_C == wp->frame_D)
+            if (wp->count == wp->frame)
             {
                 return -1;
             }
@@ -201,9 +201,9 @@ sint32 func_8011974C(STCOM02_WORK *wp)
     {
         wp->step_20++;
     }
-    step        = wp->step_20;
-    wp->count_C = step->count;
-    wp->frame_D = 0;
-    wp->dst_18  = &Clut_buf[step->lo + (step->hi << 8)];
+    step       = wp->step_20;
+    wp->count  = step->count;
+    wp->frame  = 0;
+    wp->dst_18 = &Clut_buf[step->lo + (step->hi << 8)];
     return 0;
 }

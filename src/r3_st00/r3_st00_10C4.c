@@ -180,10 +180,10 @@ void func_80101528(STAGE_ROOM *wp)
             fx->be_flag = MOVE;
             fx->id      = 5;
             fx->work_0  = 5;
-            fx->frame_E = 2;
+            fx->frame   = 2;
             fx->x_1C    = 0x1F4;
             fx->y_1E    = -0x1D50;
-            fx->timer_D = 0;
+            fx->timer   = 0;
             fx->z_20    = 0xEC;
         }
     }
@@ -574,10 +574,10 @@ void func_80101DE4(STAGE_ROOM *wp)
             ep->be_flag = MOVE;
             ep->id      = 5;
             ep->work_0  = 5;
-            ep->frame_E = 2;
+            ep->frame   = 2;
             ep->x_1C    = -0x100;
             ep->y_1E    = -0x2D8;
-            ep->timer_D = 0;
+            ep->timer   = 0;
             ep->z_20    = -0x370;
         }
     }

@@ -49,13 +49,13 @@ void func_80117290(ST06_CRAB *wp)
                 }
                 break;
             case 6:
-                wp->routine_1 = wp->u_C.b.byte_D;
+                wp->routine_1 = wp->u_C.b.work_1;
                 break;
             case 0:
                 wp->routine_1 = 0;
                 break;
             case 1:
-                wp->routine_1 = wp->u_C.b.byte_D;
+                wp->routine_1 = wp->u_C.b.work_1;
                 break;
             case 2:
             case 3:
@@ -219,7 +219,7 @@ void func_801177D0(ST06_CRAB *wp)
             Obj_pos_set(wp, 0, (D_800BBD38[body->u_4.h.timer_4] * wp->value_4C.half[1]) >> 12, 0);
             if (--body->u_4.h.timer_4 < 0)
             {
-                wp->u_C.b.byte_D = 6;
+                wp->u_C.b.work_1 = 6;
                 body->timer_C    = 0x1E;
                 body->flags_0 |= 1;
             }
@@ -227,7 +227,7 @@ void func_801177D0(ST06_CRAB *wp)
         case 5:
             if (wp->value_A7 < 0)
             {
-                wp->u_C.b.byte_D = 5;
+                wp->u_C.b.work_1 = 5;
                 body->timer_C    = 0x1E;
                 body->flags_0 |= 1;
             }
@@ -375,8 +375,8 @@ void func_80117F4C(ST06_CRAB *wp)
                     fx->be_flag         = MOVE | MODEL;
                     fx->id              = 0x80;
                     fx->type            = 0x42;
-                    fx->value_C         = 1;
-                    fx->value_D         = 2;
+                    fx->work_0          = 1;
+                    fx->work_1          = 2;
                     fx->sprite.position = wp->position;
                 }
             }
@@ -495,7 +495,7 @@ void func_8011837C(ST06_CRAB *wp)
             {
                 if ((body->random_2 & 1) && body->timer_C == 0)
                 {
-                    wp->u_C.b.byte_D = 3;
+                    wp->u_C.b.work_1 = 3;
                     body->flags_0 |= 1;
                 }
                 else
@@ -509,32 +509,32 @@ void func_8011837C(ST06_CRAB *wp)
             wp->rotation.y = (wp->rotation.y + Muku(&wp->position, &body->target_50, wp->rotation.y, 0x20)) & 0xFFF;
             if (body->timer_C == 0 && !(body->flags_0 & 0x400) && wp->dist_80 <= 0x7FFFF)
             {
-                wp->u_C.b.byte_D = 1;
+                wp->u_C.b.work_1 = 1;
                 body->flags_0 |= 1;
             }
             else if (body->timer_C == 0 && (body->flags_0 & 0x100) && !(body->flags_0 & 0x400))
             {
                 if (wp->dist_80 <= 0x7FFFF)
                 {
-                    wp->u_C.b.byte_D = 1;
+                    wp->u_C.b.work_1 = 1;
                 }
                 else if (body->value_88 == 2)
                 {
-                    wp->u_C.b.byte_D = 3;
+                    wp->u_C.b.work_1 = 3;
                 }
                 else if (wp->dist_80 <= 0x1FFFFF)
                 {
-                    wp->u_C.b.byte_D = 2;
+                    wp->u_C.b.work_1 = 2;
                 }
                 else
                 {
-                    wp->u_C.b.byte_D = 3;
+                    wp->u_C.b.work_1 = 3;
                 }
                 body->flags_0 |= 1;
             }
             else if (func_80118708(wp))
             {
-                wp->u_C.b.byte_D = 5;
+                wp->u_C.b.work_1 = 5;
                 body->flags_0 |= 1;
             }
             else
@@ -605,8 +605,8 @@ sint32 func_801187D4(ST06_CRAB *wp)
         fx->be_flag = MOVE | MODEL;
         fx->id      = 0x80;
         fx->type    = 0x42;
-        fx->value_C = 1;
-        fx->value_D = 1;
+        fx->work_0  = 1;
+        fx->work_1  = 1;
         if (wp->value_A6 == 1)
         {
             fx->sprite.position = wp->joint_180[5];
@@ -770,7 +770,7 @@ void func_80118D20(ST06_MATRIX_OBJ *wp)
     wp->be_flag |= TRANS;
     Model_work_init(wp, NULL);
     wp->color_40 = 0x02808080;
-    wp->index_C  = 0;
+    wp->index    = 0;
     wp->work_1   = 0;
     wp->routine_0++;
 }
@@ -782,7 +782,7 @@ void func_80118D9C(ST06_MATRIX_OBJ *wp)
     sint32 wrap;
 
     wrap = 0;
-    wp->index_C++;
+    wp->index++;
     wp->work_1 += 4;
     for (i = 0; i < 0x20; i++)
     {

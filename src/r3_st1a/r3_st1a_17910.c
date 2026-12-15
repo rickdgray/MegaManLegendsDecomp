@@ -1486,9 +1486,9 @@ void func_8011A8A8(ST1A_OBJ *wp)
                     fx->be_flag         = MOVE | MODEL;
                     fx->id              = 0x1D;
                     fx->type            = 0x42;
-                    fx->value_C         = 1;
-                    fx->value_D         = 1;
-                    fx->timer_E         = 0;
+                    fx->work_0          = 1;
+                    fx->work_1          = 1;
+                    fx->timer           = 0;
                     fx->sprite.position = wp->position;
                     fx->sprite.position.x += (rand() & 0xFF) - 0x80;
                     fx->sprite.position.y = Obj_ceiling_height_get(wp);
@@ -1533,9 +1533,9 @@ void func_8011A8A8(ST1A_OBJ *wp)
                     fx->be_flag         = MOVE | MODEL;
                     fx->id              = 0x1D;
                     fx->type            = 0x42;
-                    fx->value_C         = 1;
-                    fx->value_D         = 1;
-                    fx->timer_E         = 0;
+                    fx->work_0          = 1;
+                    fx->work_1          = 1;
+                    fx->timer           = 0;
                     fx->sprite.position = wp->position;
                     fx->sprite.position.x += (rand() & 0xFF) - 0x80;
                     fx->sprite.position.y = Obj_ceiling_height_get(wp);
@@ -1644,7 +1644,7 @@ void func_8011B000(ST1A_OBJ *wp)
                     fx->id                = 0x80;
                     fx->type              = 6;
                     fx->be_flag           = MOVE | MODEL;
-                    fx->value_F           = 2;
+                    fx->work_3            = 2;
                     fx->sprite.position   = wp->position;
                     fx->sprite.position.y = Obj_ceiling_height_get(wp);
                     Sound_call2(0x1E0, &wp->position);
@@ -1661,9 +1661,9 @@ void func_8011B000(ST1A_OBJ *wp)
                     fx->be_flag         = MOVE | MODEL;
                     fx->id              = 0x1D;
                     fx->type            = 0x41;
-                    fx->value_C         = 1;
-                    fx->value_D         = 2;
-                    fx->timer_E         = 0;
+                    fx->work_0          = 1;
+                    fx->work_1          = 2;
+                    fx->timer           = 0;
                     fx->sprite.position = wp->position;
                     fx->sprite.position.x += (rand() & 0x1FF) - 0x100;
                     fx->sprite.position.y = Obj_ceiling_height_get(wp);

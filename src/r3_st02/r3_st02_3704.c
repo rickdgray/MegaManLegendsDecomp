@@ -360,12 +360,12 @@ void func_80104184(ST02_SPARK *wp)
     ST02_SPARK *owner;
 
     owner = wp->owner_2C;
-    if (--wp->timer_D == 0 || owner->routine_0 == 2)
+    if (--wp->timer == 0 || owner->routine_0 == 2)
     {
-        wp->timer_D = 0;
+        wp->timer = 0;
         wp->routine_0++;
     }
-    wp->color_18 = wp->timer_D + (wp->timer_D << 8) + (wp->timer_D << 16) + 0x2E000000;
+    wp->color_18 = wp->timer + (wp->timer << 8) + (wp->timer << 16) + 0x2E000000;
     wp->w_24 += wp->type_F;
     wp->y_1E += wp->rise_28;
 }
@@ -401,14 +401,14 @@ void func_801042A0(ST02_SPARK *wp)
             ep->type     = 1;
             ep->flags    = wp->flags;
             ep->work_0   = 0;
-            ep->timer_D  = (rand() & 7) * 2 + 0x40;
+            ep->timer    = (rand() & 7) * 2 + 0x40;
             ep->x_1C     = wp->x_1C + (rand() & 0xF);
             ep->y_1E     = wp->y_1E;
             ep->z_20     = wp->z_20 + (rand() & 0xF);
             ep->mode_14  = 0x3D48004E;
             ep->u_22     = ((rand() & 3) << 5) + 0x20;
             ep->v_23     = 0;
-            ep->w_24     = wp->width_E;
+            ep->w_24     = wp->width;
             ep->type_F   = wp->type_F;
             ep->rise_28  = wp->rise_28;
             ep->owner_2C = wp;
@@ -450,7 +450,7 @@ ST02_SPARK *func_80104448(STAGE_XYZ *pos, sint32 width, sint32 growth, sint16 co
         ep->id       = 0;
         ep->type     = 0;
         ep->work_0   = 0;
-        ep->width_E  = width;
+        ep->width    = width;
         ep->type_F   = growth;
         ep->x_1C     = pos->x;
         ep->y_1E     = pos->y;
@@ -598,7 +598,7 @@ void func_80104A04(STAGE_FX *wp)
 void func_80104A4C(STAGE_FX *wp)
 {
 
-    wp->frame_E = 0;
+    wp->frame = 0;
     wp->be_flag |= TRANS;
     if (Game_work.value_50 == 0x16)
     {
@@ -648,7 +648,7 @@ void func_80104AB8(STAGE_FX *wp)
     wp->w_24 = wp->z_34.value >> 16;
     wp->u_22 = D_80107AC4[wp->h_26].u;
     wp->v_23 = D_80107AC4[wp->h_26].v;
-    if (++wp->frame_E == 4)
+    if (++wp->frame == 4)
     {
         ep = (STAGE_FX *)func_80031618();
         if (ep != NULL)
@@ -657,7 +657,7 @@ void func_80104AB8(STAGE_FX *wp)
             ep->id             = 6;
             ep->type           = 0;
             ep->work_0         = 6;
-            ep->timer_D        = 1;
+            ep->timer          = 1;
             angle              = rand() & 0xFFF;
             radius             = (rand() & 0x1F) + 0x64;
             ep->mode_14        = 0x3C48002E;
@@ -672,13 +672,13 @@ void func_80104AB8(STAGE_FX *wp)
             ep->z_34.value     = wp->value_38.value;
             ep->value_38.value = wp->value_3C.value;
         }
-        wp->frame_E = 0;
+        wp->frame = 0;
     }
 }
 
 void func_80104CCC(STAGE_FX *wp)
 {
-    if (wp->timer_D == 0)
+    if (wp->timer == 0)
     {
         if (wp->routine_0 == 0)
         {
@@ -738,7 +738,7 @@ void func_80104D88(STAGE_FX *wp)
 
 void func_80104EC8(STAGE_FX *wp)
 {
-    if (wp->timer_D == 0)
+    if (wp->timer == 0)
     {
         if (wp->routine_0 == 0)
         {
@@ -805,8 +805,8 @@ void func_80104FF8(STAGE_FX *wp)
         ep->id      = 6;
         ep->type    = 2;
         ep->work_0  = 6;
-        ep->timer_D = 1;
-        ep->frame_E = 0;
+        ep->timer   = 1;
+        ep->frame   = 0;
         ep->type_F  = 0;
         if (Game_work.value_50 == 0x16)
         {
@@ -831,8 +831,8 @@ void func_80104FF8(STAGE_FX *wp)
         ep->id      = 6;
         ep->type    = 2;
         ep->work_0  = 6;
-        ep->timer_D = 1;
-        ep->frame_E = 1;
+        ep->timer   = 1;
+        ep->frame   = 1;
         ep->type_F  = 0;
         if (Game_work.value_50 == 0x16)
         {
@@ -854,7 +854,7 @@ void func_80104FF8(STAGE_FX *wp)
 
 void func_801051EC(STAGE_FX *wp)
 {
-    if (wp->timer_D == 0)
+    if (wp->timer == 0)
     {
         if (wp->routine_0 == 0)
         {
@@ -874,7 +874,7 @@ void func_80105250(STAGE_FX *wp)
 
 void func_80105258(STAGE_FX *wp)
 {
-    if (wp->timer_D == 0)
+    if (wp->timer == 0)
     {
         func_80105250(wp);
     }
@@ -906,7 +906,7 @@ STAGE_FX *func_801052F4(STAGE_FX *parent, sint32 x, sint32 y, sint32 z, uint8 va
         fx->be_flag      = MOVE;
         fx->id           = 6;
         fx->type         = variant;
-        fx->timer_D      = 0;
+        fx->timer        = 0;
         fx->u_28.parent  = parent;
         fx->x_2C.half[0] = x;
         fx->x_2C.half[1] = y;
@@ -1039,7 +1039,7 @@ STAGE_FX *func_80105724(STAGE_OBJ *wp, sint16 x, sint16 y, sint16 z, uint8 mode)
         fx->id      = 7;
         fx->type    = mode;
         fx->work_0  = 7;
-        fx->timer_D = 0;
+        fx->timer   = 0;
         if (wp != NULL)
         {
             v.x = x + (rand() & 0x7F);

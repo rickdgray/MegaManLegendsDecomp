@@ -273,11 +273,11 @@ sint32 func_8012B788(ST05_RACE *wp)
         i++;
         item++;
     }
-    if (i != wp->gate_C)
+    if (i != wp->gate)
     {
         return 1;
     }
-    wp->gate_C++;
+    wp->gate++;
     if (item[1].x_0 == 0)
     {
         return 2;

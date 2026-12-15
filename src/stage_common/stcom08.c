@@ -72,7 +72,7 @@ void stcom08_func_0248(STCOM08_WORK *wp)
     switch (wp->routine_1)
     {
         case 0:
-            if (wp->dist_350 >= wp->range_D && wp->range_D != 0)
+            if (wp->dist_350 >= wp->range && wp->range != 0)
             {
                 wp->routine_1++;
             }

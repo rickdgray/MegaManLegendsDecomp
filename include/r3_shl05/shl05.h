@@ -25,10 +25,19 @@ typedef struct
 {
     sint8 be_flag; // 00
     uint8 work_id;
-    uint8 id;   // 02
-    uint8 type; // 03
-    uint8 reserved04[0x10];
-    SHL_SPRITE spr; // 14
+    uint8 id;            // 02
+    uint8 type;          // 03
+    uint8 reserved04[4]; // 04
+    uint8 routine_0;     // 08
+    uint8 routine_1;     // 09
+    uint8 routine_2;     // 0A
+    uint8 routine_3;     // 0B
+    uint8 work_0;        // 0C
+    uint8 work_1;        // 0D
+    uint8 work_2;        // 0E
+    uint8 work_3;        // 0F
+    uint8 reserved10[4]; // 10
+    SHL_SPRITE spr;      // 14
 } SHL05_FX;
 
 extern SHL05_LEVEL D_80089C6C[];

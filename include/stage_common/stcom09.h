@@ -26,7 +26,16 @@ typedef struct
     uint8 work_id;                     // 01
     uint8 id;                          // 02
     uint8 type;                        // 03
-    uint8 reserved04[0x10];            // 04
+    uint8 reserved04[4];               // 04
+    uint8 routine_0;                   // 08
+    uint8 routine_1;                   // 09
+    uint8 routine_2;                   // 0A
+    uint8 routine_3;                   // 0B
+    uint8 work_0;                      // 0C
+    uint8 work_1;                      // 0D
+    uint8 work_2;                      // 0E
+    uint8 work_3;                      // 0F
+    uint8 reserved10[4];               // 10
     STCOM_SVECTOR position;            // 14
     STCOM_FIXED_VECTOR position_fixed; // 1C
     uint8 reserved2C[0x38];            // 2C
@@ -55,12 +64,12 @@ typedef struct
     uint8 reserved07;                       // 07
     uint8 routine_0;                        // 08
     uint8 routine_1;                        // 09
-    uint8 timer_A;                          // 0A
-    uint8 reserved0B;                       // 0B
-    sint8 flag_C;                           // 0C: scene flag 0x400 + this
-    sint8 value_D;                          // 0D: message kind
-    sint8 param_E;                          // 0E
-    uint8 reserved0F;                       // 0F
+    uint8 routine_2;                        // 0A: also a timer
+    uint8 routine_3;                        // 0B
+    sint8 flag;                             // 0x0C: scene flag 0x400 + this (Capcom: work_0)
+    sint8 work_1;                           // 0D: message kind
+    sint8 param;                            // 0x0E (Capcom: work_2)
+    uint8 work_3;                           // 0F
     void *data_10;                          // 10
     STCOM_SVECTOR position;                 // 14
     STCOM_FIXED_VECTOR position_fixed;      // 1C: position as 16.16

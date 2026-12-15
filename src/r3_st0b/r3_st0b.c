@@ -339,10 +339,10 @@ void func_80100D74(STAGE_ROOM *wp)
             fx->be_flag = MOVE;
             fx->id      = 5;
             fx->work_0  = 5;
-            fx->frame_E = 2;
+            fx->frame   = 2;
             fx->x_1C    = -0x1068;
             fx->y_1E    = -0x1CF;
-            fx->timer_D = 0;
+            fx->timer   = 0;
             fx->z_20    = -0x15EF;
         }
         fx = (STAGE_FX *)func_80031618();
@@ -351,10 +351,10 @@ void func_80100D74(STAGE_ROOM *wp)
             fx->be_flag = MOVE;
             fx->id      = 5;
             fx->work_0  = 5;
-            fx->frame_E = 2;
+            fx->frame   = 2;
             fx->x_1C    = -0x1068;
             fx->y_1E    = -0x1CF;
-            fx->timer_D = 0;
+            fx->timer   = 0;
             fx->z_20    = -0x1630;
         }
     }

@@ -13,13 +13,15 @@ typedef struct
 {
     uint8 be_flag;                          // 00
     uint8 work_id;                          // 01
-    uint8 reserved02[6];                    // 02
+    uint8 id;                               // 02
+    uint8 type;                             // 03
+    uint8 reserved04[4];                    // 04
     uint8 routine_0;                        // 08
     uint8 routine_1;                        // 09
-    uint8 reserved0A;                       // 0A
+    uint8 routine_2;                        // 0A
     uint8 routine_3;                        // 0B: 0 on the first frame
     uint8 work_0;                           // 0C
-    sint8 range_D;                          // 0D: how far it may stray (in 128ths), 0 for no limit (Capcom: work_1)
+    sint8 range;                            // 0x0D: how far it may stray (in 128ths), 0 for no limit (Capcom: work_1)
     uint8 work_2;                           // 0E
     uint8 work_3;                           // 0F
     uint8 reserved10[4];                    // 10

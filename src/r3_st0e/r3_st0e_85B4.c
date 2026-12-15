@@ -247,15 +247,15 @@ void func_80108E00(ST0E_ITEM *wp)
         hit->flags_8 = 0;
         return;
     }
-    if (wp->flag_C == 1)
+    if (wp->flag == 1)
     {
         Sce_flag_on(0x52F);
     }
-    else if (wp->flag_C == 2)
+    else if (wp->flag == 2)
     {
         Sce_flag_on(0x52E);
     }
-    else if (wp->flag_C == 3)
+    else if (wp->flag == 3)
     {
         Sce_flag_on(0x530);
     }

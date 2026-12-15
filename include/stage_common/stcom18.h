@@ -16,13 +16,17 @@ typedef struct
 {
     uint8 be_flag;                          // 00
     uint8 work_id;                          // 01
-    uint8 reserved02[6];                    // 02
+    uint8 id;                               // 02
+    uint8 type;                             // 03
+    uint8 reserved04[4];                    // 04
     uint8 routine_0;                        // 08
-    uint8 reserved09[2];                    // 09
-    uint8 timer_B;                          // 0B: frames left
-    uint8 reserved0C[2];                    // 0C
-    sint8 kind_E;                           // 0E: the hit block's kind bits
-    uint8 flags_F;                          // 0F
+    uint8 routine_1;                        // 09
+    uint8 routine_2;                        // 0A
+    uint8 routine_3;                        // 0B: also a timer: frames left
+    uint8 work_0;                           // 0C
+    uint8 work_1;                           // 0D
+    sint8 kind;                             // 0x0E: the hit block's kind bits (Capcom: work_2)
+    uint8 flags;                            // 0x0F (Capcom: work_3)
     void *data_10;                          // 10
     STCOM_SVECTOR position;                 // 14
     STCOM_FIXED_VECTOR position_fixed;      // 1C

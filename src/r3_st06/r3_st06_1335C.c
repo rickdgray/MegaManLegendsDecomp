@@ -243,7 +243,7 @@ void func_80113B34(ST06_ACTOR *wp)
     wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
     if (turn == 0 && func_8003A13C() == 0)
     {
-        func_80063BC8(&wp->position, 1, 0, wp->timer_C);
+        func_80063BC8(&wp->position, 1, 0, wp->timer);
         func_800322A8(wp, 8, 0);
         wp->routine_1 = 1;
         wp->routine_0++;

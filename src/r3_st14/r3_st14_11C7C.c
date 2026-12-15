@@ -133,7 +133,7 @@ void func_80111FF4(ST14_PROP *wp)
     wp->model.color_B4      = 0x2808080;
     Model_work_init(wp, NULL);
     func_801123AC(wp);
-    wp->count_F = 0;
+    wp->count = 0;
     wp->routine_0++;
 }
 
@@ -145,25 +145,25 @@ void func_801121D0(ST14_PROP *wp)
     sint32 level;
 
     model = &wp->model;
-    if (func_80037694(wp, 0) || ++wp->count_F == 0x40)
+    if (func_80037694(wp, 0) || ++wp->count == 0x40)
     {
         Close_SHL_WORK(wp);
         return;
     }
-    if (wp->count_F < 0x30)
+    if (wp->count < 0x30)
     {
         wp->model.color_B4 = 0x2808080;
     }
     else
     {
-        level              = (-0x80 - (wp->count_F - 0x30) * 8) & 0xFF;
+        level              = (-0x80 - (wp->count - 0x30) * 8) & 0xFF;
         wp->model.color_B4 = 0x2000000 + (level << 16) + (level << 8) + level;
     }
     rot.x = (wp->angle_64.x + 0x400) & 0xFFF;
     rot.y = wp->angle_64.y & 0xFFF;
     rot.z = 0;
     RotMatrixYXZ(&rot, &wp->model.matrix_8C);
-    scale.x = scale.z = (wp->count_F << 5) + 0x200;
+    scale.x = scale.z = (wp->count << 5) + 0x200;
     scale.y           = 0x200;
     ScaleMatrix(&wp->model.matrix_8C, &scale);
     wp->position_fixed_prev = wp->position_fixed.v;
@@ -174,7 +174,7 @@ void func_801121D0(ST14_PROP *wp)
     model->pos_AC.x = wp->position.x = wp->position_fixed.f.x.words.integer;
     model->pos_AC.y = wp->position.y = wp->position_fixed.f.y.words.integer;
     model->pos_AC.z = wp->position.z = wp->position_fixed.f.z.words.integer;
-    if (wp->count_F < 0x3C)
+    if (wp->count < 0x3C)
     {
         func_801123AC(wp);
     }
@@ -182,7 +182,7 @@ void func_801121D0(ST14_PROP *wp)
 
 void func_801123AC(ST14_PROP *wp)
 {
-    func_800341BC(&wp->position, wp->count_F * 3 + 0x40, 0, 0xA000, wp->work_id, &wp->hit_BC, 0x8000020, 0, 0x80);
+    func_800341BC(&wp->position, wp->count * 3 + 0x40, 0, 0xA000, wp->work_id, &wp->hit_BC, 0x8000020, 0, 0x80);
     wp->hit_BC = 0;
     wp->hit_C0 = 0;
     wp->hit_C4 = 0;

@@ -319,8 +319,8 @@ void func_8010C0A0(ST0A_EM *wp)
                             fx->be_flag         = MOVE | MODEL;
                             fx->id              = 0x80;
                             fx->type            = 0x42;
-                            fx->value_C         = 1;
-                            fx->value_D         = 0;
+                            fx->work_0          = 1;
+                            fx->work_1          = 0;
                             fx->sprite.position = ext->hit_C.pos_0;
                         }
                     }
@@ -1061,8 +1061,8 @@ void func_8010E254(ST0A_EM *wp)
                     fx->be_flag         = MOVE | MODEL;
                     fx->id              = 0x80;
                     fx->type            = 0x41;
-                    fx->value_C         = 1;
-                    fx->value_D         = 0;
+                    fx->work_0          = 1;
+                    fx->work_1          = 0;
                     fx->sprite.position = wp->ext.pos_68;
                 }
                 if (++wp->ext.value_6 >= 8)

@@ -37,7 +37,7 @@ void stcom19_func_0000(STCOM19_WORK *wp)
         m.words[2] = 0x1000;
         m.words[3] = 0;
         m.words[4] = 0x1000;
-        RotMatrixY((wp->dir_C << 10) + 0x800, &m.m);
+        RotMatrixY((wp->dir << 10) + 0x800, &m.m);
         ApplyMatrix(&m.m, &edge, &out);
         edge.x = out.x += wp->pos_38.x;
         edge.y = out.y += wp->pos_38.y;
@@ -84,7 +84,7 @@ void stcom19_func_0310(STCOM19_WORK *wp)
     if (Sce_flag_test(0x7B1) && wp->cell_44 == Map_cell_get(&Player_work.position))
     {
         wp->routine_0 = 2;
-        wp->timer_B   = 16;
+        wp->routine_3 = 16;
         Sce_flag_on(0x7B2);
         Sound_call2(0x105, &wp->pos_38);
     }
@@ -97,9 +97,9 @@ void stcom19_func_0384(STCOM19_WORK *wp)
     wp->matrix.words[4]  = 0x1000;
     wp->matrix.words[1]  = 0;
     wp->matrix.words[3]  = 0;
-    wp->matrix.m.m[0][0] = wp->timer_B << 8;
-    RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
-    if (--wp->timer_B == 0)
+    wp->matrix.m.m[0][0] = wp->routine_3 << 8;
+    RotMatrixY(wp->dir << 10, &wp->matrix.m);
+    if (--wp->routine_3 == 0)
     {
         wp->routine_0++;
         wp->be_flag &= ~TRANS;
@@ -115,7 +115,7 @@ void stcom19_func_0448(STCOM19_WORK *wp)
     {
         if (!Sce_flag_test(0x7B1))
         {
-            wp->timer_B          = 16;
+            wp->routine_3        = 16;
             wp->matrix.words[0]  = 0x1000;
             wp->matrix.words[2]  = 0x1000;
             wp->matrix.words[4]  = 0x1000;
@@ -123,7 +123,7 @@ void stcom19_func_0448(STCOM19_WORK *wp)
             wp->matrix.words[3]  = 0;
             wp->matrix.m.m[0][0] = 0;
             wp->routine_0++;
-            RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
+            RotMatrixY(wp->dir << 10, &wp->matrix.m);
             wp->be_flag |= TRANS;
             Sce_flag_on(0x7B2);
             Sound_call2(0x106, &wp->pos_38);
@@ -131,7 +131,7 @@ void stcom19_func_0448(STCOM19_WORK *wp)
     }
     else if (wp->cell_44 != Map_cell_get(&Player_work.position))
     {
-        wp->timer_B          = 16;
+        wp->routine_3        = 16;
         wp->matrix.words[0]  = 0x1000;
         wp->matrix.words[2]  = 0x1000;
         wp->matrix.words[4]  = 0x1000;
@@ -139,7 +139,7 @@ void stcom19_func_0448(STCOM19_WORK *wp)
         wp->matrix.words[3]  = 0;
         wp->matrix.m.m[0][0] = 0;
         wp->routine_0++;
-        RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
+        RotMatrixY(wp->dir << 10, &wp->matrix.m);
         wp->be_flag |= TRANS;
         Sce_flag_on(0x7B2);
         Sound_call2(0x106, &wp->pos_38);
@@ -149,7 +149,7 @@ void stcom19_func_0448(STCOM19_WORK *wp)
 
 void stcom19_func_0574(STCOM19_WORK *wp)
 {
-    if (--wp->timer_B == 0)
+    if (--wp->routine_3 == 0)
     {
         wp->routine_0++;
         Sound_call(0x186, 0, 0);
@@ -160,8 +160,8 @@ void stcom19_func_0574(STCOM19_WORK *wp)
     wp->matrix.words[4]  = 0x1000;
     wp->matrix.words[1]  = 0;
     wp->matrix.words[3]  = 0;
-    wp->matrix.m.m[0][0] = (16 - wp->timer_B) << 8;
-    RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
+    wp->matrix.m.m[0][0] = (16 - wp->routine_3) << 8;
+    RotMatrixY(wp->dir << 10, &wp->matrix.m);
 }
 
 void stcom19_func_0614(STCOM19_WORK *wp)
@@ -231,18 +231,18 @@ void stcom19_func_0640(void)
                                 wp->id      = 0x2F;
                                 wp->type    = list[k].spawn_E[i] >> 4;
                                 Model_work_init(wp, &wp->type);
-                                wp->dir_C           = list[k].spawn_E[i] & 0xF;
-                                wp->value_D         = count;
+                                wp->dir             = list[k].spawn_E[i] & 0xF;
+                                wp->work_1          = count;
                                 pos                 = STCOM19_CELL_TBL[cell].pos;
-                                wp->pos_38.x        = STCOM19_CELL_TBL[cell].pos.x + list[k].x_8 + stcom19_D_0140[wp->dir_C].x;
-                                wp->pos_38.z        = STCOM19_CELL_TBL[cell].pos.z + list[k].z_C + stcom19_D_0140[wp->dir_C].z;
+                                wp->pos_38.x        = STCOM19_CELL_TBL[cell].pos.x + list[k].x_8 + stcom19_D_0140[wp->dir].x;
+                                wp->pos_38.z        = STCOM19_CELL_TBL[cell].pos.z + list[k].z_C + stcom19_D_0140[wp->dir].z;
                                 wp->pos_38.y        = STCOM19_CELL_TBL[cell].pos.y + list[k].y_A;
                                 wp->matrix.words[0] = 0x1000;
                                 wp->matrix.words[1] = 0;
                                 wp->matrix.words[2] = 0x1000;
                                 wp->matrix.words[3] = 0;
                                 wp->matrix.words[4] = 0x1000;
-                                RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
+                                RotMatrixY(wp->dir << 10, &wp->matrix.m);
                                 wp->cell_44         = cell;
                                 wp->matrix.words[5] = (uint32)STCOM19_CELL_TBL[cell].info;
                                 wp->matrix.words[6] = Stage_hed_model_get(list[k].key_0);

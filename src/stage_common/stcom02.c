@@ -15,8 +15,8 @@ void stcom02_func_0000(STCOM02_WORK *wp)
 void stcom02_func_003C(STCOM02_WORK *wp)
 {
     wp->script_1C = wp->step_20 = stcom02_D_0000[wp->type];
-    wp->count_C                 = wp->step_20->count;
-    wp->frame_D                 = 0;
+    wp->count                   = wp->step_20->count;
+    wp->frame                   = 0;
     wp->dst_18                  = &Clut_buf[wp->script_1C->lo + (wp->script_1C->hi << 8)];
     if (stcom02_func_0334(wp))
     {
@@ -27,7 +27,7 @@ void stcom02_func_003C(STCOM02_WORK *wp)
 
 void stcom02_func_00D8(STCOM02_WORK *wp)
 {
-    if (wp->count_C < ++wp->frame_D)
+    if (wp->count < ++wp->frame)
     {
         if (stcom02_func_0334(wp))
         {
@@ -57,18 +57,18 @@ void stcom02_func_0140(STCOM02_WORK *wp)
             src = wp->src_14[i];
             dst = wp->dst_18[i];
             r   = src & 0x1F;
-            dr  = ((dst & 0x1F) - r) * wp->frame_D / wp->count_C;
+            dr  = ((dst & 0x1F) - r) * wp->frame / wp->count;
             g   = (src & 0x3E0) >> 5;
-            dg  = (((dst & 0x3E0) >> 5) - g) * wp->frame_D / wp->count_C;
+            dg  = (((dst & 0x3E0) >> 5) - g) * wp->frame / wp->count;
             b   = (src & 0x7C00) >> 10;
-            db  = (((dst & 0x7C00) >> 10) - b) * wp->frame_D / wp->count_C;
+            db  = (((dst & 0x7C00) >> 10) - b) * wp->frame / wp->count;
             r += dr;
             g += dg;
             b += db;
             Clut_buf[offset + i] = r | ((g << 5) | 0x8000) | (b << 10);
         }
     }
-    else if (wp->frame_D == 0)
+    else if (wp->frame == 0)
     {
         Mem_copy32(wp->src_14, &Clut_buf[offset], count / 16);
     }
@@ -87,7 +87,7 @@ sint32 stcom02_func_0334(STCOM02_WORK *wp)
     {
         if (next == -1)
         {
-            if (wp->count_C == wp->frame_D)
+            if (wp->count == wp->frame)
             {
                 return -1;
             }
@@ -101,9 +101,9 @@ sint32 stcom02_func_0334(STCOM02_WORK *wp)
     {
         wp->step_20++;
     }
-    step        = wp->step_20;
-    wp->count_C = step->count;
-    wp->frame_D = 0;
-    wp->dst_18  = &Clut_buf[step->lo + (step->hi << 8)];
+    step       = wp->step_20;
+    wp->count  = step->count;
+    wp->frame  = 0;
+    wp->dst_18 = &Clut_buf[step->lo + (step->hi << 8)];
     return 0;
 }

@@ -13,7 +13,7 @@ void func_800D8854(SHL_WORK *wp)
     SVECTOR rot;
     VECTOR v;
 
-    func_800354E0(wp->bit_d);
+    func_800354E0(wp->bit);
     wp->box_78   = &D_800D8F7C;
     wp->value_74 = 1;
     wp->value_cc = 0xF0;
@@ -202,9 +202,9 @@ void func_800D8EF4(SHL_WORK *wp)
         fx->be_flag = MOVE | MODEL;
         fx->id      = 0x80;
         fx->type    = 2;
-        fx->value_c = 1;
-        fx->value_d = D_800D8F98[wp->value_d0];
-        fx->value_e = 1;
+        fx->work_0  = 1;
+        fx->work_1  = D_800D8F98[wp->value_d0];
+        fx->work_2  = 1;
         fx->pos_38  = wp->pos;
     }
 }

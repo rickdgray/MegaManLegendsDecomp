@@ -3,7 +3,7 @@
 
 void func_80121560(STAGE_FX *wp)
 {
-    if (wp->timer_D == 0)
+    if (wp->timer == 0)
     {
         D_8012B94C[wp->type](wp);
     }
@@ -21,11 +21,11 @@ void func_801215CC(STAGE_FX *wp)
     {
         for (i = 0; i < 16; i++)
         {
-            D_8012BB88[wp->frame_E][i].x = D_8012B954[wp->frame_E].x - (rand() & 0x7F);
-            D_8012BB88[wp->frame_E][i].y = D_8012B954[wp->frame_E].y - i * 0x28;
-            D_8012BB88[wp->frame_E][i].z = D_8012B954[wp->frame_E].z - (rand() & 0x7F);
+            D_8012BB88[wp->frame][i].x = D_8012B954[wp->frame].x - (rand() & 0x7F);
+            D_8012BB88[wp->frame][i].y = D_8012B954[wp->frame].y - i * 0x28;
+            D_8012BB88[wp->frame][i].z = D_8012B954[wp->frame].z - (rand() & 0x7F);
         }
-        wp->timer_D = 1;
+        wp->timer = 1;
     }
 }
 
@@ -65,14 +65,14 @@ void func_801216D8(STAGE_FX *wp)
             p = Billboard_get();
             if (!(wp->routine_1 & 1))
             {
-                D_8012BB88[wp->frame_E][i].x -= rand() & 7;
-                D_8012BB88[wp->frame_E][i].z -= rand() & 3;
+                D_8012BB88[wp->frame][i].x -= rand() & 7;
+                D_8012BB88[wp->frame][i].z -= rand() & 3;
             }
-            D_8012BB88[wp->frame_E][i].y -= rand() & 7;
+            D_8012BB88[wp->frame][i].y -= rand() & 7;
             color      = 0x2E404040 - (frac / 8) * 0x10101;
             p->code_4  = color - shade * 0x40404;
-            p->xy_8    = (uint16)D_8012BB88[wp->frame_E][i].x | (D_8012BB88[wp->frame_E][i].y << 16);
-            p->z_10    = D_8012BB88[wp->frame_E][i].z;
+            p->xy_8    = (uint16)D_8012BB88[wp->frame][i].x | (D_8012BB88[wp->frame][i].y << 16);
+            p->z_10    = D_8012BB88[wp->frame][i].z;
             p->size_18 = shade * 16 + 0x100 + frac / 2;
             p->uv_C    = 0x3D48001F;
             p->uv_1C   = 0x201F;
@@ -81,12 +81,12 @@ void func_801216D8(STAGE_FX *wp)
             p->pad_20  = 0;
             if (frac == 0x1F && (i == count - 1 || (count == 0 && i == 15)))
             {
-                D_8012BB88[wp->frame_E][i].x = D_8012B954[wp->frame_E].x - (rand() & 0x7F);
-                D_8012BB88[wp->frame_E][i].y = D_8012B954[wp->frame_E].y;
-                D_8012BB88[wp->frame_E][i].z = D_8012B954[wp->frame_E].z - (rand() & 0x7F);
+                D_8012BB88[wp->frame][i].x = D_8012B954[wp->frame].x - (rand() & 0x7F);
+                D_8012BB88[wp->frame][i].y = D_8012B954[wp->frame].y;
+                D_8012BB88[wp->frame][i].z = D_8012B954[wp->frame].z - (rand() & 0x7F);
                 if (wp->h_26 == 1)
                 {
-                    D_8012BB88[wp->frame_E][i].y = D_8012B984[wp->frame_E];
+                    D_8012BB88[wp->frame][i].y = D_8012B984[wp->frame];
                 }
             }
         }

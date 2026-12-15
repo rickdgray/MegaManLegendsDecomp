@@ -315,8 +315,8 @@ void func_80121C14(ST1A_DEBRIS *wp)
         {
             fx->be_flag           = MOVE | MODEL;
             fx->id                = 0x1D;
-            fx->value_D           = 1;
-            fx->timer_E           = 1;
+            fx->work_1            = 1;
+            fx->timer             = 1;
             fx->type              = 2;
             fx->sprite.position.x = wp->position.x;
             fx->sprite.position.y = wp->position.y;
@@ -574,10 +574,10 @@ void func_80122448(ST1A_DART *wp)
     wp->position_fixed.v.x = wp->position.x << 16;
     wp->position_fixed.v.y = wp->position.y << 16;
     wp->position_fixed.v.z = wp->position.z << 16;
-    if (wp->fire_C != 0)
+    if (wp->fire != 0)
     {
         Sound_call2(0x1F5, &wp->position);
-        wp->fire_C    = 0;
+        wp->fire      = 0;
         wp->routine_2 = 0;
         wp->routine_0 = 5;
         v.x           = STAGE_PL.value_3A8 - wp->position.x;
@@ -1045,8 +1045,8 @@ void func_801236A4(ST1A_COPY *wp)
                 fx->be_flag         = MOVE | MODEL;
                 fx->id              = 0x1D;
                 fx->type            = 0x42;
-                fx->value_D         = 3;
-                fx->timer_E         = 0;
+                fx->work_1          = 3;
+                fx->timer           = 0;
                 fx->sprite.position = wp->position;
                 fx->sprite.position.x += (rand() & 0xFF) - 0x80;
                 fx->sprite.position.y += (rand() & 0xFF) - 0x80;
@@ -1067,7 +1067,7 @@ void func_801236A4(ST1A_COPY *wp)
                             fx->be_flag           = MOVE | MODEL;
                             fx->id                = 0x80;
                             fx->type              = 6;
-                            fx->value_F           = 2;
+                            fx->work_3            = 2;
                             fx->sprite.position   = ctl->owner_34->position;
                             fx->sprite.position.y = Obj_ceiling_height_get(wp);
                             Sound_call2(0x1E0, &wp->position);
@@ -1184,7 +1184,7 @@ void func_80123C00(ST1A_COPY *wp)
             {
                 wp->routine_2++;
                 wp->be_flag &= ~TRANS;
-                ctl->owner_34->count_C++;
+                ctl->owner_34->count++;
                 Sound_call2(0x1DB, &wp->position);
             }
             break;

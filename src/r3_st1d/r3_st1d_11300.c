@@ -83,18 +83,18 @@ void func_801113A4(void)
                                 wp->id      = 0x34;
                                 wp->type    = list[k].spawn_E[i] >> 4;
                                 Model_work_init(wp, &wp->type);
-                                wp->dir_C           = list[k].spawn_E[i] & 0xF;
-                                wp->value_D         = count;
+                                wp->dir             = list[k].spawn_E[i] & 0xF;
+                                wp->work_1          = count;
                                 pos                 = STAGE_CELL_TBL[cell].pos;
-                                wp->pos_38.x        = STAGE_CELL_TBL[cell].pos.x + list[k].x_8 + D_80114FF0[wp->dir_C].x;
-                                wp->pos_38.z        = STAGE_CELL_TBL[cell].pos.z + list[k].z_C + D_80114FF0[wp->dir_C].z;
+                                wp->pos_38.x        = STAGE_CELL_TBL[cell].pos.x + list[k].x_8 + D_80114FF0[wp->dir].x;
+                                wp->pos_38.z        = STAGE_CELL_TBL[cell].pos.z + list[k].z_C + D_80114FF0[wp->dir].z;
                                 wp->pos_38.y        = STAGE_CELL_TBL[cell].pos.y + list[k].y_A;
                                 wp->matrix.words[0] = 0x1000;
                                 wp->matrix.words[1] = 0;
                                 wp->matrix.words[2] = 0x1000;
                                 wp->matrix.words[3] = 0;
                                 wp->matrix.words[4] = 0x1000;
-                                RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
+                                RotMatrixY(wp->dir << 10, &wp->matrix.m);
                                 wp->cell_44         = cell;
                                 wp->matrix.words[5] = (uint32)STAGE_CELL_TBL[cell].info;
                                 wp->matrix.words[6] = Stage_hed_model_get(list[k].key_0);
@@ -263,9 +263,9 @@ void func_80111AF0(STAGE_PANEL_WORK *wp)
     wp->matrix.words[4]  = 0x1000;
     wp->matrix.words[1]  = 0;
     wp->matrix.words[3]  = 0;
-    wp->matrix.m.m[0][0] = wp->timer_B << 8;
-    RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
-    if (--wp->timer_B == 0)
+    wp->matrix.m.m[0][0] = wp->routine_3 << 8;
+    RotMatrixY(wp->dir << 10, &wp->matrix.m);
+    if (--wp->routine_3 == 0)
     {
         Sound_key_off_voice(0x10);
         wp->routine_0++;
@@ -408,9 +408,9 @@ void func_80111D78(void)
                             {
                                 wp->type = 2;
                             }
-                            wp->value_D = rec->value_F;
-                            Model_work_init(wp, &wp->value_D);
-                            wp->dir_C           = rec->dir_E;
+                            wp->work_1 = rec->value_F;
+                            Model_work_init(wp, &wp->work_1);
+                            wp->dir             = rec->dir_E;
                             wp->matrix.words[0] = 0x1000;
                             wp->matrix.words[1] = 0;
                             wp->matrix.words[2] = 0x1000;
@@ -419,7 +419,7 @@ void func_80111D78(void)
                             wp->pos_38.x        = STAGE_CELL_TBL[cell].pos.x + rec->x_8;
                             wp->pos_38.z        = STAGE_CELL_TBL[cell].pos.z + rec->z_C;
                             wp->pos_38.y        = STAGE_CELL_TBL[cell].pos.y;
-                            RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
+                            RotMatrixY(wp->dir << 10, &wp->matrix.m);
                             wp->cell_44         = cell;
                             wp->matrix.words[5] = (uint32)STAGE_CELL_TBL[cell].info;
                             wp->matrix.words[6] = Stage_hed_model_get(rec->key_0);
@@ -457,9 +457,9 @@ void func_80111D78(void)
                                 {
                                     wp->type = 2;
                                 }
-                                wp->value_D = rec->value_F;
-                                Model_work_init(wp, &wp->value_D);
-                                wp->dir_C           = rec->dir_E;
+                                wp->work_1 = rec->value_F;
+                                Model_work_init(wp, &wp->work_1);
+                                wp->dir             = rec->dir_E;
                                 wp->matrix.words[0] = 0x1000;
                                 wp->matrix.words[1] = 0;
                                 wp->matrix.words[2] = 0x1000;
@@ -468,7 +468,7 @@ void func_80111D78(void)
                                 wp->pos_38.x        = STAGE_CELL_TBL[cell].pos.x + rec->x_8;
                                 wp->pos_38.z        = STAGE_CELL_TBL[cell].pos.z + rec->z_C;
                                 wp->pos_38.y        = STAGE_CELL_TBL[cell].pos.y;
-                                RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
+                                RotMatrixY(wp->dir << 10, &wp->matrix.m);
                                 wp->cell_44         = cell;
                                 wp->matrix.words[5] = (uint32)STAGE_CELL_TBL[cell].info;
                                 wp->matrix.words[6] = Stage_hed_model_get(rec->key_0);

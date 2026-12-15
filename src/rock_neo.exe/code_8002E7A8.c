@@ -3355,8 +3355,8 @@ void pl_shot_spawn(SVECTOR *pos, sint32 found, PL_WORK *pl, sint32 idx, sint32 f
         wp->type = 0;
         if (idx >= 0)
         {
-            slot       = func_8003545C(wp, (SLOT_OWNER *)(D_800A2F48[idx].flags & 0x7FFFFF));
-            wp->slot_D = slot;
+            slot     = func_8003545C(wp, (SLOT_OWNER *)(D_800A2F48[idx].flags & 0x7FFFFF));
+            wp->slot = slot;
             if ((sint8)slot >= 0)
             {
                 wp->type = 0x80;

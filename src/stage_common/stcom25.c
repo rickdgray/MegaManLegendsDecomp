@@ -17,20 +17,20 @@ void stcom25_func_003C(STCOM25_WORK *wp)
     STCOM_FIXED_VECTOR scale;
     STCOM_MATRIX *m;
 
-    wp->ctl.nodes_0 = stcom25_D_03B4[wp->course_C];
-    wp->ctl.start_4 = stcom25_D_03E0[wp->course_C];
-    wp->ctl.order_8 = stcom25_D_040C[wp->course_C];
+    wp->ctl.nodes_0 = stcom25_D_03B4[wp->course];
+    wp->ctl.start_4 = stcom25_D_03E0[wp->course];
+    wp->ctl.order_8 = stcom25_D_040C[wp->course];
     wp->be_flag |= TRANS;
-    wp->position.x       = (wp->ctl.start_4[wp->start_D].x_0 - 0x40) << 9;
+    wp->position.x       = (wp->ctl.start_4[wp->start].x_0 - 0x40) << 9;
     wp->position.y       = 0;
-    wp->position.z       = (wp->ctl.start_4[wp->start_D].z_1 - 0x40) << 9;
+    wp->position.z       = (wp->ctl.start_4[wp->start].z_1 - 0x40) << 9;
     wp->position_fixed.x = wp->position.x << 16;
     wp->position_fixed.y = wp->position.y << 16;
     wp->position_fixed.z = wp->position.z << 16;
     wp->rotation.x       = 0;
-    wp->rotation.y       = (wp->ctl.start_4[wp->start_D].dir_3 & 0x30) << 6;
+    wp->rotation.y       = (wp->ctl.start_4[wp->start].dir_3 & 0x30) << 6;
     wp->rotation.z       = 0;
-    wp->ctl.dir_C = wp->ctl.dir_D = (wp->ctl.start_4[wp->start_D].dir_3 & 0x30) >> 4;
+    wp->ctl.dir_C = wp->ctl.dir_D = (wp->ctl.start_4[wp->start].dir_3 & 0x30) >> 4;
     wp->position_fixed_prev       = wp->position_fixed;
     wp->position_prev             = wp->position;
     wp->rotation_prev             = wp->rotation;
@@ -38,7 +38,7 @@ void stcom25_func_003C(STCOM25_WORK *wp)
     wp->velocity.words[1]         = 0;
     wp->accel.words[0]            = 0;
     wp->accel.words[1]            = 0;
-    wp->ctl.speed_10              = wp->ctl.start_4[wp->start_D].flags_2 << 4;
+    wp->ctl.speed_10              = wp->ctl.start_4[wp->start].flags_2 << 4;
     wp->ctl.flags_F               = 0;
     wp->data_78                   = NULL;
     wp->position.y                = Ceiling_height_get(&wp->position);
@@ -51,7 +51,7 @@ void stcom25_func_003C(STCOM25_WORK *wp)
     scale.y = 0x200;
     scale.z = 0x200;
     ScaleMatrix(m, &scale);
-    wp->type     = wp->ctl.start_4[wp->start_D].next[0];
+    wp->type     = wp->ctl.start_4[wp->start].next[0];
     wp->color_B4 = 0x808080;
     Model_work_init(wp, &wp->type);
     wp->ctl.value_1C = 0;
@@ -463,21 +463,21 @@ void stcom25_func_0E3C(STCOM25_WORK *wp)
     sint32 chance;
 
     ctl = &wp->ctl;
-    if (wp->ctl.start_4[wp->start_D].next[0] == 6)
+    if (wp->ctl.start_4[wp->start].next[0] == 6)
     {
         if (wp->routine_1 == 0)
         {
-            wp->ctl.index_1A = wp->ctl.start_4[wp->start_D].next[1];
+            wp->ctl.index_1A = wp->ctl.start_4[wp->start].next[1];
         }
         wp->ctl.node_E   = wp->ctl.order_8[wp->ctl.index_1A];
-        wp->ctl.index_1A = (wp->ctl.index_1A + 1) % stcom25_D_0000[wp->course_C][0];
+        wp->ctl.index_1A = (wp->ctl.index_1A + 1) % stcom25_D_0000[wp->course][0];
         return;
     }
     for (i = 0; i < 4; i++)
     {
         if (wp->routine_1 == 0)
         {
-            next = ctl->start_4[wp->start_D].next[i + 1];
+            next = ctl->start_4[wp->start].next[i + 1];
             if (i == 2)
             {
                 break;

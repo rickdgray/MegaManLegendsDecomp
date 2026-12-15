@@ -1374,19 +1374,19 @@ void func_80048390(W48_8A_WORK *wp)
     wp->work_0   = 0x80;
     wp->code_14  = 0x3D48002C;
     wp->rgbc_18  = 0x2EC06060;
-    wp->idx_D    = 0;
+    wp->idx      = 0;
     wp->be_flag |= 0x22;
     if (wp->type != 0)
     {
-        wp->timer_E  = D_8008A748[0].time_4;
-        wp->field_22 = D_8008A748[wp->idx_D].val_0;
-        wp->field_23 = D_8008A748[wp->idx_D].val_2;
+        wp->timer    = D_8008A748[0].time_4;
+        wp->field_22 = D_8008A748[wp->idx].val_0;
+        wp->field_23 = D_8008A748[wp->idx].val_2;
     }
     else
     {
-        wp->timer_E  = D_8008A730[0].time_4;
-        wp->field_22 = D_8008A730[wp->idx_D].val_0;
-        wp->field_23 = D_8008A730[wp->idx_D].val_2;
+        wp->timer    = D_8008A730[0].time_4;
+        wp->field_22 = D_8008A730[wp->idx].val_0;
+        wp->field_23 = D_8008A730[wp->idx].val_2;
     }
     wp->routine_0 = 1;
     wp->routine_3 = 0;
@@ -1394,26 +1394,26 @@ void func_80048390(W48_8A_WORK *wp)
 
 void func_80048484(W48_8A_WORK *wp)
 {
-    wp->timer_E--;
-    if ((sint8)wp->timer_E == 0) // the cast is needed to match (sll/sra test)
+    wp->timer--;
+    if ((sint8)wp->timer == 0) // the cast is needed to match (sll/sra test)
     {
         if (wp->type != 0)
         {
             wp->field_24 += 8;
-            wp->idx_D++;
-            wp->timer_E  = D_8008A748[wp->idx_D].time_4;
-            wp->field_22 = D_8008A748[wp->idx_D].val_0;
-            wp->field_23 = D_8008A748[wp->idx_D].val_2;
+            wp->idx++;
+            wp->timer    = D_8008A748[wp->idx].time_4;
+            wp->field_22 = D_8008A748[wp->idx].val_0;
+            wp->field_23 = D_8008A748[wp->idx].val_2;
         }
         else
         {
-            wp->idx_D++;
-            wp->timer_E  = D_8008A730[wp->idx_D].time_4;
-            wp->field_22 = D_8008A730[wp->idx_D].val_0;
-            wp->field_23 = D_8008A730[wp->idx_D].val_2;
+            wp->idx++;
+            wp->timer    = D_8008A730[wp->idx].time_4;
+            wp->field_22 = D_8008A730[wp->idx].val_0;
+            wp->field_23 = D_8008A730[wp->idx].val_2;
         }
     }
-    if (wp->timer_E == 0x80)
+    if (wp->timer == 0x80)
     {
         wp->routine_0 = 2;
     }

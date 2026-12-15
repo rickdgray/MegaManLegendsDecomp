@@ -104,8 +104,8 @@ void func_801188B4(STAGE_ROOM *wp)
     }
     if (wp->frame_10 == 0xA)
     {
-        pl->routine_C = 1;
-        pl->value_D   = 0;
+        pl->routine = 1;
+        pl->work_1  = 0;
     }
 }
 
@@ -135,10 +135,10 @@ void func_80118978(STAGE_ROOM *wp)
             fx->be_flag = MOVE;
             fx->id      = 5;
             fx->work_0  = 5;
-            fx->frame_E = 2;
+            fx->frame   = 2;
             fx->x_1C    = 0x85;
             fx->y_1E    = -0x16E;
-            fx->timer_D = 0;
+            fx->timer   = 0;
             fx->z_20    = -0xC8;
         }
     }
@@ -170,8 +170,8 @@ void func_80118A74(STAGE_ROOM *wp)
             func_801186E8(0);
         }
         wp->child_24->be_flag &= ~TRANS;
-        pl->routine_C = 3;
-        pl->value_D   = 0;
+        pl->routine = 3;
+        pl->work_1  = 0;
     }
     if (wp->frame_10 == 1)
     {
@@ -203,8 +203,8 @@ void func_80118B38(STAGE_ROOM *wp)
         pl->fixed_428.x = 0;
         pl->fixed_428.z = 0;
         pl->fixed_428.y = 0;
-        pl->value_D     = 0;
-        pl->routine_C   = 0;
+        pl->work_1      = 0;
+        pl->routine     = 0;
     }
     if (wp->frame_10 == 0xF)
     {
@@ -213,8 +213,8 @@ void func_80118B38(STAGE_ROOM *wp)
     }
     if (wp->frame_10 == 0x46)
     {
-        pl->routine_C = 2;
-        pl->value_D   = 0;
+        pl->routine = 2;
+        pl->work_1  = 0;
     }
 }
 

@@ -611,7 +611,7 @@ void func_80104900(STAGE_OBJ *wp, ST17_PART28 *part)
         shot->be_flag = MOVE | TRANS;
         shot->id      = 1;
         shot->value_4 = 0;
-        shot->value_F = 0x34;
+        shot->work_3  = 0x34;
         func_80030058(&offset, wp->rotation.y, 0xC80, 0xD00, 0x440);
         shot->position_fixed.v = offset;
         shot->position_fixed.v.x += wp->position_fixed.v.x;
@@ -634,7 +634,7 @@ void func_80104900(STAGE_OBJ *wp, ST17_PART28 *part)
         shot->be_flag = MOVE | TRANS;
         shot->id      = 1;
         shot->value_4 = 0;
-        shot->value_F = 0x34;
+        shot->work_3  = 0x34;
         func_80030058(&offset, wp->rotation.y, 0xC80, 0xD00, -0x440);
         shot->position_fixed.v = offset;
         shot->position_fixed.v.x += wp->position_fixed.v.x;
@@ -819,8 +819,8 @@ void func_80104F98(STAGE_OBJ *wp)
                     fx->be_flag = MOVE;
                     fx->id      = 0x1A;
                     fx->type    = 0;
-                    fx->value_C = wp->work_id;
-                    fx->value_D = i + 1;
+                    fx->work_0  = wp->work_id;
+                    fx->work_1  = i + 1;
                 }
             }
         }
@@ -888,12 +888,12 @@ void func_8010526C(ST17_SPARK *wp)
     ST17_SPARK *owner;
 
     owner = wp->owner_2C;
-    if (--wp->timer_D == 0 || owner->routine_0 == 2)
+    if (--wp->timer == 0 || owner->routine_0 == 2)
     {
-        wp->timer_D = 0;
+        wp->timer = 0;
         wp->routine_0++;
     }
-    wp->color_18 = wp->timer_D + (wp->timer_D << 8) + (wp->timer_D << 16) + 0x2E000000;
+    wp->color_18 = wp->timer + (wp->timer << 8) + (wp->timer << 16) + 0x2E000000;
     wp->w_24 += wp->type_F;
     wp->y_1E += wp->rise_28;
 }
@@ -929,14 +929,14 @@ void func_80105388(ST17_SPARK *wp)
             ep->type     = 1;
             ep->flags    = wp->flags;
             ep->work_0   = 0;
-            ep->timer_D  = (rand() & 7) * 2 + 0x40;
+            ep->timer    = (rand() & 7) * 2 + 0x40;
             ep->x_1C     = wp->x_1C + (rand() & 0xF);
             ep->y_1E     = wp->y_1E;
             ep->z_20     = wp->z_20 + (rand() & 0xF);
             ep->mode_14  = 0x3D48004E;
             ep->u_22     = ((rand() & 3) << 5) + 0x20;
             ep->v_23     = 0;
-            ep->w_24     = wp->width_E;
+            ep->w_24     = wp->width;
             ep->type_F   = wp->type_F;
             ep->rise_28  = wp->rise_28;
             ep->owner_2C = wp;
@@ -978,7 +978,7 @@ ST17_SPARK *func_80105530(STCOM_SVECTOR *pos, sint32 width, sint32 growth, sint1
         ep->id       = 0;
         ep->type     = 0;
         ep->work_0   = 0;
-        ep->width_E  = width;
+        ep->width    = width;
         ep->type_F   = growth;
         ep->x_1C     = pos->x;
         ep->y_1E     = pos->y;

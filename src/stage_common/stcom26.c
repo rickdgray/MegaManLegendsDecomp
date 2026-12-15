@@ -91,8 +91,8 @@ void stcom26_func_003C(STCOM26_WORK *wp)
         {
             block->be_flag           = MOVE | MODEL;
             block->id                = 4;
-            block->course_C          = wp->type;
-            block->start_D           = i;
+            block->course            = wp->type;
+            block->start             = i;
             *(i + wp->slot_14.bytes) = ((uint32)block - (uint32)D_8009CF88) / sizeof(STCOM25_WORK);
             stcom26_E_0000[i]        = block;
         }
@@ -455,7 +455,7 @@ void stcom26_func_0DAC(STCOM25_WORK *wp)
             }
             else
             {
-                wp->ctl.speed_10 = wp->ctl.start_4[wp->start_D].flags_2 << 4;
+                wp->ctl.speed_10 = wp->ctl.start_4[wp->start].flags_2 << 4;
             }
         }
     }

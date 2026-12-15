@@ -62,12 +62,12 @@ void func_80105178(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
-        wp->timer_C = 0;
+        wp->timer = 0;
         wp->routine_2++;
     }
     else
     {
-        wp->position_fixed.v.y = rsin(++wp->timer_C << 6) * 0x140 + 0xFC180000;
+        wp->position_fixed.v.y = rsin(++wp->timer << 6) * 0x140 + 0xFC180000;
     }
 }
 

@@ -250,7 +250,7 @@ void func_8010086C(STAGE_ROOM *wp)
             ep->z_20      = i * 0x3F + 0x118;
             ep->type      = 0;
             ep->work_0    = 0;
-            ep->timer_D   = 0;
+            ep->timer     = 0;
             ep->routine_1 = 6 - i * 2;
             ep->flags |= 0x20;
             i++;
@@ -313,7 +313,7 @@ void func_801009B8(STAGE_ROOM *wp)
         fx->id        = 8;
         fx->type      = 1;
         fx->work_0    = 0;
-        fx->timer_D   = 0;
+        fx->timer     = 0;
         fx->x_1C      = -18;
         fx->y_1E      = -79;
         fx->z_20      = 200;
@@ -324,7 +324,7 @@ void func_801009B8(STAGE_ROOM *wp)
         fx->id        = 8;
         fx->type      = 1;
         fx->work_0    = 0;
-        fx->timer_D   = 0;
+        fx->timer     = 0;
         fx->x_1C      = 28;
         fx->y_1E      = -79;
         fx->z_20      = 200;
@@ -2224,7 +2224,7 @@ void func_8010453C(ST07_MOVER *wp)
 
 void func_801046A0(STAGE_FX *wp)
 {
-    if (wp->timer_D == 0)
+    if (wp->timer == 0)
     {
         D_80106C14[wp->type](wp);
     }
@@ -2245,10 +2245,10 @@ void func_8010470C(STAGE_OBJ *wp)
         {
             ep->be_flag  = MOVE | TRANS;
             ep->id       = 8;
-            ep->timer_D  = 1;
+            ep->timer    = 1;
             ep->type     = 0;
             ep->work_0   = 0;
-            ep->frame_E  = 0x14;
+            ep->frame    = 0x14;
             ep->z_20     = wp->position_fixed.f.y.words.fraction;
             ep->x_1C     = wp->position_fixed.f.x.words.fraction;
             ep->y_1E     = wp->position_fixed.f.x.words.integer;
@@ -2272,9 +2272,9 @@ void func_801047E0(STAGE_FX *wp)
     {
         wp->be_flag &= ~TRANS;
     }
-    if (wp->frame_E > 0)
+    if (wp->frame > 0)
     {
-        switch (wp->frame_E)
+        switch (wp->frame)
         {
             case 5:
             case 10:
@@ -2282,9 +2282,9 @@ void func_801047E0(STAGE_FX *wp)
                 wp->u_22 += 0x20;
                 break;
         }
-        wp->y_1E -= 1 + (sint8)(wp->frame_E / 3);
-        wp->w_24 += (sint8)(wp->frame_E / 6) + 1;
-        wp->frame_E--;
+        wp->y_1E -= 1 + (sint8)(wp->frame / 3);
+        wp->w_24 += (sint8)(wp->frame / 6) + 1;
+        wp->frame--;
         return;
     }
     func_80031988(wp);
@@ -2303,8 +2303,8 @@ void func_80104904(STAGE_OBJ *wp)
             ep->id       = 8;
             ep->type     = 1;
             ep->work_0   = 0;
-            ep->timer_D  = 1;
-            ep->frame_E  = 0x20;
+            ep->timer    = 1;
+            ep->frame    = 0x20;
             ep->z_20     = wp->position_fixed.f.y.words.fraction + (rand() & 3);
             ep->x_1C     = wp->position_fixed.f.x.words.fraction + (rand() & 3);
             ep->y_1E     = wp->position_fixed.f.x.words.integer;
@@ -2328,10 +2328,10 @@ void func_801049F4(STAGE_FX *wp)
     {
         wp->be_flag &= ~TRANS;
     }
-    if (wp->frame_E > 0)
+    if (wp->frame > 0)
     {
         wp->color_18 += -0x20202;
-        if (wp->frame_E > 0x10)
+        if (wp->frame > 0x10)
         {
             wp->y_1E--;
         }
@@ -2339,7 +2339,7 @@ void func_801049F4(STAGE_FX *wp)
         {
             wp->y_1E -= 2;
         }
-        wp->frame_E--;
+        wp->frame--;
         return;
     }
     func_80031988(wp);
@@ -2347,7 +2347,7 @@ void func_801049F4(STAGE_FX *wp)
 
 void func_80104AB4(STAGE_FX *wp)
 {
-    wp->timer_D = 0;
+    wp->timer   = 0;
     wp->mode_14 = 0x3D48002E;
     wp->be_flag |= 0x22;
     wp->u_22             = ((rand() & 3) << 5) + 0x20;
@@ -2364,12 +2364,12 @@ void func_80104B34(STAGE_FX *wp)
 {
     if (wp->routine_1 == 0)
     {
-        if (++wp->timer_D == 0x20)
+        if (++wp->timer == 0x20)
         {
             wp->routine_1++;
         }
     }
-    else if (--wp->timer_D == 0)
+    else if (--wp->timer == 0)
     {
         wp->routine_0++;
     }
@@ -2381,7 +2381,7 @@ void func_80104B34(STAGE_FX *wp)
     wp->y_1E     = wp->y_30.value >> 16;
     wp->z_20     = wp->z_34.value >> 16;
     wp->w_24     = wp->value_38.value >> 16;
-    wp->color_18 = wp->timer_D * 0x10101 + 0x2E000000;
+    wp->color_18 = wp->timer * 0x10101 + 0x2E000000;
     wp->h_26     = wp->value_3C.half[0] >> 8;
 }
 

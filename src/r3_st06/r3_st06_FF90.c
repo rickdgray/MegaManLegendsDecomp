@@ -225,7 +225,7 @@ void func_80110514(ST06_CRAB *wp)
             wp->anim_AC = 3;
             if (wp->value_A7 == -1)
             {
-                if (wp->u_C.b.byte_C & 0x10)
+                if (wp->u_C.b.work_0 & 0x10)
                 {
                     wp->routine_0 = 3;
                     wp->routine_1 = 0;
@@ -480,7 +480,7 @@ void func_80110CFC(ST06_CRAB *wp)
     wp->ctl.u_3C.b.flag_6       = wp->ctl.random_6 & 1;
     wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E = D_80098844[wp->id]->life_8 * 16;
     wp->data_78                                      = D_8012526C;
-    if (wp->u_C.b.byte_C & 0x10)
+    if (wp->u_C.b.work_0 & 0x10)
     {
         wp->routine_0 = 3;
     }
@@ -568,7 +568,7 @@ void func_80110F18(ST06_CRAB *wp)
             pos.y = wp->joint_180[0].y - 0x80;
             pos.z = wp->joint_180[0].z;
             func_80047148(wp, &pos);
-            wp->u_C.b.byte_C |= 1;
+            wp->u_C.b.work_0 |= 1;
             break;
     }
 }
@@ -578,7 +578,7 @@ void func_801110D8(ST06_CRAB *wp)
     ST06_CRAB_CTL *ctl;
 
     ctl = &wp->ctl;
-    switch (wp->u_C.b.byte_D)
+    switch (wp->u_C.b.work_1)
     {
         case 0:
             if (wp->routine_2 == 0)

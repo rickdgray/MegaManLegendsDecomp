@@ -6,12 +6,12 @@ void func_8010E6D8(STAGE_SPARK *wp)
     STAGE_OBJ *owner;
 
     owner = wp->owner_2C;
-    if (--wp->timer_D == 0 || owner->routine_0 == 2)
+    if (--wp->timer == 0 || owner->routine_0 == 2)
     {
-        wp->timer_D = 0;
+        wp->timer = 0;
         wp->routine_0++;
     }
-    wp->color_18 = wp->timer_D + (wp->timer_D << 8) + (wp->timer_D << 16) + 0x2E000000;
+    wp->color_18 = wp->timer + (wp->timer << 8) + (wp->timer << 16) + 0x2E000000;
     wp->w_24 += wp->type_F;
     wp->y_1E += wp->rise_28;
 }
@@ -47,14 +47,14 @@ void func_8010E7F4(ST19_SPARK *wp)
             ep->type     = 1;
             ep->flags    = wp->flags;
             ep->work_0   = 0;
-            ep->timer_D  = (rand() & 7) * 2 + 0x40;
+            ep->timer    = (rand() & 7) * 2 + 0x40;
             ep->x_1C     = wp->x_1C + (rand() & 0xF);
             ep->y_1E     = wp->y_1E;
             ep->z_20     = wp->z_20 + (rand() & 0xF);
             ep->mode_14  = 0x3D48004E;
             ep->u_22     = ((rand() & 3) << 5) + 0x20;
             ep->v_23     = 0;
-            ep->w_24     = wp->width_E;
+            ep->w_24     = wp->width;
             ep->type_F   = wp->type_F;
             ep->rise_28  = wp->rise_28;
             ep->owner_2C = wp;
@@ -95,7 +95,7 @@ ST19_SPARK *func_8010E99C(STCOM_SVECTOR *pos, sint32 width, sint32 type, sint32 
         ep->id       = 0;
         ep->type     = 0;
         ep->work_0   = 0;
-        ep->width_E  = width;
+        ep->width    = width;
         ep->type_F   = type;
         ep->x_1C     = pos->x;
         ep->y_1E     = pos->y;

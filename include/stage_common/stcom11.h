@@ -10,7 +10,7 @@ typedef struct
 {
     uint8 be_flag;                          // 00
     uint8 work_id;                          // 01
-    uint8 reserved02;                       // 02
+    uint8 id;                               // 02
     uint8 type;                             // 03
     uint8 reserved04[4];                    // 04
     uint8 routine_0;                        // 08
@@ -19,7 +19,7 @@ typedef struct
     uint8 routine_3;                        // 0B: frames left
     uint8 work_0;                           // 0C: signed speed for type 2
     sint8 work_1;                           // 0D
-    sint8 timer_E;                          // 0E: frames to the next trail effect (Capcom: work_2)
+    sint8 timer;                            // 0x0E: frames to the next trail effect (Capcom: work_2)
     uint8 work_3;                           // 0F
     uint32 value_10;                        // 10
     STCOM_SVECTOR position;                 // 14

@@ -750,10 +750,10 @@ void func_8010964C(ST0D_BOBBER *wp, ST0D_BOB *bob)
     wp->scale.words[1] = 0x200;
     wp->scale.v.pad    = 0x4210;
     wp->value_78       = 0;
-    bob->speed_0       = wp->speed_C * 10;
-    bob->height_2      = wp->height_D * 10;
-    bob->period_4      = wp->period_E * 10;
-    bob->turn_6        = (sint8)wp->turn_F;
+    bob->speed_0       = wp->speed * 10;
+    bob->height_2      = wp->height * 10;
+    bob->period_4      = wp->period * 10;
+    bob->turn_6        = (sint8)wp->turn;
     bob->phase_8       = 0;
     bob->base_A        = wp->position.y;
 }

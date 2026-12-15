@@ -28,14 +28,14 @@ void func_80043F70(W48_80_WORK *wp)
 
     if (wp->type == 0xFE)
     {
-        wp->sound_C = 0;
-        wp->type    = 0xC2;
+        wp->sound = 0;
+        wp->type  = 0xC2;
     }
     else
     {
-        wp->sound_C = 1;
+        wp->sound = 1;
     }
-    if (wp->variant_E != 0)
+    if (wp->variant != 0)
     {
         wp->be_flag |= 0x82;
     }
@@ -44,8 +44,8 @@ void func_80043F70(W48_80_WORK *wp)
         wp->be_flag |= TRANS;
     }
     sub            = wp->type & 0xF;
-    wp->hw_44[0]   = D_8008A138[sub][wp->size_D][0];
-    wp->hw_44[1]   = D_8008A138[sub][wp->size_D][1];
+    wp->hw_44[0]   = D_8008A138[sub][wp->size][0];
+    wp->hw_44[1]   = D_8008A138[sub][wp->size][1];
     wp->rgbc_40    = 0x02808080;
     wp->routine_2  = 0;
     wp->pos_38.pad = 0;
@@ -68,8 +68,8 @@ void func_80043F70(W48_80_WORK *wp)
     else if (wp->type & 0x20)
     {
         Sound_call2(0xA4, &wp->pos_38);
-        wp->sound_C = 0;
-        sub         = 2;
+        wp->sound = 0;
+        sub       = 2;
         func_800398E0(0x1E);
         e = (W48_80_WORK *)func_80031618();
         if (e != NULL)
@@ -108,12 +108,12 @@ void func_80043F70(W48_80_WORK *wp)
                 break;
         }
     }
-    wp->id = D_80097DE0[wp->variant_E];
+    wp->id = D_80097DE0[wp->variant];
     Model_work_init((MODEL_WORK *)wp, (uint8 *)&sub);
     wp->id        = 0x80;
     wp->routine_3 = 0;
     wp->routine_0++;
-    if (wp->sound_C != 0)
+    if (wp->sound != 0)
     {
         Sound_call2(0xA1, &wp->pos_38);
     }
@@ -132,8 +132,8 @@ void func_800441CC(W48_80_WORK *wp)
     sint32 t;
 
     D_8008A214[wp->routine_1](wp);
-    size = D_80097DDC[wp->size_D];
-    switch (wp->variant_E)
+    size = D_80097DDC[wp->size];
+    switch (wp->variant)
     {
         case 0:
             if (wp->type & 0x40)
@@ -142,7 +142,7 @@ void func_800441CC(W48_80_WORK *wp)
             }
             else if (wp->type == 6)
             {
-                if (wp->level_F != 0)
+                if (wp->level != 0)
                 {
                     t    = Player_work[0].pos.vx;
                     dx   = t - wp->pos_38.vx;
@@ -156,7 +156,7 @@ void func_800441CC(W48_80_WORK *wp)
                     if (t >= dist && Player_work[0].field_74 == 0)
                     {
                         Player_work[0].owner_188.hit_0 |= 0x10000000;
-                        switch (wp->level_F)
+                        switch (wp->level)
                         {
                             case 1:
                             default:
@@ -209,7 +209,7 @@ void func_8004441C(W48_80_WORK *wp)
             wp->pos_38.pad += v[0];
             if (v[0] <= 0)
             {
-                lim = D_8008A1A8[wp->size_D].limit;
+                lim = D_8008A1A8[wp->size].limit;
                 if (wp->pos_38.pad < lim)
                 {
                     wp->routine_0++;
@@ -217,8 +217,8 @@ void func_8004441C(W48_80_WORK *wp)
                     return;
                 }
                 v[1] = 0;
-                v[0] = D_8008A1A8[wp->size_D].speed;
-                if (D_8008A1A8[wp->size_D].high < wp->pos_38.pad)
+                v[0] = D_8008A1A8[wp->size].speed;
+                if (D_8008A1A8[wp->size].high < wp->pos_38.pad)
                 {
                     c = 0x80;
                 }
@@ -246,7 +246,7 @@ void func_8004441C(W48_80_WORK *wp)
                 wp->pos_38.pad = 0;
                 return;
             }
-            lim = D_8008A1C8[wp->size_D].limit;
+            lim = D_8008A1C8[wp->size].limit;
             if (v[0] <= 0 && w <= lim)
             {
                 c = 0x60 - ((lim - w) << 7) / lim;
@@ -274,9 +274,9 @@ void func_8004441C(W48_80_WORK *wp)
                 wp->pos_38.pad = 0;
                 return;
             }
-            if (D_8008A1E8[wp->size_D].limit < wp->pos_38.pad)
+            if (D_8008A1E8[wp->size].limit < wp->pos_38.pad)
             {
-                wp->routine_2 += D_8008A1E8[wp->size_D].step;
+                wp->routine_2 += D_8008A1E8[wp->size].step;
                 if (wp->routine_2 <= 0x80)
                 {
                     c = 0x80 - wp->routine_2;

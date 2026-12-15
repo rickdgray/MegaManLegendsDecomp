@@ -199,8 +199,8 @@ void func_80100920(STAGE_ROOM *wp)
         ep->x_1C    = 0x10;
         ep->type    = 1;
         ep->y_1E    = -0x194;
-        ep->timer_D = 0;
-        ep->frame_E = 0;
+        ep->timer   = 0;
+        ep->frame   = 0;
         ep->z_20    = 0xDF0;
     }
 }
@@ -465,8 +465,8 @@ void func_80100EFC(ST00_ROOM_FX *wp)
     ep->work_0                            = 2;
     ep->y_1E                              = -0x194;
     ep->type                              = 0;
-    ep->timer_D                           = 0;
-    ep->frame_E                           = 0;
+    ep->timer                             = 0;
+    ep->frame                             = 0;
     ep->x_1C                              = 0;
     ep->z_20                              = 0xE00;
     wp->fx_64                             = ep;

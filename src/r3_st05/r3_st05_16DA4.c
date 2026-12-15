@@ -13,7 +13,7 @@ void func_80116DA4(ST05_ACTOR *wp)
         case 0:
             wp->routine_2++;
             wp->anim_AC = 0;
-            wp->turn_64 = *(sint16 *)&wp->timer_C; // timer_C and work_1 as one halfword
+            wp->turn_64 = *(sint16 *)&wp->timer; // timer_C and work_1 as one halfword
             // fall through
         case 1:
             ctl->timer_A =
@@ -681,16 +681,16 @@ void func_80118460(ST05_ACTOR *wp)
         return;
     }
     wp->work_2++;
-    switch (wp->timer_C)
+    switch (wp->timer)
     {
         case 0:
             wp->velocity.v.y += wp->accel_4C.y;
             wp->position.y += wp->velocity.v.y;
             if (wp->work_2 == 0x13)
             {
-                wp->work_1  = 2;
-                wp->timer_C = 1;
-                wp->work_2  = 0;
+                wp->work_1 = 2;
+                wp->timer  = 1;
+                wp->work_2 = 0;
                 func_800322A8(wp, D_80131890[wp->work_1].anim_0, 0);
             }
             if (wp->work_2 == 3)
@@ -709,25 +709,25 @@ void func_80118460(ST05_ACTOR *wp)
             if (wp->work_2 == 0xC)
             {
                 ST05_PL.value_448 = 0x83;
-                wp->timer_C = wp->work_1 = 2;
-                wp->work_2               = 0;
+                wp->timer = wp->work_1 = 2;
+                wp->work_2             = 0;
                 func_800322A8(wp, D_80131890[wp->work_1].anim_0, 0);
             }
             break;
         case 2:
             if (wp->work_2 == 0xC)
             {
-                wp->timer_C = wp->work_1 = 3;
-                wp->work_2               = 0;
+                wp->timer = wp->work_1 = 3;
+                wp->work_2             = 0;
                 func_800322A8(wp, D_80131890[wp->work_1].anim_0, 0);
             }
             break;
         case 3:
             if (wp->work_2 == 6)
             {
-                wp->work_1  = 0;
-                wp->timer_C = 4;
-                wp->work_2  = 0;
+                wp->work_1 = 0;
+                wp->timer  = 4;
+                wp->work_2 = 0;
                 func_800322A8(wp, D_80131890[wp->work_1].anim_0, 0);
                 wp->routine_1++;
             }
@@ -1015,7 +1015,7 @@ void func_80118FF8(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
     STCOM_SVECTOR *start;
     sint16 life;
 
-    start          = &D_80131910[wp->index_C];
+    start          = &D_80131910[wp->index];
     ctl->flags_0   = 0xA;
     ctl->timer_4   = 0;
     ctl->timer_6   = 0;

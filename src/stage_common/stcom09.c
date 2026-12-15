@@ -126,31 +126,31 @@ void stcom09_func_0268(STCOM09_WORK *wp)
         case 7:
             if (stcom09_func_0AFC(wp))
             {
-                if (wp->value_D == 0)
+                if (wp->work_1 == 0)
                 {
-                    func_80063BC8(&wp->position, 2, 0, wp->param_E);
+                    func_80063BC8(&wp->position, 2, 0, wp->param);
                 }
-                else if (wp->value_D == 1)
+                else if (wp->work_1 == 1)
                 {
                     func_80063BC8(&wp->position, 2, 0, 0);
                 }
-                else if (wp->value_D & 0x80)
+                else if (wp->work_1 & 0x80)
                 {
-                    id = (((wp->value_D & 0x7F) << 8) | (uint8)wp->param_E) * 10;
+                    id = (((wp->work_1 & 0x7F) << 8) | (uint8)wp->param) * 10;
                     func_8005C150(2, 1, id / 10, 0);
-                    Sce_flag_on(wp->flag_C + 0x400);
+                    Sce_flag_on(wp->flag + 0x400);
                 }
-                else if (wp->param_E != -1)
+                else if (wp->param != -1)
                 {
-                    if (wp->flag_C == 0x40 || wp->flag_C == 0x42)
+                    if (wp->flag == 0x40 || wp->flag == 0x42)
                     {
                         func_80063BC8(&wp->position, 2, 0, 0xC);
                     }
                     else
                     {
-                        func_8005C150(2, 0, (uint8)wp->param_E, 0);
+                        func_8005C150(2, 0, (uint8)wp->param, 0);
                     }
-                    Sce_flag_on(wp->flag_C + 0x400);
+                    Sce_flag_on(wp->flag + 0x400);
                     pl->value_448 = 0x35;
                 }
                 else
@@ -274,15 +274,15 @@ void stcom09_func_07B8(STCOM09_WORK *wp)
             // fall through
         case 4:
             pl->target_184 = NULL;
-            wp->timer_A    = 1;
+            wp->routine_2  = 1;
             wp->routine_1++;
             break;
         case 5:
-            if (--wp->timer_A == 0)
+            if (--wp->routine_2 == 0)
             {
                 wp->routine_0 = 1;
                 wp->routine_1 = 0;
-                wp->timer_A   = 45;
+                wp->routine_2 = 45;
                 hit->value_4  = 0x48C0002;
             }
             break;
@@ -297,7 +297,7 @@ void stcom09_func_0918(STCOM09_WORK *wp)
             wp->routine_1++;
             // fall through
         case 1:
-            if (--wp->timer_A == 0)
+            if (--wp->routine_2 == 0)
             {
                 wp->routine_0 = 3;
                 wp->routine_1 = 0;
@@ -325,14 +325,14 @@ void stcom09_func_0988(STCOM09_WORK *wp)
         case 5:
             if (stcom09_func_0D28(wp))
             {
-                wp->timer_A = 4;
+                wp->routine_2 = 4;
                 wp->routine_1++;
             }
             break;
         case 2:
         case 4:
         case 6:
-            if (--wp->timer_A == 0)
+            if (--wp->routine_2 == 0)
             {
                 wp->routine_1++;
             }
@@ -340,7 +340,7 @@ void stcom09_func_0988(STCOM09_WORK *wp)
         case 7:
             wp->routine_0 = 1;
             wp->routine_1 = 0;
-            wp->timer_A   = 30;
+            wp->routine_2 = 30;
             break;
     }
     stcom09_func_0BE0(wp);
@@ -369,9 +369,9 @@ void stcom09_func_0ADC(STCOM09_WORK *wp)
 
 uint8 stcom09_func_0AFC(STCOM09_WORK *wp)
 {
-    if (Sce_flag_test(wp->flag_C + 0x400) == 0)
+    if (Sce_flag_test(wp->flag + 0x400) == 0)
     {
-        if (wp->param_E != -1)
+        if (wp->param != -1)
         {
             return 1;
         }

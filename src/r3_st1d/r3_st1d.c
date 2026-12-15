@@ -1461,7 +1461,7 @@ void func_80102B54(ST1D_VIEW *wp)
                         fx->be_flag           = MOVE | MODEL;
                         fx->id                = 0x80;
                         fx->type              = 0x40;
-                        fx->value_D           = spark->rand_52.b & 3;
+                        fx->work_1            = spark->rand_52.b & 3;
                         fx->sprite.position.x = wp->vec_180[joint].x + spark->offset_38.x;
                         fx->sprite.position.y = wp->vec_180[joint].y + spark->offset_38.y;
                         fx->sprite.position.z = wp->vec_180[joint].z + spark->offset_38.z;

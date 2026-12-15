@@ -596,6 +596,6 @@ void func_80117160(ST06_CRAB *wp)
     wp->life_6E               = life;
     wp->life_max_B0           = life;
     wp->life_prev_B2          = life;
-    func_800322A8(wp, 0, wp->u_C.b.byte_C);
+    func_800322A8(wp, 0, wp->u_C.b.work_0);
     func_80117290(wp);
 }

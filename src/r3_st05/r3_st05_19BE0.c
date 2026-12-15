@@ -336,10 +336,10 @@ void func_8011A194(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
             fx->be_flag         = MOVE;
             fx->id              = 0xB;
             fx->type            = 3;
-            fx->timer_E         = 0x14;
-            fx->value_C         = 0;
-            fx->value_D         = 0;
-            fx->value_F         = 8;
+            fx->timer           = 0x14;
+            fx->work_0          = 0;
+            fx->work_1          = 0;
+            fx->work_3          = 8;
             fx->sprite.pos_8[0] = wp->position.x;
             fx->sprite.pos_8[1] = wp->position.y;
             fx->sprite.pos_8[2] = wp->position.z;
@@ -1634,7 +1634,7 @@ void func_8011D044(ST05_SPRAY *wp, uint8 big)
             fx->id            = 0x84;
             fx->type          = 1;
             fx->reserved04[0] = 0;
-            fx->value_C       = 0x20;
+            fx->work_0        = 0x20;
         }
         else
         {
@@ -3152,8 +3152,8 @@ void func_80120268(ST05_OBJ *wp)
             fx->be_flag         = MOVE;
             fx->id              = 0xB;
             fx->type            = 1;
-            fx->value_C         = 0;
-            fx->value_D         = 0;
+            fx->work_0          = 0;
+            fx->work_1          = 0;
             fx->sprite.pos_8[0] = wp->position.x + (sint8)D_80131C9C[i];
             fx->sprite.pos_8[1] = wp->position.y + (rand() & 0x3F) - 0x20;
             fx->sprite.pos_8[2] = wp->position.z + (sint8)D_80131CA4[i];
@@ -3175,8 +3175,8 @@ void func_80120348(ST05_OBJ *wp)
             fx->be_flag         = MOVE;
             fx->id              = 0xB;
             fx->type            = 1;
-            fx->value_C         = 0;
-            fx->value_D         = 0;
+            fx->work_0          = 0;
+            fx->work_1          = 0;
             fx->sprite.pos_8[0] = wp->position.x + (sint8)D_80131CAC[i];
             fx->sprite.pos_8[1] = wp->position.y + (sint8)D_80131CB4[i] - 0x78;
             fx->sprite.pos_8[2] = wp->position.z + (sint8)D_80131CBC[i];
@@ -3197,8 +3197,8 @@ void func_80120434(ST05_OBJ *wp)
         fx->be_flag         = MOVE;
         fx->id              = 0xB;
         fx->type            = 0;
-        fx->value_C         = 0;
-        fx->value_D         = 0;
+        fx->work_0          = 0;
+        fx->work_1          = 0;
         dx                  = (rand() & 1) - 8;
         fx->sprite.pos_8[0] = wp->position.x + dx;
         fx->sprite.pos_8[1] = -0x84;

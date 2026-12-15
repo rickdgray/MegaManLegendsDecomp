@@ -121,13 +121,13 @@ void script_exec(WORK_3C0 *wp, SCRIPT_WORK *sp)
                 sp->pos += 1;
                 break;
             case 17:
-                wp->slot_D  = 1;
-                wp->work_2  = sp->data[sp->pos + 1];
-                wp->timer_F = 0;
+                wp->slot   = 1;
+                wp->work_2 = sp->data[sp->pos + 1];
+                wp->timer  = 0;
                 sp->pos += 2;
                 break;
             case 18:
-                wp->slot_D = 0;
+                wp->slot = 0;
                 sp->pos += 1;
                 break;
             case 19:
@@ -207,50 +207,50 @@ void func_800150E0(WORK_3C0 *wp, SCRIPT_WORK *sp)
     wp->scale.vx += sp->add_A;
     wp->scale.vy += sp->add_C;
     wp->scale.vz += sp->add_E;
-    if (wp->slot_D)
+    if (wp->slot)
     {
         switch (wp->work_2)
         {
             case 0:
-                if (wp->timer_F == 0)
+                if (wp->timer == 0)
                 {
                     Sound_call(0xD6, 0, 0);
-                    wp->timer_F = 18;
+                    wp->timer = 18;
                 }
                 else
                 {
-                    wp->timer_F--;
+                    wp->timer--;
                 }
                 break;
             case 1:
-                if (wp->timer_F == 0)
+                if (wp->timer == 0)
                 {
                     Sound_call(0xD7, 0, 0);
-                    wp->timer_F = 10;
+                    wp->timer = 10;
                 }
                 else
                 {
-                    wp->timer_F--;
+                    wp->timer--;
                 }
                 break;
             case 2:
-                if (wp->timer_F == 0)
+                if (wp->timer == 0)
                 {
                     Sound_call(0xD7, 0, 0);
-                    wp->timer_F = 8;
+                    wp->timer = 8;
                 }
                 else
                 {
-                    wp->timer_F--;
+                    wp->timer--;
                 }
                 break;
             case 3:
                 Sound_call(0xDA, 0, 0);
-                wp->slot_D = 0;
+                wp->slot = 0;
                 break;
             case 4:
                 Sound_call(0xD9, 0, 0);
-                wp->slot_D = 0;
+                wp->slot = 0;
                 break;
         }
     }

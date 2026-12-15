@@ -79,7 +79,7 @@ void func_8012642C(ST1A_50 *wp, STCOM_SVECTOR *rot)
     scale.z   = 0x1000;
     scale.pad = 0;
     ScaleMatrix(&wp->matrix_18.m, &scale);
-    RotMatrixY(wp->angle_C << 6, &wp->matrix_18.m);
+    RotMatrixY(wp->angle << 6, &wp->matrix_18.m);
 }
 
 void func_801264AC(STAGE_OBJ *wp)
@@ -184,10 +184,10 @@ void func_80126830(ST1A_FX *wp)
         wp->id = 0x2F;
     }
     func_8012742C((STAGE_FX *)wp);
-    wp->id      = 0x36;
-    wp->work_0  = 1;
-    wp->timer_D = 1;
-    wp->type_F  = 0;
+    wp->id     = 0x36;
+    wp->work_0 = 1;
+    wp->timer  = 1;
+    wp->type_F = 0;
 }
 
 void func_80126890(STAGE_OBJ *wp)
@@ -462,9 +462,9 @@ void func_801272A4(ST1A_FOLLOWER *wp)
 
     owner         = wp->owner_44;
     wp->routine_0 = owner->routine_0;
-    wp->value_E   = owner->value_E;
+    wp->work_2    = owner->work_2;
     wp->value_40  = owner->value_40;
-    if (wp->value_E == 0)
+    if (wp->work_2 == 0)
     {
         wp->be_flag &= ~TRANS;
     }
@@ -485,7 +485,7 @@ void func_801272F8(STAGE_FX *wp)
             }
             break;
         case 1:
-            if (--wp->frame_E == 0)
+            if (--wp->frame == 0)
             {
                 wp->routine_1++;
             }
@@ -518,7 +518,7 @@ void func_8012742C(STAGE_FX *wp)
     wp->be_flag |= TRANS | MODEL;
     Model_work_init(wp, NULL);
     wp->value_40  = 0x808080;
-    wp->frame_E   = 0x20;
+    wp->frame     = 0x20;
     wp->routine_0 = 1;
     wp->routine_1 = 0;
     wp->routine_2 = 0;
@@ -833,8 +833,8 @@ void func_80127AE4(STAGE_EV *wp)
 void func_80127EA4(ST1A_FOLLOWER *wp)
 {
     wp->routine_0 = wp->owner_44->routine_0;
-    wp->value_E   = wp->owner_44->value_E;
-    if (wp->value_E == 0)
+    wp->work_2    = wp->owner_44->work_2;
+    if (wp->work_2 == 0)
     {
         wp->be_flag &= ~TRANS;
     }
@@ -900,7 +900,7 @@ void func_8012800C(STAGE_FX *wp)
     wp->be_flag |= TRANS | MODEL;
     Model_work_init(wp, NULL);
     wp->value_40  = 0x808080;
-    wp->frame_E   = 0x20;
+    wp->frame     = 0x20;
     wp->routine_0 = 1;
     wp->routine_1 = 0;
     wp->routine_2 = 0;
@@ -1003,8 +1003,8 @@ void func_80128310(STAGE_FX *wp)
     wp->work_0    = 0;
     wp->id        = 0x3B;
     wp->value_40  = 0x808080;
-    wp->timer_D   = 4;
-    wp->frame_E   = 0;
+    wp->timer     = 4;
+    wp->frame     = 0;
     wp->type_F    = 0;
     wp->routine_1 = 0;
     wp->routine_2 = 0;
@@ -1043,9 +1043,9 @@ void func_80128420(STAGE_FX *wp, STAGE_SCENE_WORK *scene)
         case 0:
             if (scene->u_8.byte[1] == 0xF && scene->value_10 == 0x258)
             {
-                wp->frame_E = 0;
-                wp->work_0  = -1;
-                wp->timer_D = 0;
+                wp->frame  = 0;
+                wp->work_0 = -1;
+                wp->timer  = 0;
                 wp->routine_2++;
             }
             break;

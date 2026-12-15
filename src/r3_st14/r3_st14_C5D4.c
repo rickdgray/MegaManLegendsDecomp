@@ -1541,7 +1541,7 @@ void func_8010F4F4(ST14_VILLAGER *wp)
             effect->id              = 0x80;
             effect->type            = 0;
             effect->sprite.position = wp->position;
-            effect->value_D         = 2;
+            effect->work_1          = 2;
         }
         func_80047148(wp, &wp->position, effect);
         func_8005D4E8();
@@ -1604,10 +1604,10 @@ void func_8010F6C8(ST14_VILLAGER *wp)
             effect->id              = 0x80;
             effect->type            = 6;
             effect->sprite.position = wp->position;
-            effect->value_C         = 0;
-            effect->value_D         = 0;
-            effect->timer_E         = 0;
-            effect->value_F         = 1;
+            effect->work_0          = 0;
+            effect->work_1          = 0;
+            effect->timer           = 0;
+            effect->work_3          = 1;
             wp->ext.fx_94           = effect;
         }
         wp->routine_2++;

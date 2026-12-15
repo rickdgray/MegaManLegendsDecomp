@@ -33,14 +33,18 @@ typedef struct
 {
     uint8 be_flag;          // 00
     uint8 work_id;          // 01
-    uint8 reserved02;       // 02
+    uint8 id;               // 02
     uint8 type;             // 03: picks the UV set (stcom07_func_003C)
     uint8 reserved04[4];    // 04
     uint8 routine_0;        // 08
-    uint8 reserved09[2];    // 09
-    uint8 timer_B;          // 0B: 0..24 slide frames
-    sint8 rot_C;            // 0C: quarter turns
-    uint8 reserved0D[7];    // 0D
+    uint8 routine_1;        // 09
+    uint8 routine_2;        // 0A
+    uint8 routine_3;        // 0B: also a timer: 0..24 slide frames
+    sint8 rot;              // 0x0C: quarter turns (Capcom: work_0)
+    uint8 work_1;           // 0D
+    uint8 work_2;           // 0E
+    uint8 work_3;           // 0F
+    uint8 reserved10[4];    // 10
     uint32 model_14;        // 14
     STCOM07_MATRIX matrix;  // 18
     STCOM_SVECTOR position; // 38

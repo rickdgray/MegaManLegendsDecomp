@@ -226,13 +226,13 @@ void func_8006854C(SCENE_WORK *sw)
     }
     if (sw->timer_10 == 57)
     {
-        wp         = sw->obj_24[1];
-        wp->slot_D = 1;
+        wp       = sw->obj_24[1];
+        wp->slot = 1;
     }
     if (sw->timer_10 == 87)
     {
-        wp         = sw->obj_24[1];
-        wp->slot_D = 0;
+        wp       = sw->obj_24[1];
+        wp->slot = 0;
     }
     if (sw->timer_10 >= 90 && sw->timer_10 <= 120)
     {
@@ -296,7 +296,7 @@ void func_800687D8(SCENE_WORK *sw)
     {
         wp            = sw->obj_24[1];
         wp->routine_1 = 6;
-        wp->slot_D    = 1;
+        wp->slot      = 1;
         wp->routine_2 = 0;
         wp->pos_l.vx  = 0xFF380000;
         wp->pos_l.vz  = 0xFF380000;
@@ -304,8 +304,8 @@ void func_800687D8(SCENE_WORK *sw)
     }
     if (sw->timer_10 == 60)
     {
-        wp         = sw->obj_24[1];
-        wp->slot_D = 0;
+        wp       = sw->obj_24[1];
+        wp->slot = 0;
     }
     if (sw->timer_10 == 102)
     {

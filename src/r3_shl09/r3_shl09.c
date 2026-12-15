@@ -23,7 +23,7 @@ void func_800D8884(SHL_WORK *wp)
     wp->col_c8 = 0;
     wp->be_flag |= TRANS | MODEL;
     wp->flags |= 0x20;
-    func_800354E0(wp->bit_d);
+    func_800354E0(wp->bit);
     func_800D9570(wp);
     wp->old_fpos          = wp->fpos;
     wp->old_pos           = wp->pos;
@@ -31,19 +31,19 @@ void func_800D8884(SHL_WORK *wp)
     Model_work_init(wp, &wp->type);
     func_800D8F50(wp);
     Sound_call2(0x12E, &wp->pos);
-    wp->value_f   = 0xD;
-    wp->value_e   = 0;
+    wp->work_3    = 0xD;
+    wp->work_2    = 0;
     wp->routine_0 = 1;
 }
 
 void func_800D896C(SHL_WORK *wp)
 {
-    if (--wp->value_f == 0)
+    if (--wp->work_3 == 0)
     {
         Close_PL_SHL_WORK(wp);
         return;
     }
-    if (wp->value_f == 9)
+    if (wp->work_3 == 9)
     {
         if (Player_work.value_53e)
         {
@@ -55,7 +55,7 @@ void func_800D896C(SHL_WORK *wp)
     wp->old_pos  = wp->pos;
     func_800D9570(wp);
     func_800D8F50(wp);
-    if (wp->value_f >= 8 && wp->value_f <= 10)
+    if (wp->work_3 >= 8 && wp->work_3 <= 10)
     {
         func_800D922C(wp);
     }
@@ -93,14 +93,14 @@ void func_800D8A98(SHL_WORK *wp)
     wp->draw.mdl.color_b4 = 0x02808080;
     Model_work_init(wp, &wp->type);
     func_800D9398(wp);
-    wp->value_e   = 4;
-    wp->value_f   = func_80037634(&Player_work, 9) / 50;
+    wp->work_2    = 4;
+    wp->work_3    = func_80037634(&Player_work, 9) / 50;
     wp->routine_0 = 1;
 }
 
 void func_800D8C64(SHL_WORK *wp)
 {
-    if (--wp->value_f == 0)
+    if (--wp->work_3 == 0)
     {
         wp->routine_0 = 2;
         return;
@@ -126,15 +126,15 @@ void func_800D8D68(SHL_WORK *wp)
     SVECTOR rot;
     VECTOR v;
 
-    wp->draw.mdl.color_b4 = SHL_RGB(2, wp->value_e << 5, wp->value_e << 5, wp->value_e << 5);
+    wp->draw.mdl.color_b4 = SHL_RGB(2, wp->work_2 << 5, wp->work_2 << 5, wp->work_2 << 5);
     rot.vx                = wp->rot.vx;
     rot.vy                = wp->rot.vy;
     rot.vz                = wp->rot.vz;
     RotMatrixYXZ(&rot, &wp->draw.mdl.mtx_8c);
     v.vx = v.vy = 0x200;
-    v.vz        = (wp->value_e << 4) + 0x100;
+    v.vz        = (wp->work_2 << 4) + 0x100;
     ScaleMatrix(&wp->draw.mdl.mtx_8c, &v);
-    if (--wp->value_e == 0)
+    if (--wp->work_2 == 0)
     {
         Close_PL_SHL_WORK(wp);
     }
@@ -148,22 +148,22 @@ void func_800D8E2C(SHL_WORK *wp)
 void func_800D8E68(SHL_WORK *wp)
 {
     wp->routine_0         = 1;
-    wp->bit_d             = 0;
+    wp->bit               = 0;
     wp->draw.spr.code_88  = 0x3D48002C;
     wp->draw.spr.color_8c = 0x2E808080;
     wp->be_flag |= 0x22;
-    wp->draw.spr.scale_96 = D_800D9724[wp->bit_d].scale_96;
-    wp->draw.spr.scale_97 = D_800D9724[wp->bit_d].scale_97;
+    wp->draw.spr.scale_96 = D_800D9724[wp->bit].scale_96;
+    wp->draw.spr.scale_97 = D_800D9724[wp->bit].scale_97;
     wp->draw.spr.size_98  = 0x60;
     wp->draw.spr.value_9a = 0xB;
 }
 
 void func_800D8EDC(SHL_WORK *wp)
 {
-    wp->bit_d++;
-    wp->draw.spr.scale_96 = D_800D9724[wp->bit_d].scale_96;
-    wp->draw.spr.scale_97 = D_800D9724[wp->bit_d].scale_97;
-    if (wp->bit_d >= 6)
+    wp->bit++;
+    wp->draw.spr.scale_96 = D_800D9724[wp->bit].scale_96;
+    wp->draw.spr.scale_97 = D_800D9724[wp->bit].scale_97;
+    if (wp->bit >= 6)
     {
         Close_PL_SHL_WORK(wp);
     }
@@ -262,9 +262,9 @@ void func_800D942C(SHL_WORK *wp)
     if (np)
     {
         np->be_flag = MOVE;
-        np->value_2 = wp->value_2;
+        np->id      = wp->id;
         np->type    = 1;
-        np->index_c = wp->work_id;
+        np->index   = wp->work_id;
     }
 }
 
@@ -284,9 +284,9 @@ void func_800D947C(SHL_WORK *wp)
     if (np)
     {
         np->be_flag       = MOVE;
-        np->value_2       = wp->value_2;
+        np->id            = wp->id;
         np->type          = 2;
-        np->index_c       = wp->work_id;
+        np->index         = wp->work_id;
         np->draw.spr.x_90 = v.vx >> 16;
         np->draw.spr.y_92 = v.vy >> 16;
         np->draw.spr.z_94 = v.vz >> 16;

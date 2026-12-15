@@ -39,9 +39,9 @@ void func_80103CB8(STAGE_ROOM *wp)
                         ep->be_flag         = MOVE | MODEL;
                         ep->id              = 0x80;
                         ep->type            = 2;
-                        ep->value_D         = 3;
-                        ep->value_C         = 0;
-                        ep->timer_E         = 0;
+                        ep->work_1          = 3;
+                        ep->work_0          = 0;
+                        ep->timer           = 0;
                         ep->sprite.position = obj->joints_180[joint];
                     }
                 }
@@ -149,7 +149,7 @@ void func_80103ECC(ST1A_ROOM_FX *wp)
     }
     if (wp->frame_10 > 0x1E && wp->frame_10 < 0x5A)
     {
-        wp->fx_A0->timer_D++;
+        wp->fx_A0->timer++;
     }
     else if (wp->frame_10 == 0x5A)
     {
@@ -186,8 +186,8 @@ void func_801042B0(ST1A_ROOM_FX *wp)
     }
     else if (wp->frame_10 < 0x40)
     {
-        wp->fx_9C->timer_D++;
-        wp->fx_98->timer_D++;
+        wp->fx_9C->timer++;
+        wp->fx_98->timer++;
     }
     else if (wp->frame_10 == 0x40)
     {

@@ -160,7 +160,7 @@ void func_8010BFB4(ST0E_PANEL *wp)
         D_80110F42[wp->type][i] = rec->value_2;
         rec++;
     }
-    wp->value_A            = (wp->type - 1) * 16;
+    wp->routine_2          = (wp->type - 1) * 16;
     wp->cell_44            = Map_cell_get(&wp->pos_38);
     wp->cell_C             = STAGE_CELLS[wp->cell_44].value;
     wp->matrix_18.f.key_14 = Stage_hed_model_get(D_80110698[0]);
@@ -239,12 +239,12 @@ void func_8010C1C0(ST0E_PANEL *wp)
     if (lit == 0)
     {
         wp->color_40 = 0x02808080;
-        wp->value_A += 2;
-        if ((uint8)wp->value_A >= 0x40)
+        wp->routine_2 += 2;
+        if ((uint8)wp->routine_2 >= 0x40)
         {
-            wp->value_A = 0;
+            wp->routine_2 = 0;
         }
-        anim = (uint8)wp->value_A;
+        anim = (uint8)wp->routine_2;
         for (i = 0; i < 16; i++)
         {
             uv      = D_80110EF4[i];

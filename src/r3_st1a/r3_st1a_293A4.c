@@ -19,14 +19,14 @@ void func_8012941C(STAGE_FX *wp)
     wp->routine_1 = 0;
     wp->routine_2 = 0;
     wp->routine_3 = 0;
-    wp->frame_E   = 0;
+    wp->frame     = 0;
     wp->type_F    = 0;
     wp->be_flag |= TRANS;
-    wp->timer_D -= 3;
+    wp->timer -= 3;
     owner        = func_80036294(wp->work_0);
-    wp->x_1C     = owner->pos_38.x + D_80138D24[wp->timer_D * 3];
-    wp->y_1E     = owner->pos_38.y + D_80138D26[wp->timer_D * 3];
-    wp->z_20     = owner->pos_38.z + D_80138D28[wp->timer_D * 3];
+    wp->x_1C     = owner->pos_38.x + D_80138D24[wp->timer * 3];
+    wp->y_1E     = owner->pos_38.y + D_80138D26[wp->timer * 3];
+    wp->z_20     = owner->pos_38.z + D_80138D28[wp->timer * 3];
     wp->u_22     = D_80138D5C[wp->type_F * 2];
     wp->v_23     = D_80138D5D[wp->type_F * 2];
     wp->color_18 = 0x2E808080;
@@ -143,17 +143,17 @@ void func_8012984C(STAGE_FX *wp)
     wp->routine_2 = 0;
     wp->routine_3 = 0;
     wp->be_flag |= TRANS;
-    wp->frame_E  = D_80138D56[wp->timer_D * 4];
+    wp->frame    = D_80138D56[wp->timer * 4];
     wp->type_F   = 0;
     owner        = func_80036294(wp->work_0);
-    wp->x_1C     = owner->position.x + D_80138D48[wp->timer_D * 3];
-    wp->y_1E     = owner->position.y + D_80138D4A[wp->timer_D * 3];
-    wp->z_20     = owner->position.z + D_80138D4C[wp->timer_D * 3];
+    wp->x_1C     = owner->position.x + D_80138D48[wp->timer * 3];
+    wp->y_1E     = owner->position.y + D_80138D4A[wp->timer * 3];
+    wp->z_20     = owner->position.z + D_80138D4C[wp->timer * 3];
     wp->u_22     = D_80138D5C[wp->type_F * 2];
     wp->v_23     = D_80138D5D[wp->type_F * 2];
     wp->color_18 = 0x2E808080;
     wp->mode_14  = 0x3DC00029;
-    wp->w_24     = D_80138D54[wp->timer_D * 2];
+    wp->w_24     = D_80138D54[wp->timer * 2];
 }
 
 void func_80129990(STAGE_FX *wp)
@@ -164,7 +164,7 @@ void func_80129990(STAGE_FX *wp)
     {
         wp->type_F = 0;
     }
-    if (wp->frame_E != Scene_work.u_8.byte[1])
+    if (wp->frame != Scene_work.u_8.byte[1])
     {
         wp->routine_0 = 2;
     }
@@ -187,7 +187,7 @@ void func_80129A60(STAGE_FX *wp)
     wp->routine_1 = 0;
     wp->routine_2 = 0;
     wp->routine_3 = 0x10;
-    wp->frame_E   = 0;
+    wp->frame     = 0;
     wp->be_flag |= TRANS;
     wp->type_F  = rand() & 7;
     wp->mode_14 = 0x3DC00029;
@@ -317,23 +317,23 @@ void func_80129EC4(STAGE_FX *wp)
     wp->y_1E = owner->pos_38.y;
     wp->z_20 = owner->pos_38.z;
     angle    = ratan2(target->position.x - wp->x_1C, target->position.z - wp->z_20) & 0xFFF;
-    wp->x_1C += (rsin(angle) * D_80138DE8[wp->frame_E].radius_2) >> 12;
-    wp->y_1E -= D_80138DE8[wp->frame_E].rise_4;
-    wp->z_20 += (rcos(angle) * D_80138DE8[wp->frame_E].radius_2) >> 12;
+    wp->x_1C += (rsin(angle) * D_80138DE8[wp->frame].radius_2) >> 12;
+    wp->y_1E -= D_80138DE8[wp->frame].rise_4;
+    wp->z_20 += (rcos(angle) * D_80138DE8[wp->frame].radius_2) >> 12;
     wp->u_22     = D_80138D6C[wp->type_F].u;
     wp->v_23     = D_80138D6C[wp->type_F].v;
-    wp->w_24     = D_80138DE8[wp->frame_E].w_0;
+    wp->w_24     = D_80138DE8[wp->frame].w_0;
     c            = wp->routine_3 * 6;
-    wp->h_26     = D_80138DC8[wp->timer_D];
+    wp->h_26     = D_80138DC8[wp->timer];
     wp->color_18 = 0x2E000000 | (c << 16) | (c << 8) | c;
     wp->mode_14  = 0x3DC0002E;
     if (Scene_work.u_8.value_8 == 0x1B00)
     {
-        wp->h_26 = D_80138DD8[wp->timer_D];
+        wp->h_26 = D_80138DD8[wp->timer];
     }
     if (Scene_work.u_8.value_8 == 0x1C00)
     {
-        wp->h_26 = D_80138DD8[wp->timer_D];
+        wp->h_26 = D_80138DD8[wp->timer];
     }
 }
 
@@ -564,19 +564,19 @@ void func_8012A730(STAGE_FX *wp)
     wp->work_0   = -0x80;
     wp->mode_14  = 0x3D48002C;
     wp->color_18 = 0x2EC06060;
-    wp->timer_D  = 0;
+    wp->timer    = 0;
     wp->be_flag |= 0x22;
     if (wp->type != 0)
     {
-        wp->frame_E = D_80138F18[0].frames_4;
-        wp->u_22    = D_80138F18[wp->timer_D].u_0;
-        wp->v_23    = D_80138F18[wp->timer_D].v_2;
+        wp->frame = D_80138F18[0].frames_4;
+        wp->u_22  = D_80138F18[wp->timer].u_0;
+        wp->v_23  = D_80138F18[wp->timer].v_2;
     }
     else
     {
-        wp->frame_E = D_80138F00[0].frames_4;
-        wp->u_22    = D_80138F00[wp->timer_D].u_0;
-        wp->v_23    = D_80138F00[wp->timer_D].v_2;
+        wp->frame = D_80138F00[0].frames_4;
+        wp->u_22  = D_80138F00[wp->timer].u_0;
+        wp->v_23  = D_80138F00[wp->timer].v_2;
     }
     wp->routine_0 = 1;
     wp->routine_3 = 0;
@@ -584,25 +584,25 @@ void func_8012A730(STAGE_FX *wp)
 
 void func_8012A824(STAGE_FX *wp)
 {
-    if (--wp->frame_E == 0)
+    if (--wp->frame == 0)
     {
         if (wp->type != 0)
         {
             wp->w_24 += 8;
-            wp->timer_D++;
-            wp->frame_E = D_80138F18[wp->timer_D].frames_4;
-            wp->u_22    = D_80138F18[wp->timer_D].u_0;
-            wp->v_23    = D_80138F18[wp->timer_D].v_2;
+            wp->timer++;
+            wp->frame = D_80138F18[wp->timer].frames_4;
+            wp->u_22  = D_80138F18[wp->timer].u_0;
+            wp->v_23  = D_80138F18[wp->timer].v_2;
         }
         else
         {
-            wp->timer_D++;
-            wp->frame_E = D_80138F00[wp->timer_D].frames_4;
-            wp->u_22    = D_80138F00[wp->timer_D].u_0;
-            wp->v_23    = D_80138F00[wp->timer_D].v_2;
+            wp->timer++;
+            wp->frame = D_80138F00[wp->timer].frames_4;
+            wp->u_22  = D_80138F00[wp->timer].u_0;
+            wp->v_23  = D_80138F00[wp->timer].v_2;
         }
     }
-    if ((uint8)wp->frame_E == 0x80)
+    if ((uint8)wp->frame == 0x80)
     {
         wp->routine_0 = 2;
     }
@@ -672,12 +672,12 @@ void func_8012ABE0(ST1A_PUFF *wp)
             {
                 wp->x_1C -= 2;
             }
-            if (--wp->timer_D == 0 || wp->routine_0 == 2)
+            if (--wp->timer == 0 || wp->routine_0 == 2)
             {
-                wp->timer_D = 0;
+                wp->timer = 0;
                 wp->routine_0++;
             }
-            wp->color_18 = wp->timer_D + (wp->timer_D << 8) + (wp->timer_D << 16) + 0x2E000000;
+            wp->color_18 = wp->timer + (wp->timer << 8) + (wp->timer << 16) + 0x2E000000;
             wp->w_24 += wp->type_F;
             wp->y_1E += wp->value_28;
             break;
@@ -702,14 +702,14 @@ void func_8012AD08(ST1A_PUFF *wp)
             ep->type       = 1;
             ep->flags      = wp->flags;
             ep->work_0     = 0;
-            ep->timer_D    = (rand() & 7) * 2 - (sint8)(wp->timer_D - 0x40);
+            ep->timer      = (rand() & 7) * 2 - (sint8)(wp->timer - 0x40);
             ep->x_1C       = wp->x_1C + (rand() & 0xF);
             ep->y_1E       = wp->y_1E;
             ep->z_20       = wp->z_20 + (rand() & 0xF);
             ep->mode_14    = 0x3D48004E;
             ep->u_22       = (rand() & 3) * 32 + 0x20;
             ep->v_23       = 0;
-            ep->w_24       = wp->frame_E;
+            ep->w_24       = wp->frame;
             ep->type_F     = wp->type_F;
             ep->value_28   = wp->value_28;
             ep->u_2C.owner = wp;
@@ -803,8 +803,8 @@ STAGE_FX *func_8012B320(STCOM_SVECTOR *pos, sint32 frame, sint32 type, sint32 co
         ep->type     = 0;
         ep->color_18 = color;
         ep->work_0   = 0;
-        ep->timer_D  = 0;
-        ep->frame_E  = frame;
+        ep->timer    = 0;
+        ep->frame    = frame;
         ep->type_F   = type;
         ep->x_1C     = pos->x;
         ep->y_1E     = pos->y;

@@ -15,7 +15,7 @@ void func_801053F0(ST14_SPLASH *wp)
     wp->be_flag |= TRANS;
     grow                   = &wp->u_18.s.grow;
     wp->u_18.s.grow.size_4 = 0;
-    if (wp->value_C & 1)
+    if (wp->work_0 & 1)
     {
         wp->u_18.s.grow.speed_0 = D_801159F4[wp->type][1];
     }
@@ -29,16 +29,16 @@ void func_801053F0(ST14_SPLASH *wp)
     grow->size_A  = 0;
     Model_work_init(wp, &wp->type);
     rot.x = 0;
-    rot.y = ((wp->value_C << 10) & 0x800) - 0x400;
+    rot.y = ((wp->work_0 << 10) & 0x800) - 0x400;
     rot.z = 0;
     RotMatrixYXZ(&rot, &wp->u_18.matrix);
     scale.x = scale.y = scale.z = grow->size_4;
     ScaleMatrix(&wp->u_18.matrix, &scale);
     wp->color_40  = 0x2808080;
-    wp->alpha_A   = 0x80;
+    wp->routine_2 = 0x80;
     wp->routine_1 = 0;
     wp->routine_0++;
-    wp->timer_B = D_80115A54[wp->type];
+    wp->routine_3 = D_80115A54[wp->type];
 }
 
 void func_80105578(ST14_SPLASH *wp)
@@ -56,11 +56,11 @@ void func_80105578(ST14_SPLASH *wp)
     grow = &wp->u_18.s.grow;
     if (wp->type != 0)
     {
-        timer = wp->timer_B;
+        timer = wp->routine_3;
         gray  = timer * 4;
         if (timer != 0)
         {
-            wp->timer_B--;
+            wp->routine_3--;
         }
         wp->color_40 = 0x2000000 | (gray << 16) | (gray << 8) | gray;
         if (wp->u_18.s.grow.speed_0 < 0)
@@ -78,7 +78,7 @@ void func_80105578(ST14_SPLASH *wp)
             wp->u_18.s.grow.size_A += wp->u_18.s.grow.speed_6;
             if (wp->u_18.s.grow.speed_6 == 0)
             {
-                if (wp->value_C & 1)
+                if (wp->work_0 & 1)
                 {
                     wp->u_18.s.grow.accel_2 = wp->u_18.s.grow.size_A * 3 / 4;
                 }
@@ -92,7 +92,7 @@ void func_80105578(ST14_SPLASH *wp)
                     effect->be_flag         = MOVE | MODEL;
                     effect->id              = 0x17;
                     effect->type            = 1;
-                    effect->value_C         = wp->value_C;
+                    effect->work_0          = wp->work_0;
                     effect->sprite.position = wp->pos_38;
                 }
             }
@@ -101,17 +101,17 @@ void func_80105578(ST14_SPLASH *wp)
                 goto rising;
             }
         }
-        level = wp->alpha_A;
+        level = wp->routine_2;
         if (level != 0)
         {
-            wp->alpha_A -= 0x10;
+            wp->routine_2 -= 0x10;
         }
         wp->color_40 = 0x2000000 | (level << 16) | (level << 8) | level;
         grow->size_A -= 0x32;
         scale.x = scale.y = grow->accel_2 += 0x14;
         goto scaled;
     rising:
-        if (wp->value_C & 1)
+        if (wp->work_0 & 1)
         {
             scale.x = scale.y = grow->size_A * 3 / 4;
         }
@@ -121,14 +121,14 @@ void func_80105578(ST14_SPLASH *wp)
         }
     scaled:
         scale.z = grow->size_A * 2;
-        if (grow->size_A < 0 || wp->alpha_A == 0)
+        if (grow->size_A < 0 || wp->routine_2 == 0)
         {
             func_80031988(wp);
             return;
         }
     }
     rot.x = 0;
-    rot.y = ((wp->value_C << 10) & 0x800) - 0x400;
+    rot.y = ((wp->work_0 << 10) & 0x800) - 0x400;
     rot.z = 0;
     RotMatrixYXZ(&rot, &wp->u_18.matrix);
     ScaleMatrix(&wp->u_18.matrix, &scale);

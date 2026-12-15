@@ -20,13 +20,13 @@ void func_80106618(STAGE_PL_SCRIPT *wp)
             break;
         case 2:
             wp->value_448 = 0xC;
-            wp->timer_E   = 0;
+            wp->timer     = 0;
             wp->routine_D++;
             break;
         case 3:
-            wp->timer_E++;
+            wp->timer++;
             wp->fixed_428.z += 0x50000;
-            if (wp->timer_E == 0x3C)
+            if (wp->timer == 0x3C)
             {
                 wp->routine_D++;
             }

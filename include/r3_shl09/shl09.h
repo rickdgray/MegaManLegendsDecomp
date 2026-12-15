@@ -4,7 +4,7 @@
 #include "common.h"
 #include "shl/shl.h"
 
-// Sprite scales by bit_d.
+// Sprite scales by bit.
 typedef struct
 {
     uint8 scale_96;

@@ -116,19 +116,19 @@ void stcom32_func_03E8(STCOM32_WORK *wp)
             break;
         case 1:
             pl->value_448 = 0x34;
-            wp->timer_A   = 0;
+            wp->routine_2 = 0;
             wp->routine_1++;
             break;
         case 2:
-            if (wp->timer_A > 0x10)
+            if (wp->routine_2 > 0x10)
             {
-                wp->timer_A = 0;
+                wp->routine_2 = 0;
                 wp->be_flag &= ~TRANS;
                 wp->routine_1++;
             }
             else
             {
-                wp->timer_A++;
+                wp->routine_2++;
             }
             break;
         case 3:
@@ -155,10 +155,10 @@ void stcom32_func_03E8(STCOM32_WORK *wp)
                     scale.x = scale.y = scale.z = 0x400;
                     ScaleMatrix(&m->m, &scale);
                     RotMatrixZ(0, &m->m);
-                    RotMatrixY(wp->timer_A << 4, &m->m);
+                    RotMatrixY(wp->routine_2 << 4, &m->m);
                     RotMatrixX(0, &m->m);
                 }
-                wp->timer_A += 0xA;
+                wp->routine_2 += 0xA;
             }
             else
             {

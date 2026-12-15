@@ -205,7 +205,7 @@ void func_80104124(ST19_OBJ *wp)
                     held->id        = 2;
                     held->handler_4 = 0;
                     held->type      = 0;
-                    held->value_D   = 2;
+                    held->work_1    = 2;
                     flags           = spin->value_85;
                     spin->timer_86  = 10;
                     do
@@ -247,12 +247,12 @@ void func_80104124(ST19_OBJ *wp)
                 {
                     *angle = (*angle + turn) & 0xFFF;
                 }
-                if (spin->held_48->value_C != 0)
+                if (spin->held_48->work_0 != 0)
                 {
                     if (spin->timer_86 == 0)
                     {
                         spin->held_48->angle_64 = Angle_xz_svector(&ST19_OBJ_JOINT(wp)[idx], &spin->held_48->position);
-                        spin->held_48->value_C -= 0x80;
+                        spin->held_48->work_0 -= 0x80;
                         spin->flags_82 = 0;
                         if (wp->routine_3 != 0)
                         {
@@ -392,7 +392,7 @@ void func_801046A0(ST19_OBJ *wp)
                     shell->be_flag   = MOVE | TRANS;
                     shell->id        = 1;
                     shell->handler_4 = 0;
-                    shell->value_F   = 4;
+                    shell->work_3    = 4;
                     if (i == 0)
                     {
                         turn = D_80117A14[idx].angle;
@@ -523,7 +523,7 @@ void func_80104B80(ST19_WHEELS *wp)
                     fx->be_flag           = MOVE | MODEL;
                     fx->id                = 0x80;
                     fx->type              = 0x40;
-                    fx->value_D           = 1;
+                    fx->work_1            = 1;
                     fx->sprite.position.x = ctl->wheel_10[i - 1].x;
                     fx->sprite.position.y = ctl->wheel_10[i - 1].y;
                     fx->sprite.position.z = ctl->wheel_10[i - 1].z;
@@ -620,7 +620,7 @@ void func_80104FE8(ST19_SPARKER *wp)
                 ep->be_flag           = MOVE | MODEL;
                 ep->id                = 0x80;
                 ep->type              = 0x40;
-                ep->value_D           = wp->random_346 & 3;
+                ep->work_1            = wp->random_346 & 3;
                 ep->sprite.position.x = wp->joint_180[joint].x + wp->spark_324.x;
                 ep->sprite.position.y = wp->joint_180[joint].y + wp->spark_324.y;
                 ep->sprite.position.z = wp->joint_180[joint].z + wp->spark_324.z;
@@ -950,7 +950,7 @@ void func_80105E30(ST19_TURRET *wp)
 
     pl  = &Player_work;
     ctl = &wp->ctl;
-    if (pl->position.y >= func_80036294(wp->owner_C)->position.y &&
+    if (pl->position.y >= func_80036294(wp->owner)->position.y &&
         func_80031DCC(&wp->position_fixed, wp->rotation.y, 0x400, &pl->position_fixed, pl->rotation.y, 0x800) != 0)
     {
         joint = 7;
@@ -1036,7 +1036,7 @@ void func_8010601C(ST19_TURRET *wp)
         shell->be_flag          = MOVE | TRANS;
         shell->id               = 1;
         shell->handler_4        = 0;
-        shell->value_F          = 1;
+        shell->work_3           = 1;
         shell->position.x       = wp->joint_180[joint].x;
         shell->position.y       = wp->joint_180[joint].y - 0x20;
         shell->position.z       = wp->joint_180[joint].z;
@@ -1421,7 +1421,7 @@ void func_80106CF4(ST19_TURRET *wp)
     damage = ctl->hit_2C.hit & 0xFFFFFF;
     if (damage != 0)
     {
-        owner = func_80036294(wp->owner_C);
+        owner = func_80036294(wp->owner);
         wp->life_6E -= damage;
         if (wp->life_6E >= 0)
         {
@@ -1437,7 +1437,7 @@ void func_80106CF4(ST19_TURRET *wp)
     {
         if (wp->routine_0 != 3)
         {
-            owner            = func_80036294(wp->owner_C);
+            owner            = func_80036294(wp->owner);
             wp->routine_0    = 3;
             wp->routine_1    = 0;
             wp->routine_2    = 0;
@@ -1483,7 +1483,7 @@ void func_80106CF4(ST19_TURRET *wp)
                     fx->be_flag           = MOVE | MODEL;
                     fx->id                = 0x80;
                     fx->type              = 0x40;
-                    fx->value_D           = 1;
+                    fx->work_1            = 1;
                     fx->sprite.position.x = wp->joint_180[i * 3 + 4].x;
                     fx->sprite.position.y = wp->joint_180[i * 3 + 4].y - 0x20;
                     fx->sprite.position.z = wp->joint_180[i * 3 + 4].z;
@@ -1588,7 +1588,7 @@ void func_8010720C(ST19_TURRET *wp)
                 ep->be_flag           = MOVE | MODEL;
                 ep->id                = 0x80;
                 ep->type              = 0x40;
-                ep->value_D           = ctl->random_78 & 3;
+                ep->work_1            = ctl->random_78 & 3;
                 ep->sprite.position.x = wp->joint_180[joint].x + ctl->rot_24.x;
                 ep->sprite.position.y = wp->joint_180[joint].y + ctl->rot_24.y;
                 ep->sprite.position.z = wp->joint_180[joint].z + ctl->rot_24.z;

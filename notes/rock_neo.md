@@ -435,7 +435,7 @@ shared code takes the generic `WORK_48`, and callers cast at the boundary (`func
 
 | Id | Struct | Handler | Family | Kind-specific bytes |
 |---|---|---|---|---|
-| 0x80 | `W48_80_WORK` | `func_80043F34` | model | `sound_C`/`size_D`/`variant_E`/`level_F`, `hw_44` |
+| 0x80 | `W48_80_WORK` | `func_80043F34` | model | `sound`/`size`/`variant`/`level`, `hw_44` |
 | 0x81 | `W48_81_WORK` | `func_8004495C` | model | `ptr_44` |
 | 0x82 | `W48_82_WORK` | `func_80044AB0` | sprite | `field_C` (byte, from the spawner `func_80043E00`) |
 | 0x83 | `W48_83_WORK` | `func_80044C58` | sprite | |
@@ -445,7 +445,7 @@ shared code takes the generic `WORK_48`, and callers cast at the boundary (`func
 | 0x87 | `W48_87_WORK` | `func_8004602C` | model (debris) | same as 0x86 |
 | 0x88 | `W48_88_WORK` | `func_80047318` | model, then sprite | `field_C` (byte), `hw_44`; `efc` union (routine 3 animates it as a sprite) |
 | 0x89 | `W48_89_WORK` | `func_80047D9C` | sprite | `ang_28[8]`, `idx_38[8]` |
-| 0x8A | `W48_8A_WORK` | `func_80048354` | sprite | `field_C`, `idx_D`, `timer_E` (records `W48_8A_REC`) |
+| 0x8A | `W48_8A_WORK` | `func_80048354` | sprite | `field_C`, `idx`, `timer` (records `W48_8A_REC`) |
 
 The kinds come in two families laid over 0x14-0x43, the two halves of the `EFC` union that `WORK_48.efc` keeps for
 the shared code (and `SHL_WORK.efc` at 0x88): `EFC_MODEL` (`data` from `Model_work_init`, `mtx`, `pos`, `rgbc`; bit 2
@@ -562,7 +562,7 @@ temporary `t` for the player's x, the y difference and the squared radius, and r
 `pos_38.pad` as `(uint16)` then `(sint16) / 2` (the target's `lhu`); that reuse is what gives the
 target's registers (v1 for the coordinate, a1/a0/t0 for the squares). `func_8004441C` (kind 0x80's routine_1 handler,
 D_8008A214) is matched: per type it grows/shrinks the scale `pos_38.pad` by `hw_44`, fades the colour
-(tables `D_8008A1A8`/`D_8008A1C8`, `W48_80_SCALE`, and `D_8008A1E8`, `W48_80_FADE`, by size_D), and ends by
+(tables `D_8008A1A8`/`D_8008A1C8`, `W48_80_SCALE`, and `D_8008A1E8`, `W48_80_FADE`, by size), and ends by
 stepping routine_0. The sprite kinds that keep their position in `pos_1C` (`func_80045338`, `func_80045400`,
 `func_8004548C`) are kind 0x85 (`W48_85_WORK`): acceleration at 0x28 and speed at 0x30, unlike the debris
 kinds 0x86/0x87, where 0x2C is the speed and 0x32 the acceleration (see "WORK_48 kinds").
@@ -713,7 +713,7 @@ across it):
   `near`; `func_80036A88` sets them); read as struct fields, the loads stay after the earlier stores.
 - The allocators: `wp = &pool[i]` before the bit test, the mask update first, then the stores; the word
   clears at 8 and 0xC must be casts over byte fields (`EVE_WORK.routine_0..work_3` are now bytes: the overlays'
-  `STAGE_EVENT` reads `timer_C`/`step_D`), since a cast of a `uint32` field folds back to the field.
+  `STAGE_EVENT` reads `timer`/`step`), since a cast of a `uint32` field folds back to the field.
 - `func_800323FC`: the chained `ent = wp->ent_FC = &wp->tbl_F8[...]`; `func_80032538` is
   `func_80032488` without `Model_parts_mtx_set_y`.
 - `func_80031DCC`/`func_80031EF0`: `center2 -= 0x800` as its own statement, and the tests nested as

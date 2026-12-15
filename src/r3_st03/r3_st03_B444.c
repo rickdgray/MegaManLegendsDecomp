@@ -58,7 +58,7 @@ void func_8010B444(ST03_ACTOR *wp)
             if (Scene_work.reserved00[0] == 0)
             {
                 wp->routine_0 = wp->routine_1 = wp->routine_2 = wp->routine_3 = 0;
-                wp->timer_C                                                   = 0x5C;
+                wp->timer                                                     = 0x5C;
                 wp->work_1 = wp->work_2 = wp->work_3 = 0;
                 wp->value_4                          = 0;
             }

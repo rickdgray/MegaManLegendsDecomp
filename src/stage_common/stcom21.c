@@ -35,25 +35,25 @@ void stcom21_func_00C0(STCOM21_WORK *wp)
     wp->speed_4C   = 0;
     wp->routine_1  = 0;
     wp->routine_2  = 0;
-    wp->value_C    = 0;
-    wp->value_F    = 0x28;
+    wp->work_0     = 0;
+    wp->work_3     = 0x28;
     wp->routine_0++;
     if (STCOM_STAGE_ROOM == 0x105)
     {
-        flag = wp->value_D * 4 + 0x681;
+        flag = wp->work_1 * 4 + 0x681;
         if (Sce_flag_test(flag))
         {
             func_80031A4C(wp);
         }
         else if (Sce_flag_test(flag + 1))
         {
-            wp->value_C |= 2;
+            wp->work_0 |= 2;
             wp->type += 4;
             Model_work_init(wp, &wp->type);
         }
         else if (Sce_flag_test(flag + 2))
         {
-            wp->value_C |= 1;
+            wp->work_0 |= 1;
         }
     }
 }
@@ -77,7 +77,7 @@ void stcom21_func_021C(STCOM21_WORK *wp)
     {
         wp->routine_1 = 3;
         wp->routine_2 = 0x1E;
-        wp->value_C |= 8;
+        wp->work_0 |= 8;
         wp->routine_0++;
     }
 }
@@ -96,11 +96,11 @@ void stcom21_func_0310(STCOM21_WORK *wp)
     {
         case 0:
             Player_work.routine_1 = 0x10;
-            Player_work.value_0a  = 0;
+            Player_work.routine_2 = 0;
             wp->routine_2++;
             break;
         case 1:
-            MojiTaskExec(0, D_8008CACC[wp->value_B], -1);
+            MojiTaskExec(0, D_8008CACC[wp->routine_3], -1);
             wp->routine_2++;
             break;
         case 2:
@@ -114,7 +114,7 @@ void stcom21_func_0310(STCOM21_WORK *wp)
             {
                 Player_work.target_184 = NULL;
                 Player_work.routine_1  = 0;
-                Player_work.value_0a   = 0;
+                Player_work.routine_2  = 0;
                 wp->routine_0          = 1;
                 wp->routine_1          = 0;
                 wp->routine_2          = 0;
@@ -140,11 +140,11 @@ void stcom21_func_0460(STCOM21_WORK *wp)
     {
         case 0:
             pl->routine_1 = 0x10;
-            pl->value_0a  = 0;
+            pl->routine_2 = 0;
             wp->routine_2++;
             break;
         case 1:
-            MojiTaskExec(0, D_8008CACC[wp->value_B], -1);
+            MojiTaskExec(0, D_8008CACC[wp->routine_3], -1);
             wp->routine_2++;
             break;
         case 2:
@@ -169,38 +169,38 @@ void stcom21_func_0460(STCOM21_WORK *wp)
             else
             {
                 Money_add(-10, 0, 0);
-                wp->value_E = 0x10;
+                wp->work_2 = 0x10;
                 wp->routine_2++;
             }
             break;
         case 4:
             pl->routine_1 = 0x11;
-            pl->value_0a  = 0;
+            pl->routine_2 = 0;
             wp->routine_2++;
             break;
         case 5:
             if (STCOM21_PL_A7(pl) < 0)
             {
-                wp->value_E = 0x10;
+                wp->work_2 = 0x10;
                 wp->routine_2++;
             }
             break;
         case 6:
-            if (wp->value_E != 0)
+            if (wp->work_2 != 0)
             {
-                wp->value_E--;
+                wp->work_2--;
             }
             else
             {
                 Sound_call2(0x13E, &wp->pos_38);
-                wp->value_E = 0x10;
+                wp->work_2 = 0x10;
                 wp->routine_2++;
             }
             break;
         case 7:
-            if (wp->value_E != 0)
+            if (wp->work_2 != 0)
             {
-                wp->value_E--;
+                wp->work_2--;
             }
             else
             {
@@ -212,12 +212,12 @@ void stcom21_func_0460(STCOM21_WORK *wp)
             if (!(Moji_flag & 0x8000000))
             {
                 pl->routine_1 = 0x14;
-                pl->value_0a  = 0;
+                pl->routine_2 = 0;
                 MojiTaskExec(0, D_8008CE04, -1);
                 Sound_call2(0x13F, &wp->pos_38);
                 func_80043340(pl->value_B0, 0);
-                wp->value_C |= 1;
-                stcom21_func_0E48(wp->value_D, 2);
+                wp->work_0 |= 1;
+                stcom21_func_0E48(wp->work_1, 2);
                 wp->routine_2++;
             }
             break;
@@ -232,7 +232,7 @@ void stcom21_func_0460(STCOM21_WORK *wp)
             {
                 MojiTaskExec(0, D_8008CE3C, -1);
                 pl->routine_1 = 0x13;
-                pl->value_0a  = 0;
+                pl->routine_2 = 0;
                 wp->routine_2++;
             }
             break;
@@ -252,7 +252,7 @@ void stcom21_func_0460(STCOM21_WORK *wp)
             if (func_8003A13C() == 0)
             {
                 pl->routine_1  = 0;
-                pl->value_0a   = 0;
+                pl->routine_2  = 0;
                 pl->target_184 = NULL;
                 wp->routine_0  = 1;
                 wp->routine_1  = 0;
@@ -283,43 +283,43 @@ void stcom21_func_0768(STCOM21_WORK *wp)
             if (func_8004324C(pl) == 0)
             {
                 pl->routine_1 = 0x10;
-                pl->value_0a  = 0;
+                pl->routine_2 = 0;
                 wp->routine_2++;
             }
             break;
         case 1:
-            if (wp->value_C & 2)
+            if (wp->work_0 & 2)
             {
                 wp->routine_2 = 0x1E;
             }
             else if (rand() & 1)
             {
-                stcom21_func_0E48(wp->value_D, 1);
+                stcom21_func_0E48(wp->work_1, 1);
                 wp->routine_2 = 0x14;
-                wp->value_C |= 2;
+                wp->work_0 |= 2;
             }
             else
             {
-                wp->value_E   = 0x10;
+                wp->work_2    = 0x10;
                 wp->routine_2 = 10;
             }
             break;
         case 10:
-            if (wp->value_E != 0)
+            if (wp->work_2 != 0)
             {
-                wp->value_E--;
+                wp->work_2--;
             }
             else
             {
                 Sound_call2(0x13E, &wp->pos_38);
-                wp->value_E = 0x10;
+                wp->work_2 = 0x10;
                 wp->routine_2++;
             }
             break;
         case 11:
-            if (wp->value_E != 0)
+            if (wp->work_2 != 0)
             {
-                wp->value_E--;
+                wp->work_2--;
             }
             else
             {
@@ -331,7 +331,7 @@ void stcom21_func_0768(STCOM21_WORK *wp)
             if (!(Moji_flag & 0x8000000))
             {
                 pl->routine_1 = 0x14;
-                pl->value_0a  = 0;
+                pl->routine_2 = 0;
                 MojiTaskExec(0, D_8008CE04, -1);
                 Sound_call2(0x13F, &wp->pos_38);
                 func_80043340(pl->value_B0, 0);
@@ -356,7 +356,7 @@ void stcom21_func_0768(STCOM21_WORK *wp)
             {
                 MojiTaskExec(0, D_8008CE3C, -1);
                 pl->routine_1 = 0x13;
-                pl->value_0a  = 0;
+                pl->routine_2 = 0;
                 wp->routine_2++;
             }
             break;
@@ -364,7 +364,7 @@ void stcom21_func_0768(STCOM21_WORK *wp)
             if (!(Moji_flag & 0x8000000) && STCOM21_PL_A7(pl) < 0)
             {
                 pl->routine_1 = 0x10;
-                pl->value_0a  = 0;
+                pl->routine_2 = 0;
                 wp->routine_2++;
             }
             break;
@@ -379,7 +379,7 @@ void stcom21_func_0768(STCOM21_WORK *wp)
             Model_work_init(wp, &wp->type);
             STCOM21_IDENTITY(&wp->matrix);
             RotMatrixY((wp->type & 3) << 10, &wp->matrix.m);
-            wp->value_B = 0;
+            wp->routine_3 = 0;
             wp->routine_2++;
             Sound_call2(0xA4, &wp->pos_38);
             break;
@@ -390,31 +390,31 @@ void stcom21_func_0768(STCOM21_WORK *wp)
                 effect->be_flag         = MOVE;
                 effect->id              = 0xB;
                 effect->type            = 3;
-                effect->timer_E         = 0x14;
-                effect->value_C         = 0;
-                effect->value_D         = 0;
-                effect->value_F         = 8;
+                effect->timer           = 0x14;
+                effect->work_0          = 0;
+                effect->work_1          = 0;
+                effect->work_3          = 8;
                 effect->sprite.pos_8[0] = wp->pos_38.x + stcom21_D_0028[wp->type & 3].x;
                 effect->sprite.pos_8[1] = wp->pos_38.y - 0xC8;
                 effect->sprite.pos_8[2] = wp->pos_38.z;
                 effect->routine_1       = 4;
-                wp->value_E             = 2;
+                wp->work_2              = 2;
                 wp->routine_2++;
             }
             break;
         case 22:
-            if (wp->value_E != 0)
+            if (wp->work_2 != 0)
             {
-                wp->value_E--;
+                wp->work_2--;
             }
-            else if (wp->value_B < 8)
+            else if (wp->routine_3 < 8)
             {
                 wp->routine_2--;
-                wp->value_B++;
+                wp->routine_3++;
             }
             else
             {
-                wp->value_B = 0;
+                wp->routine_3 = 0;
                 wp->routine_2++;
             }
             break;
@@ -439,13 +439,13 @@ void stcom21_func_0768(STCOM21_WORK *wp)
                 effect->sprite.position.y = wp->pos_38.y - 0x64;
                 wp->u_44.effect           = effect;
                 wp->be_flag &= ~TRANS;
-                if (!(wp->value_C & 8))
+                if (!(wp->work_0 & 8))
                 {
                     stcom21_func_0D9C();
                 }
                 func_8001E3F0(1);
-                wp->value_C |= 4;
-                stcom21_func_0E48(wp->value_D, 0);
+                wp->work_0 |= 4;
+                stcom21_func_0E48(wp->work_1, 0);
                 wp->routine_2++;
             }
             break;
@@ -459,10 +459,10 @@ void stcom21_func_0768(STCOM21_WORK *wp)
         case 40:
             if (func_8003A13C() == 0)
             {
-                if (!(wp->value_C & 8))
+                if (!(wp->work_0 & 8))
                 {
                     pl->routine_1  = 0x10;
-                    pl->value_0a   = 2;
+                    pl->routine_2  = 2;
                     pl->target_184 = NULL;
                     pl->flags_bd &= ~0x40;
                 }
@@ -473,7 +473,7 @@ void stcom21_func_0768(STCOM21_WORK *wp)
             wp->routine_0 = 1;
             wp->routine_1 = 0;
             wp->routine_2 = 0;
-            if (wp->value_C & 4)
+            if (wp->work_0 & 4)
             {
                 func_80031A4C(wp);
             }
@@ -487,7 +487,7 @@ void stcom21_func_0768(STCOM21_WORK *wp)
         wp->routine_0 = 1;
         wp->routine_1 = 0;
         wp->routine_2 = 0;
-        if (wp->value_C & 4)
+        if (wp->work_0 & 4)
         {
             func_80031A4C(wp);
         }
@@ -507,12 +507,12 @@ sint32 stcom21_func_0D34(STCOM21_WORK *wp)
 
     if (Player_work.target_184 == wp)
     {
-        if (wp->value_C & 2)
+        if (wp->work_0 & 2)
         {
             wp->routine_1 = 0;
             message       = 0xCB;
         }
-        else if (wp->value_C & 1)
+        else if (wp->work_0 & 1)
         {
             wp->routine_1 = 1;
             message       = 0xCA;
@@ -522,7 +522,7 @@ sint32 stcom21_func_0D34(STCOM21_WORK *wp)
             wp->routine_1 = 2;
             message       = 0xCC;
         }
-        wp->value_B = message;
+        wp->routine_3 = message;
         return 1;
     }
     return 0;
@@ -579,7 +579,7 @@ void stcom21_func_0EC4(STCOM21_WORK *wp)
     }
     Model_work_init(wp, &wp->type);
     STCOM21_IDENTITY(&wp->matrix);
-    RotMatrixY(wp->value_F << 6, &wp->matrix.m);
+    RotMatrixY(wp->work_3 << 6, &wp->matrix.m);
     wp->color_40   = 0x808080;
     wp->model_10   = stcom21_D_005C;
     wp->y_48.value = 0;
@@ -674,22 +674,22 @@ void stcom21_func_11A0(STCOM21_WORK *wp)
             {
                 func_8005C150(0, 2, 0, 0);
             }
-            else if (wp->value_D == 0)
+            else if (wp->work_1 == 0)
             {
-                func_80063BC8(&wp->pos_38, 2, 0, wp->value_E);
+                func_80063BC8(&wp->pos_38, 2, 0, wp->work_2);
             }
-            else if (wp->value_D != 1)
+            else if (wp->work_1 != 1)
             {
-                if (wp->value_D & 0x80)
+                if (wp->work_1 & 0x80)
                 {
-                    zenny = (((wp->value_D & 0x7F) << 8) | (uint8)wp->value_E) * 10;
+                    zenny = (((wp->work_1 & 0x7F) << 8) | (uint8)wp->work_2) * 10;
                     func_8005C150(0, 1, zenny / 10, 0);
-                    Sce_flag_on(wp->value_C + 0x400);
+                    Sce_flag_on(wp->work_0 + 0x400);
                 }
-                else if (wp->value_E != -1)
+                else if (wp->work_2 != -1)
                 {
-                    func_8005C150(0, 0, (uint8)wp->value_E, 0);
-                    Sce_flag_on(wp->value_C + 0x400);
+                    func_8005C150(0, 0, (uint8)wp->work_2, 0);
+                    Sce_flag_on(wp->work_0 + 0x400);
                 }
                 else
                 {
@@ -717,23 +717,23 @@ void stcom21_func_1380(STCOM21_WORK *wp)
     switch (wp->routine_2)
     {
         case 0:
-            if (wp->value_D != 1)
+            if (wp->work_1 != 1)
             {
                 Sound_call2(0x13C, &wp->pos_38);
             }
-            wp->value_F = (wp->value_B + 0x10) & 0x3F;
+            wp->work_3 = (wp->routine_3 + 0x10) & 0x3F;
             wp->routine_2++;
             // fall through
         case 1:
             wp->routine_2++;
             // fall through
         case 2:
-            if (wp->value_F != wp->value_B)
+            if (wp->work_3 != wp->routine_3)
             {
                 STCOM21_IDENTITY(&wp->matrix);
-                RotMatrixZ((sint16)stcom21_D_0068[wp->value_B & 7] >> 2, &wp->matrix.m);
-                RotMatrixY(wp->value_B << 6, &wp->matrix.m);
-                wp->value_B = (wp->value_B + 1) & 0x3F;
+                RotMatrixZ((sint16)stcom21_D_0068[wp->routine_3 & 7] >> 2, &wp->matrix.m);
+                RotMatrixY(wp->routine_3 << 6, &wp->matrix.m);
+                wp->routine_3 = (wp->routine_3 + 1) & 0x3F;
             }
             else if (wp->routine_2 == 2)
             {
@@ -741,9 +741,9 @@ void stcom21_func_1380(STCOM21_WORK *wp)
             }
             break;
         case 3:
-            if (wp->value_D == 1 && wp->value_E != -1)
+            if (wp->work_1 == 1 && wp->work_2 != -1)
             {
-                func_80063BC8(&wp->pos_38, 2, 0, wp->value_E);
+                func_80063BC8(&wp->pos_38, 2, 0, wp->work_2);
             }
             wp->routine_2++;
             break;
@@ -772,13 +772,13 @@ void stcom21_func_1524(STCOM21_WORK *wp)
         lid->pos_38     = wp->pos_38;
         lid->pos_38.y   = wp->pos_38.y - 0x50;
         lid->routine_1  = 0;
-        lid->value_B    = 0;
+        lid->routine_3  = 0;
         lid->u_44.chest = wp;
         Model_work_init(lid, &lid->type);
         wp->type = 1;
         Model_work_init(wp, &wp->type);
         STCOM21_IDENTITY(&wp->matrix);
-        RotMatrixY(wp->value_F << 6, &wp->matrix.m);
+        RotMatrixY(wp->work_3 << 6, &wp->matrix.m);
         wp->routine_1 = 0;
     }
 }
@@ -786,8 +786,8 @@ void stcom21_func_1524(STCOM21_WORK *wp)
 void stcom21_func_15FC(STCOM21_WORK *wp)
 {
     STCOM21_IDENTITY(&wp->matrix);
-    RotMatrixZ((sint16)stcom21_D_0068[wp->value_B & 7] >> 2, &wp->matrix.m);
-    RotMatrixY(wp->value_B << 6, &wp->matrix.m);
+    RotMatrixZ((sint16)stcom21_D_0068[wp->routine_3 & 7] >> 2, &wp->matrix.m);
+    RotMatrixY(wp->routine_3 << 6, &wp->matrix.m);
 }
 
 // The lid: rises, then falls back onto its chest.
@@ -805,7 +805,7 @@ void stcom21_func_1688(STCOM21_WORK *wp)
             wp->y_48.value = wp->pos_38.y << 16;
             // fall through
         case 1:
-            if (chest->value_D == 1 && chest->value_E == 0x10)
+            if (chest->work_1 == 1 && chest->work_2 == 0x10)
             {
                 stcom21_func_1908(chest);
             }
@@ -826,16 +826,16 @@ void stcom21_func_1688(STCOM21_WORK *wp)
                 Model_work_init(chest, &chest->type);
                 STCOM21_IDENTITY(&chest->matrix);
                 RotMatrixX(0, &chest->matrix.m);
-                RotMatrixY(chest->value_B << 6, &chest->matrix.m);
+                RotMatrixY(chest->routine_3 << 6, &chest->matrix.m);
                 RotMatrixZ(0, &chest->matrix.m);
                 func_80031A4C(wp);
             }
             else
             {
                 STCOM21_IDENTITY(&wp->matrix);
-                RotMatrixZ((sint16)stcom21_D_0068[chest->value_B & 7], &wp->matrix.m);
-                RotMatrixY(wp->value_F << 6, &wp->matrix.m);
-                chest->value_B++;
+                RotMatrixZ((sint16)stcom21_D_0068[chest->routine_3 & 7], &wp->matrix.m);
+                RotMatrixY(wp->work_3 << 6, &wp->matrix.m);
+                chest->routine_3++;
             }
             break;
     }
@@ -847,11 +847,11 @@ uint8 stcom21_func_1880(STCOM21_WORK *wp)
     sint32 flag;
 
     flag = wp->u_44.flag;
-    if (wp->value_D == 1 && wp->value_E == 0x10)
+    if (wp->work_1 == 1 && wp->work_2 == 0x10)
     {
         return 0;
     }
-    if ((flag == 0 || Sce_flag_test(flag)) && !Sce_flag_test(wp->value_C + 0x400) && wp->value_E != -1)
+    if ((flag == 0 || Sce_flag_test(flag)) && !Sce_flag_test(wp->work_0 + 0x400) && wp->work_2 != -1)
     {
         return 1;
     }
@@ -904,7 +904,7 @@ void stcom21_func_1A90(STCOM21_WORK *wp)
     wp->pos_38.pad = 0;
     Model_work_init(wp, &wp->type);
     STCOM21_IDENTITY(&wp->matrix);
-    RotMatrixY(wp->value_F << 10, &wp->matrix.m);
+    RotMatrixY(wp->work_3 << 10, &wp->matrix.m);
     wp->color_40   = 0x808080;
     wp->model_10   = stcom21_D_0088;
     wp->y_48.value = 0;
@@ -947,22 +947,22 @@ void stcom21_func_1B74(STCOM21_WORK *wp)
             {
                 func_8005C150(1, 2, 0, 0);
             }
-            else if (wp->value_D == 0)
+            else if (wp->work_1 == 0)
             {
-                func_80063BC8(&wp->pos_38, 2, 0, wp->value_E);
+                func_80063BC8(&wp->pos_38, 2, 0, wp->work_2);
             }
-            else if (wp->value_D != 1)
+            else if (wp->work_1 != 1)
             {
-                if (wp->value_D & 0x80)
+                if (wp->work_1 & 0x80)
                 {
-                    zenny = (((wp->value_D & 0x7F) << 8) | (uint8)wp->value_E) * 10;
+                    zenny = (((wp->work_1 & 0x7F) << 8) | (uint8)wp->work_2) * 10;
                     func_8005C150(1, 1, zenny / 10, 0);
-                    Sce_flag_on(wp->value_C + 0x400);
+                    Sce_flag_on(wp->work_0 + 0x400);
                 }
-                else if (wp->value_E != -1)
+                else if (wp->work_2 != -1)
                 {
-                    func_8005C150(1, 0, (uint8)wp->value_E, 0);
-                    Sce_flag_on(wp->value_C + 0x400);
+                    func_8005C150(1, 0, (uint8)wp->work_2, 0);
+                    Sce_flag_on(wp->work_0 + 0x400);
                 }
                 else
                 {
@@ -1004,7 +1004,7 @@ void stcom21_func_1D60(STCOM21_WORK *wp)
 // Whether the box still has something to give.
 uint8 stcom21_func_1DDC(STCOM21_WORK *wp)
 {
-    if ((wp->u_44.flag == 0 || Sce_flag_test(wp->u_44.flag)) && !Sce_flag_test(wp->value_C + 0x400) && wp->value_E != -1)
+    if ((wp->u_44.flag == 0 || Sce_flag_test(wp->u_44.flag)) && !Sce_flag_test(wp->work_0 + 0x400) && wp->work_2 != -1)
     {
         return 1;
     }

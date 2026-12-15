@@ -170,12 +170,12 @@ void func_8010F35C(ST06_CRAB *wp)
     }
     wp->data_78      = D_80125240;
     wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E;
-    if (wp->u_C.b.byte_C & 2)
+    if (wp->u_C.b.work_0 & 2)
     {
         wp->routine_0 = 4;
         wp->routine_1 = 0;
     }
-    else if (wp->u_C.b.byte_C & 0x10)
+    else if (wp->u_C.b.work_0 & 0x10)
     {
         wp->routine_0 = 3;
         wp->routine_1 = 0;
@@ -228,7 +228,7 @@ void func_8010F53C(ST06_CRAB *wp)
             {
                 func_80052528(wp);
                 func_80047148(wp, &wp->joint_180[0]);
-                wp->u_C.b.byte_C |= 1;
+                wp->u_C.b.work_0 |= 1;
                 wp->routine_2++;
             }
             break;
@@ -242,7 +242,7 @@ void func_8010F618(ST06_CRAB *wp)
     ST06_CRAB_CTL *ctl;
 
     ctl = &wp->ctl;
-    switch (wp->u_C.b.byte_D)
+    switch (wp->u_C.b.work_1)
     {
         case 0:
             wp->anim_AC = 1;

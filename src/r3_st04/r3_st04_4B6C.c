@@ -94,7 +94,7 @@ void func_80104E28(ST04_ACTOR *wp)
         case 0:
             wp->routine_2++;
             wp->velocity.v.x = 0x1C0;
-            func_80063BC8(&wp->position, 2, 0, wp->timer_C);
+            func_80063BC8(&wp->position, 2, 0, wp->timer);
             // fall through
         case 1:
             wp->rotation.y = (wp->rotation.y + Muku(&wp->position, &ctl->target_C, wp->rotation.y, 0x20)) & 0xFFF;

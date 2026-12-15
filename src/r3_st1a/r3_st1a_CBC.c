@@ -289,8 +289,8 @@ void func_801014A4(ST1A_ROOM *wp)
                 fx->be_flag = MOVE;
                 fx->id      = 0x1C;
                 fx->type    = 1;
-                fx->value_C = 0;
-                fx->value_D = i;
+                fx->work_0  = 0;
+                fx->work_1  = i;
             }
         }
         wp->child[3]->be_flag &= ~TRANS;
@@ -486,8 +486,8 @@ void func_80101954(ST1A_ROOM *wp)
                 ep->be_flag = MOVE;
                 ep->id      = 0x1C;
                 ep->type    = 3;
-                ep->value_C = obj->work_id;
-                ep->value_D = 0;
+                ep->work_0  = obj->work_id;
+                ep->work_1  = 0;
             }
             ep = func_80031618();
             if (ep != NULL)
@@ -495,9 +495,9 @@ void func_80101954(ST1A_ROOM *wp)
                 ep->be_flag = MOVE;
                 ep->id      = 0x1C;
                 ep->type    = 4;
-                ep->value_C = obj->work_id;
-                ep->value_D = i;
-                ep->timer_E = 0;
+                ep->work_0  = obj->work_id;
+                ep->work_1  = i;
+                ep->timer   = 0;
             }
             ep = func_80031618();
             if (ep != NULL)
@@ -505,9 +505,9 @@ void func_80101954(ST1A_ROOM *wp)
                 ep->be_flag = MOVE;
                 ep->id      = 0x1C;
                 ep->type    = 4;
-                ep->value_C = obj->work_id;
-                ep->value_D = i;
-                ep->timer_E = 1;
+                ep->work_0  = obj->work_id;
+                ep->work_1  = i;
+                ep->timer   = 1;
             }
         }
     }
@@ -539,8 +539,8 @@ void func_80101AC0(STAGE_ROOM *wp)
             ep->be_flag = MOVE;
             ep->id      = 0x1C;
             ep->type    = 2;
-            ep->value_C = child->work_id;
-            ep->value_D = 0;
+            ep->work_0  = child->work_id;
+            ep->work_1  = 0;
         }
     }
     func_801022DC(wp, 0);
@@ -570,8 +570,8 @@ void func_80101B78(STAGE_ROOM *wp)
             ep->be_flag = MOVE;
             ep->id      = 0x1C;
             ep->type    = 2;
-            ep->value_C = child->work_id;
-            ep->value_D = 1;
+            ep->work_0  = child->work_id;
+            ep->work_1  = 1;
         }
     }
     func_801022DC(wp, 0);
@@ -696,8 +696,8 @@ void func_80101E54(ST1A_ROOM *wp)
                 ep->be_flag = MOVE;
                 ep->id      = 0x1C;
                 ep->type    = 3;
-                ep->value_C = obj->work_id;
-                ep->value_D = 0;
+                ep->work_0  = obj->work_id;
+                ep->work_1  = 0;
             }
             ep = func_80031618();
             if (ep != NULL)
@@ -705,9 +705,9 @@ void func_80101E54(ST1A_ROOM *wp)
                 ep->be_flag = MOVE;
                 ep->id      = 0x1C;
                 ep->type    = 4;
-                ep->value_C = obj->work_id;
-                ep->value_D = i;
-                ep->timer_E = 0;
+                ep->work_0  = obj->work_id;
+                ep->work_1  = i;
+                ep->timer   = 0;
             }
             ep = func_80031618();
             if (ep != NULL)
@@ -715,9 +715,9 @@ void func_80101E54(ST1A_ROOM *wp)
                 ep->be_flag = MOVE;
                 ep->id      = 0x1C;
                 ep->type    = 4;
-                ep->value_C = obj->work_id;
-                ep->value_D = i;
-                ep->timer_E = 1;
+                ep->work_0  = obj->work_id;
+                ep->work_1  = i;
+                ep->timer   = 1;
             }
         }
         child                     = wp->child[1];

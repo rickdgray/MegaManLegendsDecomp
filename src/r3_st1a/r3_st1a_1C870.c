@@ -338,8 +338,8 @@ void func_8011CE4C(ST1A_OBJ *wp)
             {
                 fx->be_flag = MOVE | MODEL;
                 fx->id      = 0x1D;
-                fx->timer_E = 1;
-                fx->value_D = 0;
+                fx->timer   = 1;
+                fx->work_1  = 0;
                 fx->type    = 0x22;
                 if (STAGE_FRAME & 1)
                 {
@@ -735,7 +735,7 @@ void func_8011DCD8(ST1A_OBJ *wp)
             if (wp->value_A4 == 9)
             {
                 Sound_call2(0x1FD, &wp->position);
-                aim->sight_D8->fire_C = 1;
+                aim->sight_D8->fire = 1;
             }
             if (wp->value_A7 < 0)
             {
@@ -787,9 +787,9 @@ void func_8011DE9C(ST1A_OBJ *wp)
             {
                 aim->fx_D0->be_flag           = MOVE | MODEL;
                 aim->fx_D0->id                = 0x1D;
-                aim->fx_D0->value_D           = 0x80;
-                aim->fx_D0->timer_E           = 1;
-                aim->fx_D0->value_F           = 1;
+                aim->fx_D0->work_1            = 0x80;
+                aim->fx_D0->timer             = 1;
+                aim->fx_D0->work_3            = 1;
                 aim->fx_D0->type              = 3;
                 aim->fx_D0->sprite.position.x = (wp->part_180[11].x + wp->part_180[15].x) >> 1;
                 aim->fx_D0->sprite.position.y = (wp->part_180[11].y + wp->part_180[15].y) >> 1;
@@ -813,8 +813,8 @@ void func_8011DE9C(ST1A_OBJ *wp)
                 {
                     fx->be_flag           = MOVE | MODEL;
                     fx->id                = 0x1D;
-                    fx->value_D           = 3;
-                    fx->timer_E           = 1;
+                    fx->work_1            = 3;
+                    fx->timer             = 1;
                     fx->type              = 0x22;
                     fx->sprite.position.x = wp->position.x + ((D_800BBCF8[i] << 16) >> 20);
                     fx->sprite.position.y = -0x1F - (rand() & 0x3F);
@@ -830,7 +830,7 @@ void func_8011DE9C(ST1A_OBJ *wp)
                     fx->be_flag           = MOVE | MODEL;
                     fx->id                = 0x80;
                     fx->type              = 6;
-                    fx->value_F           = 3;
+                    fx->work_3            = 3;
                     fx->sprite.position   = wp->position;
                     fx->sprite.position.y = -1;
                 }
@@ -862,7 +862,7 @@ void func_8011DE9C(ST1A_OBJ *wp)
                         fx->be_flag           = MOVE | MODEL;
                         fx->id                = 0x80;
                         fx->type              = 6;
-                        fx->value_F           = 3;
+                        fx->work_3            = 3;
                         fx->sprite.position   = wp->position;
                         fx->sprite.position.y = -1;
                     }
@@ -870,10 +870,10 @@ void func_8011DE9C(ST1A_OBJ *wp)
                 aim->fx_D0->sprite.position.x = (wp->part_180[11].x + wp->part_180[15].x) >> 1;
                 aim->fx_D0->sprite.position.y = ((wp->part_180[11].y + wp->part_180[15].y) >> 1) - 0x64;
                 aim->fx_D0->sprite.position.z = (wp->part_180[11].z + wp->part_180[15].z) >> 1;
-                aim->fx_D0->value_F += 0xA;
-                if ((uint8)aim->fx_D0->value_F >= 0xDC)
+                aim->fx_D0->work_3 += 0xA;
+                if ((uint8)aim->fx_D0->work_3 >= 0xDC)
                 {
-                    aim->fx_D0->value_F = 0xDC;
+                    aim->fx_D0->work_3 = 0xDC;
                 }
                 if (STAGE_FRAME & 1)
                 {
@@ -918,7 +918,7 @@ void func_8011DE9C(ST1A_OBJ *wp)
                 aim->fx_D0->sprite.position.x = (wp->part_180[11].x + wp->part_180[15].x) >> 1;
                 aim->fx_D0->sprite.position.y = ((wp->part_180[11].y + wp->part_180[15].y) >> 1) - 0x64;
                 aim->fx_D0->sprite.position.z = (wp->part_180[11].z + wp->part_180[15].z) >> 1;
-                aim->fx_D0->value_D -= 0x10;
+                aim->fx_D0->work_1 -= 0x10;
             }
             else if (wp->value_A4 == 8)
             {

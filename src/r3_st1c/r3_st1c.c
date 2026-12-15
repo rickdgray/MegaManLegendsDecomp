@@ -81,8 +81,8 @@ void func_801002B0(STAGE_ROOM_WORK *wp)
                 op = (ST1C_OBJ50 *)func_80031734();
                 if (op != NULL)
                 {
-                    op->id      = 0x22;
-                    op->index_C = i;
+                    op->id    = 0x22;
+                    op->index = i;
                     op->be_flag |= MOVE;
                 }
             }

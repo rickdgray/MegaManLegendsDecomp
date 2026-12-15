@@ -68,13 +68,15 @@ typedef struct
     uint8 reserved04[2];
     uint8 flags; // 06
     uint8 reserved07;
-    uint8 routine_0; // 08
-    uint8 routine_1; // 09
-    uint8 mode_a;    // 0A
-    uint8 timer_b;   // 0B
-    sint8 index_c;   // 0C
-    sint8 bit_d;     // 0D
-    uint8 reserved0e[6];
+    uint8 routine_0;             // 08
+    uint8 routine_1;             // 09
+    uint8 routine_2;             // 0A: also a mode
+    uint8 routine_3;             // 0B: also a timer
+    sint8 index;                 // 0x0C (Capcom: work_0)
+    sint8 bit;                   // 0x0D (Capcom: work_1)
+    uint8 work_2;                // 0E
+    uint8 work_3;                // 0F
+    uint8 reserved10[4];         // 10
     STCOM_SVECTOR pos;           // 14
     STAGE_FIXED_VECTOR fpos;     // 1C
     STCOM_SVECTOR old_pos;       // 2C

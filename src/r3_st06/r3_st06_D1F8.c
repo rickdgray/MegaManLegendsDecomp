@@ -186,7 +186,7 @@ void func_8010D2E8(ST06_ACTOR *wp)
             wp->id                    = 0x14;
             wp->value_4               = 2;
             wp->type                  = 0x80;
-            *(uint32 *)&wp->timer_C   = 0;
+            *(uint32 *)&wp->timer     = 0;
             *(uint32 *)&wp->routine_0 = 0;
             break;
     }
@@ -442,7 +442,7 @@ void func_8010DE88(ST06_ACTOR *wp)
     wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
     if (turn == 0 && func_8003A13C() == 0)
     {
-        func_80063BC8(&wp->position, 3, 0, wp->timer_C);
+        func_80063BC8(&wp->position, 3, 0, wp->timer);
         func_800322A8(wp, 8, 0);
         wp->routine_1 = 1;
         wp->routine_0++;

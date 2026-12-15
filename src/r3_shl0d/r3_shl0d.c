@@ -12,15 +12,15 @@ void func_800D8840(SHL0D_WORK *wp)
     uint8 level;
     uint8 i;
 
-    func_800354E0(wp->bit_d);
+    func_800354E0(wp->bit);
     wp->routine_0 = 1;
     wp->routine_1 = 0;
-    wp->mode_a    = 0;
-    wp->timer_b   = 0;
-    wp->index_c   = 0;
-    wp->bit_d     = 0;
-    wp->value_e   = 0;
-    wp->value_f   = 0;
+    wp->routine_2 = 0;
+    wp->routine_3 = 0;
+    wp->index     = 0;
+    wp->bit       = 0;
+    wp->work_2    = 0;
+    wp->work_3    = 0;
     wp->be_flag |= TRANS | MODEL;
     wp->flags |= 0x20;
     level             = Player_work.value_55e;

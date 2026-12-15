@@ -273,8 +273,8 @@ typedef struct
     uint8 routine_2; // 0A
     uint8 routine_3; // 0B
     sint8 work_0;    // 0C
-    sint8 timer_D;   // 0D (Capcom: work_1)
-    sint8 frame_E;   // 0E (Capcom: work_2)
+    sint8 timer;     // 0x0D (Capcom: work_1)
+    sint8 frame;     // 0x0E (Capcom: work_2)
     sint8 type_F;    // 0F (Capcom: work_3)
     sint32 value_10; // 10
     uint32 mode_14;  // 14
@@ -308,14 +308,16 @@ typedef struct
 {
     uint8 be_flag;         // 00
     uint8 work_id;         // 01
-    uint8 reserved02[6];   // 02
+    uint8 id;              // 02
+    uint8 type;            // 03
+    uint8 reserved04[4];   // 04
     uint8 routine_0;       // 08
     uint8 routine_1;       // 09
     uint8 routine_2;       // 0A
     uint8 routine_3;       // 0B
     sint8 work_0;          // 0C
-    sint8 timer_D;         // 0D (Capcom: work_1)
-    sint8 frame_E;         // 0E (Capcom: work_2)
+    sint8 timer;           // 0x0D (Capcom: work_1)
+    sint8 frame;           // 0x0E (Capcom: work_2)
     sint8 type_F;          // 0F (Capcom: work_3)
     uint8 reserved10[0xC]; // 10
     sint16 x_1C;           // 1C
@@ -713,8 +715,8 @@ struct ST19_SPARK
     uint8 routine_2;        // 0A
     uint8 routine_3;        // 0B: emitter: frames to the next spark
     sint8 work_0;           // 0C
-    sint8 timer_D;          // 0D (Capcom: work_1)
-    sint8 width_E;          // 0E: emitter: the sparks' width (Capcom: work_2)
+    sint8 timer;            // 0x0D (Capcom: work_1)
+    sint8 width;            // 0x0E: emitter: the sparks' width (Capcom: work_2)
     sint8 type_F;           // 0F: growth per frame (Capcom: work_3)
     uint8 reserved10[4];    // 10
     uint32 mode_14;         // 14
@@ -803,10 +805,16 @@ typedef struct
     uint8 id;                          // 02
     uint8 type;                        // 03
     uint8 handler_4;                   // 04
-    uint8 reserved05[7];               // 05
-    sint8 value_C;                     // 0C
-    uint8 value_D;                     // 0D
-    uint8 reserved0E[6];               // 0E
+    uint8 reserved05[3];               // 05
+    uint8 routine_0;                   // 08
+    uint8 routine_1;                   // 09
+    uint8 routine_2;                   // 0A
+    uint8 routine_3;                   // 0B
+    sint8 work_0;                      // 0C
+    uint8 work_1;                      // 0D
+    uint8 work_2;                      // 0E
+    uint8 work_3;                      // 0F
+    uint8 reserved10[4];               // 10
     STCOM_SVECTOR position;            // 14
     STCOM_FIXED_VECTOR position_fixed; // 1C
     uint8 reserved2C[0x38];            // 2C
@@ -849,12 +857,13 @@ typedef struct
     uint8 be_flag;          // 00
     uint8 work_id;          // 01
     uint8 id;               // 02
-    uint8 reserved03[5];    // 03
+    uint8 type;             // 03
+    uint8 reserved04[4];    // 04
     uint8 routine_0;        // 08
     uint8 routine_1;        // 09
     uint8 routine_2;        // 0A
     uint8 routine_3;        // 0B
-    sint8 index_C;          // 0C (Capcom: work_0)
+    sint8 index;            // 0x0C (Capcom: work_0)
     uint8 work_1;           // 0D
     uint8 work_2;           // 0E
     uint8 work_3;           // 0F
@@ -1489,12 +1498,14 @@ typedef struct
 {
     sint8 be_flag;                     // 00
     uint8 work_id;                     // 01
-    uint8 reserved02[6];               // 02
+    uint8 id;                          // 02
+    uint8 type;                        // 03
+    uint8 reserved04[4];               // 04
     uint8 routine_0;                   // 08
     uint8 routine_1;                   // 09
     uint8 routine_2;                   // 0A
     uint8 routine_3;                   // 0B
-    sint8 owner_C;                     // 0C: the object it is mounted on (Capcom: work_0)
+    sint8 owner;                       // 0x0C: the object it is mounted on (Capcom: work_0)
     uint8 work_1;                      // 0D
     uint8 work_2;                      // 0E
     uint8 work_3;                      // 0F
@@ -1534,10 +1545,17 @@ typedef struct
     uint8 be_flag;                     // 00
     uint8 work_id;                     // 01
     uint8 id;                          // 02
-    uint8 reserved03;                  // 03
+    uint8 type;                        // 03
     uint8 handler_4;                   // 04
-    uint8 reserved05[0xA];             // 05
-    uint8 value_F;                     // 0F
+    uint8 reserved05[3];               // 05
+    uint8 routine_0;                   // 08
+    uint8 routine_1;                   // 09
+    uint8 routine_2;                   // 0A
+    uint8 routine_3;                   // 0B
+    uint8 work_0;                      // 0C
+    uint8 work_1;                      // 0D
+    uint8 work_2;                      // 0E
+    uint8 work_3;                      // 0F
     uint8 reserved10[4];               // 10
     STCOM_SVECTOR position;            // 14
     STCOM_FIXED_VECTOR position_fixed; // 1C

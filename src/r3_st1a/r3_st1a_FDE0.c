@@ -652,7 +652,7 @@ void func_80110F54(ST1A_VIEW_K *wp)
                 fx->be_flag           = MOVE | MODEL;
                 fx->id                = 0x80;
                 fx->type              = 0x40;
-                fx->value_D           = 3;
+                fx->work_1            = 3;
                 fx->sprite.position.x = wp->vec_180[0].x;
                 fx->sprite.position.y = wp->vec_180[0].y;
                 fx->sprite.position.z = wp->vec_180[0].z;
@@ -669,7 +669,7 @@ void func_80110F54(ST1A_VIEW_K *wp)
                 fx->be_flag           = MOVE | MODEL;
                 fx->id                = 0x80;
                 fx->type              = 0x40;
-                fx->value_D           = D_80131F44[wp->value_1DD].look_1;
+                fx->work_1            = D_80131F44[wp->value_1DD].look_1;
                 fx->sprite.position.x = wp->vec_180[joint].x;
                 fx->sprite.position.y = wp->vec_180[joint].y;
                 fx->sprite.position.z = wp->vec_180[joint].z;
@@ -1063,7 +1063,7 @@ void func_80111D88(ST1A_TALKER3 *wp)
         fx->be_flag           = MOVE | MODEL;
         fx->id                = 0x80;
         fx->type              = 0x41;
-        fx->value_D           = 3;
+        fx->work_1            = 3;
         fx->sprite.position.x = wp->position.x + D_80132130[wp->u_C.b.work_0].x;
         fx->sprite.position.y = wp->position.y + D_80132130[wp->u_C.b.work_0].y;
         fx->sprite.position.z = wp->position.z + D_80132130[wp->u_C.b.work_0].z;

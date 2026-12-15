@@ -23,7 +23,7 @@ void func_801076F8(ST11_SHL *wp)
     }
     else
     {
-        func_800354E0(wp->bit_d);
+        func_800354E0(wp->bit);
         rot.x = func_80039B80();
     }
     rot.y = wp->rot_y & 0xFFF;
@@ -91,8 +91,8 @@ void func_801076F8(ST11_SHL *wp)
     wp->color_b4           = 0x02808080;
     wp->id                 = 0x82;
     Model_work_init(wp, 0);
-    wp->id      = 0x2E;
-    wp->timer_b = func_80037634(&Player_work, 2);
+    wp->id        = 0x2E;
+    wp->routine_3 = func_80037634(&Player_work, 2);
     wp->routine_0++;
     func_80107DBC(wp, 0);
     func_80107C78(wp);
@@ -116,7 +116,7 @@ void func_80107B00(STAGE_SHOT *wp)
     }
     wp->old_fpos = wp->fpos;
     wp->old_pos  = wp->pos;
-    if (wp->timer_b-- != 0)
+    if (wp->routine_3-- != 0)
     {
         wp->fpos.w.x += wp->vel.x << 8;
         wp->fpos.w.y += wp->vel.y << 8;
@@ -157,7 +157,7 @@ void func_80107C78(STAGE_SHOT *wp)
     {
         func_8003430C(&p, 0x20, &wp->pos, 0x20, 0x200, 0xA000, wp->work_id, &wp->col_c4, 0x8000005, 0, 0x80);
     }
-    else if (wp->index_c)
+    else if (wp->index)
     {
         func_8003430C(&p, 0x20, &wp->pos, 0x20, 0x200, 0x6000, wp->work_id, &wp->col_c4, flags | 0x8000000, 0, 0x80);
     }

@@ -31,11 +31,15 @@ typedef struct
     uint8 type;                        // 03
     uint8 handler;                     // 04
     uint8 value_5;                     // 05
-    uint8 reserved06[6];               // 06
-    uint8 value_C;                     // 0C
-    uint8 value_D;                     // 0D
-    uint8 value_E;                     // 0E
-    uint8 value_F;                     // 0F
+    uint8 reserved06[2];               // 06
+    uint8 routine_0;                   // 08
+    uint8 routine_1;                   // 09
+    uint8 routine_2;                   // 0A
+    uint8 routine_3;                   // 0B
+    uint8 work_0;                      // 0C
+    uint8 work_1;                      // 0D
+    uint8 work_2;                      // 0E
+    uint8 work_3;                      // 0F
     uint8 reserved10[4];               // 10
     STCOM_SVECTOR position;            // 14
     STCOM_FIXED_VECTOR position_fixed; // 1C
@@ -52,11 +56,15 @@ typedef struct
     uint8 type;             // 03
     uint8 value_4;          // 04
     uint8 value_5;          // 05
-    uint8 reserved06[6];    // 06
-    uint8 value_C;          // 0C
-    uint8 value_D;          // 0D
-    uint8 value_E;          // 0E
-    uint8 value_F;          // 0F
+    uint8 reserved06[2];    // 06
+    uint8 routine_0;        // 08
+    uint8 routine_1;        // 09
+    uint8 routine_2;        // 0A
+    uint8 routine_3;        // 0B
+    uint8 work_0;           // 0C
+    uint8 work_1;           // 0D
+    uint8 work_2;           // 0E
+    uint8 work_3;           // 0F
     uint8 reserved10[0x28]; // 10
     STCOM_SVECTOR pos_38;   // 38
 } STCOM30_OBJ50;
@@ -66,10 +74,18 @@ typedef struct
 {
     uint8 be_flag;          // 00
     uint8 work_id;          // 01
-    uint8 reserved02[6];    // 02
+    uint8 id;               // 02
+    uint8 type;             // 03
+    uint8 reserved04[4];    // 04
     uint8 routine_0;        // 08
-    uint8 spawned_9;        // 09: the room's objects are out
-    uint8 reserved0A[0x22]; // 0A
+    uint8 routine_1;        // 09: also a spawned: the room's objects are out
+    uint8 routine_2;        // 0A
+    uint8 routine_3;        // 0B
+    uint8 work_0;           // 0C
+    uint8 work_1;           // 0D
+    uint8 work_2;           // 0E
+    uint8 work_3;           // 0F
+    uint8 reserved10[0x1C]; // 10
     sint32 flag_2C[3];      // 2C: scene flags, one per switch
     uint8 reserved38[0x18]; // 38
 } STCOM30_WORK;

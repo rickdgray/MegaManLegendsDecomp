@@ -1028,7 +1028,7 @@ void stcom01_func_21B0(STCOM01_WORK *wp)
     ctl->value_2  = wp->anim_AC;
     pl            = &Player_work;
     pl->routine_1 = 0x10;
-    pl->value_0a  = 0;
+    pl->routine_2 = 0;
     pl->be_flag &= ~TRANS;
     pos = wp->position;
     v.x = wp->position.x;
@@ -1091,7 +1091,7 @@ void stcom01_func_24A8(STCOM01_WORK *wp)
         if (func_8003A13C() == 0)
         {
             pl->routine_1 = 0;
-            pl->value_0a  = 0;
+            pl->routine_2 = 0;
             pl->be_flag |= TRANS;
             wp->anim_AC = wp->ctl.value_2;
             wp->ctl.flags |= 2;

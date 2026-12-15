@@ -169,21 +169,21 @@ void func_801050E8(ST0D_ORBITER *wp)
         wp->orbit.x_0      = wp->position.x;
         wp->orbit.y_2      = wp->position.y;
         wp->orbit.z_4      = wp->position.z;
-        wp->orbit.radius_C = wp->radius_D * 10;
-        if (wp->reverse_F == 0)
+        wp->orbit.radius_C = wp->radius * 10;
+        if (wp->reverse == 0)
         {
             wp->rotation.y    = 0x400;
-            wp->orbit.speed_6 = wp->speed_E;
+            wp->orbit.speed_6 = wp->speed;
         }
         else
         {
             wp->rotation.y    = 0xC00;
-            wp->orbit.speed_6 = -wp->speed_E;
+            wp->orbit.speed_6 = -wp->speed;
         }
         wp->position.x  = orbit->x_0 + ((orbit->radius_C * rsin(0x800)) >> 12);
         wp->position.z  = orbit->z_4 + ((orbit->radius_C * rcos(0x800)) >> 12);
         wp->position_AC = wp->position;
-        if (wp->value_C == 0)
+        if (wp->work_0 == 0)
         {
             Model_work_init(wp, NULL);
         }

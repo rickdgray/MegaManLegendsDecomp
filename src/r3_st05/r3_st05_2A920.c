@@ -97,12 +97,12 @@ void func_8012AB24(ST05_PRIZE *wp)
         case 2:
             if (func_8003A13C() == 0)
             {
-                wp->timer_C = 0x1E;
+                wp->timer = 0x1E;
                 wp->routine_1++;
             }
             break;
         case 3:
-            if (--wp->timer_C == 0)
+            if (--wp->timer == 0)
             {
                 wp->routine_1++;
             }
@@ -165,13 +165,13 @@ void func_8012AB24(ST05_PRIZE *wp)
             break;
         case 11:
             pl->value_448 = 0x34;
-            wp->timer_C   = 0x10;
+            wp->timer     = 0x10;
             wp->routine_1++;
             break;
         case 12:
-            if (wp->timer_C != 0)
+            if (wp->timer != 0)
             {
-                wp->timer_C--;
+                wp->timer--;
             }
             else
             {

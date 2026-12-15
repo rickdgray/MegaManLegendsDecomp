@@ -45,10 +45,13 @@ typedef struct
     uint8 reserved04[4];                    // 04
     uint8 routine_0;                        // 08
     uint8 routine_1;                        // 09
-    uint8 reserved0A[2];                    // 0A
-    sint8 course_C;                         // 0C: index into the course tables
-    sint8 start_D;                          // 0D: start record
-    uint8 reserved0E[6];                    // 0E
+    uint8 routine_2;                        // 0A
+    uint8 routine_3;                        // 0B
+    sint8 course;                           // 0x0C: index into the course tables (Capcom: work_0)
+    sint8 start;                            // 0x0D: start record (Capcom: work_1)
+    uint8 work_2;                           // 0E
+    uint8 work_3;                           // 0F
+    uint8 reserved10[4];                    // 10
     STCOM_SVECTOR position;                 // 14
     STCOM_FIXED_VECTOR position_fixed;      // 1C
     STCOM_SVECTOR position_prev;            // 2C
@@ -70,10 +73,10 @@ typedef struct
 
 typedef void (*STCOM25_FUNC)(STCOM25_WORK *wp);
 
-extern sint16 stcom25_D_0000[][4];     // by course_C: [0] the length of order_8
-extern STCOM25_NODE *stcom25_D_03B4[]; // by course_C: nodes
-extern STCOM25_NODE *stcom25_D_03E0[]; // by course_C: start records
-extern uint8 *stcom25_D_040C[];        // by course_C: node order
+extern sint16 stcom25_D_0000[][4];     // by course: [0] the length of order_8
+extern STCOM25_NODE *stcom25_D_03B4[]; // by course: nodes
+extern STCOM25_NODE *stcom25_D_03E0[]; // by course: start records
+extern uint8 *stcom25_D_040C[];        // by course: node order
 extern STCOM25_FUNC stcom25_D_0438[];  // routine_0 (stcom25_func_0000)
 extern STCOM25_FUNC stcom25_D_0448[];  // routine_1 (stcom25_func_02CC)
 

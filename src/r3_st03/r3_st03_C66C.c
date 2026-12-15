@@ -101,7 +101,7 @@ void func_8010C974(ST03_ACTOR *wp)
             wp->anim_AC      = 1;
             wp->velocity.v.x = 0x2C;
             wp->turn_64      = 0x20;
-            wp->ctl.target_C = func_80036294(wp->timer_C)->position;
+            wp->ctl.target_C = func_80036294(wp->timer)->position;
             // fall through
         case 1:
             wp->rotation.y = (wp->rotation.y + Muku(&wp->position, &wp->ctl.target_C, wp->rotation.y, wp->turn_64)) & 0xFFF;
@@ -452,7 +452,7 @@ void func_8010D404(ST03_ACTOR *wp)
             wp->turn_64 = 0x20;
             // fall through
         case 1:
-            ctl->target_C  = func_80036294(wp->timer_C)->position;
+            ctl->target_C  = func_80036294(wp->timer)->position;
             wp->rotation.y = (wp->rotation.y + Muku(&wp->position, &ctl->target_C, wp->rotation.y, wp->turn_64)) & 0xFFF;
             break;
     }
@@ -512,7 +512,7 @@ void func_8010D5EC(ST03_ACTOR *wp)
             wp->anim_AC      = 1;
             wp->velocity.v.x = 0x30;
             wp->turn_64      = 0x20;
-            wp->ctl.target_C = func_80036294(wp->timer_C)->position;
+            wp->ctl.target_C = func_80036294(wp->timer)->position;
             // fall through
         case 1:
             wp->rotation.y = (wp->rotation.y + Muku(&wp->position, &wp->ctl.target_C, wp->rotation.y, wp->turn_64)) & 0xFFF;

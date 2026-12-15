@@ -29,7 +29,7 @@ void func_80119514(STAGE_OBJ *wp)
                     crab->type                  = start->variant_3;
                     *(uint32 *)&crab->routine_0 = 0;
                     *(sint32 *)&crab->u_C       = start->value_4;
-                    crab->u_C.b.byte_C |= 0x10;
+                    crab->u_C.b.work_0 |= 0x10;
                     crab->position.x         = start->pos_8.x;
                     crab->position.y         = start->pos_8.y;
                     crab->position.z         = start->pos_8.z;
@@ -127,9 +127,9 @@ void func_801197D0(STAGE_OBJ *wp)
                 {
                     ctl->flags_4 = (ctl->flags_4 | 0x80) & ~0x100;
                 }
-                if (crab->u_C.b.byte_C & 2)
+                if (crab->u_C.b.work_0 & 2)
                 {
-                    crab->u_C.b.byte_C &= ~2;
+                    crab->u_C.b.work_0 &= ~2;
                     variant = 0;
                     if (track->u_3C.b.value_7 >= 2 && track->u_3C.b.value_7 < 6 && (track->random_6 & 3))
                     {
@@ -144,9 +144,9 @@ void func_801197D0(STAGE_OBJ *wp)
                         }
                     }
                 }
-                if (crab->u_C.b.byte_C & 8)
+                if (crab->u_C.b.work_0 & 8)
                 {
-                    crab->u_C.b.byte_C &= ~8;
+                    crab->u_C.b.work_0 &= ~8;
                     if (ctl->owner_0 != NULL)
                     {
                         ctl->owner_0->routine_1 = 1;
@@ -156,9 +156,9 @@ void func_801197D0(STAGE_OBJ *wp)
                         other->ctl.owner_0      = NULL;
                     }
                 }
-                if (crab->u_C.b.byte_C & 4)
+                if (crab->u_C.b.work_0 & 4)
                 {
-                    crab->u_C.b.byte_C &= ~4;
+                    crab->u_C.b.work_0 &= ~4;
                     if (ctl->owner_0 != NULL)
                     {
                         ctl->owner_0->routine_1 = 2;
@@ -166,7 +166,7 @@ void func_801197D0(STAGE_OBJ *wp)
                     D_8012BAA8++;
                 }
             }
-            if ((crab->u_C.b.byte_C & 1) && crab->be_flag != 0)
+            if ((crab->u_C.b.work_0 & 1) && crab->be_flag != 0)
             {
                 crab->be_flag      = 0;
                 other              = (ST06_CRAB *)ctl->owner_0;
@@ -222,10 +222,10 @@ void func_80119B78(ST06_CRAB *wp, sint16 slot, uint8 variant)
         D_8012BAA0 |= 1 << slot;
         part->be_flag            = MOVE;
         part->id                 = 0x20;
-        part->u_C.b.byte_C       = 2;
+        part->u_C.b.work_0       = 2;
         part->value_4            = 0;
         part->type               = variant;
-        part->u_C.b.byte_D       = slot - 3;
+        part->u_C.b.work_1       = slot - 3;
         part->u_E.b.work_2       = 0;
         part->u_E.b.work_3       = 1;
         part->ctl.owner_0        = (STAGE_OBJ *)wp;

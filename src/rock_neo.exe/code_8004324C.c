@@ -94,7 +94,7 @@ void func_800433FC(PL_SHL_WORK *wp)
     wp->work_2 = wp->pos.pad;
     pl         = func_80036294((uint8)wp->work_0);
     pl->unk198 = 0;
-    func_800354E0(wp->slot_D);
+    func_800354E0(wp->slot);
     wp->routine_3 = 11;
     wp->routine_0++;
     wp->owner_C4.hit_0  = 0;
@@ -260,7 +260,7 @@ void func_800437F8(PL_SHL_WORK *wp)
     }
     if (wp->type >= 0x80 && (*(uint32 *)&wp->tgt_BC.vx | *(uint32 *)&wp->tgt_BC.vz) == 0)
     {
-        func_800354E0(wp->slot_D);
+        func_800354E0(wp->slot);
         wp->type = 0;
     }
     func_80043E78(wp);
@@ -323,7 +323,7 @@ void func_80043A8C(PL_SHL_WORK *wp)
                 else
                 {
                     func_80033F04(&dir, &nrm, &wp->dir_A4, 0x47, 0x0FFF604C);
-                    func_800354E0(wp->slot_D);
+                    func_800354E0(wp->slot);
                     wp->type = 0;
                 }
                 wp->dir_A4 = dir;
@@ -334,7 +334,7 @@ void func_80043A8C(PL_SHL_WORK *wp)
             }
             else
             {
-                func_800354E0(wp->slot_D);
+                func_800354E0(wp->slot);
                 wp->type = 0;
             }
         }
@@ -352,7 +352,7 @@ void func_80043A8C(PL_SHL_WORK *wp)
         Close_PL_SHL_WORK(wp);
         if (wp->type >= 0x80)
         {
-            func_800354E0(wp->slot_D);
+            func_800354E0(wp->slot);
         }
         return;
     }

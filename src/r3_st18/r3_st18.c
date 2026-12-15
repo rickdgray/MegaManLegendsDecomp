@@ -68,8 +68,8 @@ void func_80100290(void)
 
 void func_80100298(STAGE_EFFECT *wp)
 {
-    wp->frame_E = 0;
-    wp->timer_D = 0;
+    wp->frame = 0;
+    wp->timer = 0;
     wp->be_flag |= 0x22;
     wp->type_F   = rand() & 3;
     wp->mode_14  = 0x3CC00028;
@@ -90,12 +90,12 @@ void func_80100318(STAGE_EFFECT *wp)
     switch (wp->routine_2)
     {
         case 0:
-            if (++wp->timer_D == 0x10)
+            if (++wp->timer == 0x10)
             {
                 wp->routine_2++;
             }
             wp->size_3C += 128.0;
-            v.z = wp->value_40 + rsin(wp->timer_D << 6) * 8000;
+            v.z = wp->value_40 + rsin(wp->timer << 6) * 8000;
             v.y = 0;
             v.x = 0;
             STAGE_MATRIX_IDENTITY_SCALAR(m.w);
@@ -106,7 +106,7 @@ void func_80100318(STAGE_EFFECT *wp)
             wp->y_30.value -= 2621440.0;
             break;
         case 1:
-            if (++wp->timer_D == 0x20)
+            if (++wp->timer == 0x20)
             {
                 wp->routine_0++;
             }
@@ -124,13 +124,13 @@ void func_801004C8(STAGE_EFFECT *wp)
     wp->y_1E = wp->y_30.value >> 16;
     wp->z_20 = wp->z_34.value >> 16;
     wp->h_26 = wp->size_3C >> 8;
-    if (++wp->frame_E >= D_80102174[wp->type_F])
+    if (++wp->frame >= D_80102174[wp->type_F])
     {
-        wp->frame_E = 0;
+        wp->frame = 0;
     }
     uv       = D_80102164[wp->type_F];
-    wp->u_22 = uv[wp->frame_E * 2];
-    wp->v_23 = uv[wp->frame_E * 2 + 1];
+    wp->u_22 = uv[wp->frame * 2];
+    wp->v_23 = uv[wp->frame * 2 + 1];
 }
 
 void func_801005B0(STAGE_EFFECT *wp)
@@ -140,7 +140,7 @@ void func_801005B0(STAGE_EFFECT *wp)
 
 void func_801005D0(STAGE_EFFECT *wp)
 {
-    wp->timer_D = 5;
+    wp->timer = 5;
     wp->routine_0++;
 }
 
@@ -148,7 +148,7 @@ void func_801005E8(STAGE_EFFECT *wp)
 {
     STAGE_EFFECT *ep;
 
-    if (--wp->timer_D == 0)
+    if (--wp->timer == 0)
     {
         ep = (STAGE_EFFECT *)func_80031618();
         if (ep != NULL)
@@ -163,7 +163,7 @@ void func_801005E8(STAGE_EFFECT *wp)
             ep->value_40   = wp->u_28.value << 16;
             ep->y_30.value = wp->y_1E << 16;
         }
-        wp->timer_D = 5;
+        wp->timer = 5;
     }
 }
 
@@ -408,21 +408,21 @@ void func_80100EFC(STAGE_WORK *wp)
     {
         case 0:
             func_800322A8(wp, 0x10, 0);
-            wp->timer_C            = 0x14;
+            wp->timer              = 0x14;
             wp->rot_y_56           = 0x5DC;
             wp->position_fixed.v.x = 0xFEB60000;
             wp->position_fixed.v.z = 0xFE520000;
             wp->routine_2++;
             break;
         case 1:
-            if (--wp->timer_C == 0)
+            if (--wp->timer == 0)
             {
-                wp->timer_C = 0x1C;
+                wp->timer = 0x1C;
                 wp->routine_2++;
             }
             break;
         case 2:
-            if (--wp->timer_C == 0)
+            if (--wp->timer == 0)
             {
                 wp->routine_2++;
             }
@@ -438,16 +438,16 @@ void func_80101014(STAGE_WORK *wp)
     {
         case 0:
             func_800322A8(wp, 2, 0);
-            wp->timer_C            = 0x14;
+            wp->timer              = 0x14;
             wp->position_fixed.v.x = 0xFE5C0000;
             wp->rot_y_56           = 0;
             wp->position_fixed.v.z = 0xFF3D0000;
             wp->routine_2++;
             break;
         case 1:
-            if (--wp->timer_C == 0)
+            if (--wp->timer == 0)
             {
-                wp->timer_C = 0x1C;
+                wp->timer = 0x1C;
                 wp->routine_2++;
             }
             break;
@@ -728,12 +728,12 @@ void func_80101AE4(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
-        wp->timer_C = 0;
+        wp->timer = 0;
         wp->routine_2++;
     }
     else
     {
-        wp->position_fixed.v.y = rsin(++wp->timer_C << 6) * 0x140 + 0xFC180000;
+        wp->position_fixed.v.y = rsin(++wp->timer << 6) * 0x140 + 0xFC180000;
     }
 }
 
@@ -766,7 +766,7 @@ void func_80101C08(STAGE_LIGHT *wp)
         wp->angle_C = 0;
         wp->routine_0++;
     }
-    wp->color_40 = wp->level_E * 0x10101;
+    wp->color_40 = wp->level * 0x10101;
     rot.x        = 0;
     rot.y        = 0x800;
     rot.z        = wp->angle_C;
@@ -781,17 +781,17 @@ void func_80101CE8(STAGE_EVENT *wp)
     STAGE_UNPACK u;
     STAGE_UV4 unused;
 
-    if (++wp->timer_C == 4)
+    if (++wp->timer == 4)
     {
-        wp->timer_C = 0;
-        if (++wp->step_D == 4)
+        wp->timer = 0;
+        if (++wp->step == 4)
         {
             Close_EVE_WORK(wp);
             return;
         }
     }
     u = func_8002DC84((void *)wp->key_1C, 0, 5);
-    func_8002DE04(u.c, 0, D_801027F4[wp->step_D]);
+    func_8002DE04(u.c, 0, D_801027F4[wp->step]);
 }
 
 void func_80101D94(void)
@@ -803,8 +803,8 @@ void func_80101D94(void)
     {
         ep->be_flag = MOVE;
         ep->id      = 0xB;
-        ep->step_D  = 0;
-        ep->timer_C = 0;
+        ep->step    = 0;
+        ep->timer   = 0;
         ep->key_1C  = Stage_hed_model_get(0xC0000);
     }
 }

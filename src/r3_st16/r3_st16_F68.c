@@ -649,7 +649,7 @@ void func_80102404(STAGE_FX *wp)
 
 void func_8010244C(STAGE_FX *wp)
 {
-    wp->frame_E = 0;
+    wp->frame = 0;
     wp->be_flag |= TRANS;
     if (Game_work.value_50 == 0x16)
     {
@@ -699,7 +699,7 @@ void func_801024B8(STAGE_FX *wp)
     wp->w_24 = wp->z_34.value >> 16;
     wp->u_22 = D_80103C70[wp->h_26].u;
     wp->v_23 = D_80103C70[wp->h_26].v;
-    if (++wp->frame_E == 4)
+    if (++wp->frame == 4)
     {
         ep = (STAGE_FX *)func_80031618();
         if (ep != NULL)
@@ -708,7 +708,7 @@ void func_801024B8(STAGE_FX *wp)
             ep->id             = 6;
             ep->type           = 0;
             ep->work_0         = 6;
-            ep->timer_D        = 1;
+            ep->timer          = 1;
             angle              = rand() & 0xFFF;
             radius             = (rand() & 0x1F) + 0x64;
             ep->mode_14        = 0x3C48002E;
@@ -723,13 +723,13 @@ void func_801024B8(STAGE_FX *wp)
             ep->z_34.value     = wp->value_38.value;
             ep->value_38.value = wp->value_3C.value;
         }
-        wp->frame_E = 0;
+        wp->frame = 0;
     }
 }
 
 void func_801026CC(STAGE_FX *wp)
 {
-    if (wp->timer_D == 0)
+    if (wp->timer == 0)
     {
         if (wp->routine_0 == 0)
         {
@@ -789,7 +789,7 @@ void func_80102788(STAGE_FX *wp)
 
 void func_801028C8(STAGE_FX *wp)
 {
-    if (wp->timer_D == 0)
+    if (wp->timer == 0)
     {
         if (wp->routine_0 == 0)
         {
@@ -856,8 +856,8 @@ void func_801029F8(STAGE_FX *wp)
         ep->id      = 6;
         ep->type    = 2;
         ep->work_0  = 6;
-        ep->timer_D = 1;
-        ep->frame_E = 0;
+        ep->timer   = 1;
+        ep->frame   = 0;
         ep->type_F  = 0;
         if (Game_work.value_50 == 0x16)
         {
@@ -882,8 +882,8 @@ void func_801029F8(STAGE_FX *wp)
         ep->id      = 6;
         ep->type    = 2;
         ep->work_0  = 6;
-        ep->timer_D = 1;
-        ep->frame_E = 1;
+        ep->timer   = 1;
+        ep->frame   = 1;
         ep->type_F  = 0;
         if (Game_work.value_50 == 0x16)
         {
@@ -905,7 +905,7 @@ void func_801029F8(STAGE_FX *wp)
 
 void func_80102BEC(STAGE_FX *wp)
 {
-    if (wp->timer_D == 0)
+    if (wp->timer == 0)
     {
         if (wp->routine_0 == 0)
         {
@@ -925,7 +925,7 @@ void func_80102C50(void)
 
 void func_80102C58(STAGE_FX *wp)
 {
-    if (wp->timer_D == 0)
+    if (wp->timer == 0)
     {
         func_80102C50();
     }
@@ -957,7 +957,7 @@ STAGE_FX *func_80102CF4(STAGE_OBJ *parent, sint16 angle, sint16 radius, sint16 h
         ep->be_flag             = MOVE;
         ep->id                  = 6;
         ep->type                = variant;
-        ep->timer_D             = 0;
+        ep->timer               = 0;
         ep->u_28.object         = parent;
         ep->x_2C.words.fraction = angle;
         ep->x_2C.words.integer  = radius;

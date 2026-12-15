@@ -475,13 +475,13 @@ void func_80109988(STAGE_WORK *wp)
     {
         case 0:
             func_800322A8(wp, 7, 0);
-            wp->timer_C = 0x50;
+            wp->timer = 0x50;
             wp->routine_2++;
             break;
         case 2:
             wp->position_fixed.v.x += 0x3AEE;
             wp->position_fixed.v.y += 0x39DCC;
-            if (--wp->timer_C == 0)
+            if (--wp->timer == 0)
             {
                 wp->routine_2++;
             }
@@ -494,12 +494,12 @@ void func_80109988(STAGE_WORK *wp)
         case 4:
             if (*wp->anim_98 == 0x11)
             {
-                wp->timer_C = 0x16;
+                wp->timer = 0x16;
                 wp->routine_2++;
             }
             break;
         case 5:
-            if (--wp->timer_C == 0)
+            if (--wp->timer == 0)
             {
                 wp->routine_2++;
             }

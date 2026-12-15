@@ -48,7 +48,7 @@ void stcom04_func_00CC(STCOM04_WORK *wp)
     wp->ctl.value_8      = 0;
     wp->ctl.value_C      = 0x80;
     wp->routine_1        = 0;
-    wp->count_C          = 0;
+    wp->count            = 0;
 }
 
 void stcom04_func_01A0(STCOM04_WORK *wp)
@@ -360,9 +360,9 @@ sint32 stcom04_func_08E0(STCOM04_WORK *wp)
 
 void stcom04_func_0A10(STCOM04_WORK *wp, sint32 hit)
 {
-    if (hit != 0 && ++wp->count_C >= 0x3D)
+    if (hit != 0 && ++wp->count >= 0x3D)
     {
-        wp->count_C     = 0;
+        wp->count       = 0;
         wp->rot_goal_66 = (wp->rotation.y + 2000 + (rand() & 0x3F)) & 0xFFF;
         wp->routine_0   = 8;
     }

@@ -272,8 +272,8 @@ void func_80106810(ST1B_ACTOR *wp)
                 func_80042314(pl);
                 pl->be_flag |= TRANS;
                 wp->routine_0 = wp->routine_1 = wp->routine_2 = wp->routine_3 = 0;
-                wp->work_1 = wp->work_2 = wp->work_3 = wp->timer_C = 0;
-                wp->value_4                                        = 1;
+                wp->work_1 = wp->work_2 = wp->work_3 = wp->timer = 0;
+                wp->value_4                                      = 1;
             }
             break;
     }

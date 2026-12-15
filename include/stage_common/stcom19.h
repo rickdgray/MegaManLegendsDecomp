@@ -21,11 +21,14 @@ typedef struct
     uint8 type;            // 03: 0xFF for the spawner
     uint8 reserved04[4];   // 04
     uint8 routine_0;       // 08
-    uint8 reserved09[2];   // 09
-    uint8 timer_B;         // 0B
-    sint8 dir_C;           // 0C: rotation.y / 0x400
-    uint8 value_D;         // 0D
-    uint8 reserved0E[0xA]; // 0E
+    uint8 routine_1;       // 09
+    uint8 routine_2;       // 0A
+    uint8 routine_3;       // 0B: also a timer
+    sint8 dir;             // 0x0C: rotation.y / 0x400 (Capcom: work_0)
+    uint8 work_1;          // 0D
+    uint8 work_2;          // 0E
+    uint8 work_3;          // 0F
+    uint8 reserved10[8];   // 10
     STCOM19_MATRIX matrix; // 18: words[5] and words[6] hold the cell values to restore
     STCOM_SVECTOR pos_38;  // 38
     uint32 color_40;       // 40

@@ -438,7 +438,7 @@ void stcom17_func_0BE4(STCOM17_WORK *wp)
                 shot->be_flag          = MOVE | TRANS;
                 shot->id               = 1;
                 shot->value_4          = 0;
-                shot->value_F          = 3;
+                shot->work_3           = 3;
                 shot->position.x       = wp->joints_180[1].x;
                 shot->position.y       = wp->joints_180[1].y - 0x41;
                 shot->position.z       = wp->joints_180[1].z;
@@ -459,7 +459,7 @@ void stcom17_func_0BE4(STCOM17_WORK *wp)
                     effect->be_flag         = MOVE | TRANS;
                     effect->id              = 0xF;
                     effect->type            = 3;
-                    effect->value_C         = 1;
+                    effect->work_0          = 1;
                     effect->sprite.pos_8[0] = shot->position.x;
                     effect->sprite.pos_8[1] = shot->position.y;
                     effect->sprite.pos_8[2] = shot->position.z;
@@ -948,7 +948,7 @@ void stcom17_func_1C60(STCOM17_GUN_WORK *wp)
             shot->be_flag          = MOVE | TRANS;
             shot->id               = 1;
             shot->value_4          = 0;
-            shot->value_F          = 3;
+            shot->work_3           = 3;
             shot->position.x       = wp->joints_180[3].x;
             shot->position.y       = wp->joints_180[3].y;
             shot->position.z       = wp->joints_180[3].z;

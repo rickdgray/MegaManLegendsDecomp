@@ -12,9 +12,9 @@ void func_8011FABC(ST1A_EMITTER *wp)
     wp->routine_1   = 0;
     wp->routine_2   = 0;
     wp->routine_3   = 0;
-    wp->count_C     = 0;
-    wp->frame_D     = 0;
-    wp->left_E      = 0x18;
+    wp->count       = 0;
+    wp->frame       = 0;
+    wp->left        = 0x18;
     wp->origin_90.x = wp->position.x = wp->position_fixed.f.x.words.integer;
     wp->origin_90.y = wp->position.y = wp->position_fixed.f.y.words.integer;
     wp->origin_90.z = wp->position.z = wp->position_fixed.f.z.words.integer;
@@ -35,18 +35,18 @@ void func_8011FB90(ST1A_EMITTER *wp)
         fx->id         = 0x13;
         fx->type       = 0;
         fx->work_0     = wp->work_id;
-        fx->timer_D    = wp->frame_D;
+        fx->timer      = wp->frame;
         fx->u_28.count = wp->angle_CC;
         fx->x_1C       = owner->vec_188.x;
         fx->y_1E       = owner->vec_188.y;
         fx->z_20       = owner->vec_188.z;
-        wp->count_C++;
-        if (--wp->left_E == 0)
+        wp->count++;
+        if (--wp->left == 0)
         {
             wp->routine_0++;
         }
     }
-    wp->frame_D++;
+    wp->frame++;
 }
 
 void func_8011FC74(STAGE_OBJ *wp)

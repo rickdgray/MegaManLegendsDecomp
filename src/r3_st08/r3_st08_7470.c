@@ -147,13 +147,13 @@ void func_801077AC(STAGE_ACTOR *wp)
                 MojiTaskExec2(0, 0x2A);
                 func_800322A8(wp, 2, 0);
                 wp->routine_2 = 0;
-                wp->timer_C   = 0x28;
+                wp->timer     = 0x28;
                 wp->routine_1++;
             }
             break;
         case 5:
             Obj_pos_set(wp, 0x80, 0, 0);
-            if (--wp->timer_C == 0)
+            if (--wp->timer == 0)
             {
                 func_800322A8(wp, 0, 0);
                 wp->routine_2 = 0;
@@ -184,7 +184,7 @@ void func_801077AC(STAGE_ACTOR *wp)
                 func_80042314(pl);
                 pl->be_flag |= TRANS;
                 wp->reserved04[0] = 0;
-                wp->timer_C       = 0x2C;
+                wp->timer         = 0x2C;
                 wp->work_1        = 0;
                 wp->work_2        = 0;
                 wp->work_3        = 0;

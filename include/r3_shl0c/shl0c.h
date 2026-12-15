@@ -16,9 +16,9 @@ typedef struct
 extern SHL0C_OBJ D_8009CF88[32];
 
 extern SHL_BOX D_800D9080;
-extern sint32 D_800D908C[];   // scale by value_f
-extern sint32 D_800D90AC[];   // hit size by value_f
-extern uint32 D_800D90CC[];   // aim range by value_f
+extern sint32 D_800D908C[];   // scale by work_3
+extern sint32 D_800D90AC[];   // hit size by work_3
+extern uint32 D_800D90CC[];   // aim range by work_3
 extern SHL_FUNC D_800D90EC[]; // routine_0 handlers
 
 uint8 func_800D8D28(void);

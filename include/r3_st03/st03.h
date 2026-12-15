@@ -159,7 +159,14 @@ typedef struct
     uint8 type;                        // 03
     uint8 reserved04[4];               // 04
     uint8 routine_0;                   // 08
-    uint8 reserved09[0xB];             // 09
+    uint8 routine_1;                   // 09
+    uint8 routine_2;                   // 0A
+    uint8 routine_3;                   // 0B
+    uint8 work_0;                      // 0C
+    uint8 work_1;                      // 0D
+    uint8 work_2;                      // 0E
+    uint8 work_3;                      // 0F
+    uint8 reserved10[4];               // 10
     STCOM_SVECTOR position;            // 14
     STCOM_FIXED_VECTOR position_fixed; // 1C
     uint8 reserved2C[0x38];            // 2C
@@ -204,7 +211,7 @@ struct ST03_ACTOR
     uint8 routine_1;                        // 09
     uint8 routine_2;                        // 0A
     uint8 routine_3;                        // 0B
-    sint8 timer_C;                          // 0C (Capcom: work_0)
+    sint8 timer;                            // 0x0C (Capcom: work_0)
     sint8 work_1;                           // 0D
     sint8 work_2;                           // 0E
     sint8 work_3;                           // 0F
@@ -279,8 +286,8 @@ struct ST03_SPARK
     uint8 routine_2;        // 0A
     uint8 routine_3;        // 0B: emitter: frames to the next spark
     sint8 work_0;           // 0C
-    sint8 timer_D;          // 0D (Capcom: work_1)
-    sint8 width_E;          // 0E: emitter: the sparks' width (Capcom: work_2)
+    sint8 timer;            // 0x0D (Capcom: work_1)
+    sint8 width;            // 0x0E: emitter: the sparks' width (Capcom: work_2)
     sint8 type_F;           // 0F: growth per frame (Capcom: work_3)
     uint8 reserved10[4];    // 10
     uint32 mode_14;         // 14
@@ -491,21 +498,26 @@ typedef struct
 // A work slot with its own scaled, turned matrix (func_801132F8).
 typedef struct
 {
-    uint8 be_flag;        // 00
-    uint8 work_id;        // 01
-    uint8 reserved02;     // 02
-    uint8 type;           // 03
-    uint8 reserved04[4];  // 04
-    uint8 routine_0;      // 08
-    uint8 reserved09[3];  // 09
-    sint8 angle_C;        // 0C
-    uint8 reserved0D[11]; // 0D
-    STAGE_MATRIX matrix;  // 18
-    uint8 reserved38[8];  // 38
-    sint32 color_40;      // 40
-    uint8 reserved44[4];  // 44
-    sint32 value_48;      // 48
-    sint32 value_4C;      // 4C
+    uint8 be_flag;       // 00
+    uint8 work_id;       // 01
+    uint8 id;            // 02
+    uint8 type;          // 03
+    uint8 reserved04[4]; // 04
+    uint8 routine_0;     // 08
+    uint8 routine_1;     // 09
+    uint8 routine_2;     // 0A
+    uint8 routine_3;     // 0B
+    sint8 angle;         // 0x0C (Capcom: work_0)
+    uint8 work_1;        // 0D
+    uint8 work_2;        // 0E
+    uint8 work_3;        // 0F
+    uint8 reserved10[8]; // 10
+    STAGE_MATRIX matrix; // 18
+    uint8 reserved38[8]; // 38
+    sint32 color_40;     // 40
+    uint8 reserved44[4]; // 44
+    sint32 value_48;     // 48
+    sint32 value_4C;     // 4C
 } ST03_MODEL;
 
 // A halfword pair also written as one word: a 16.16 value whose halves are read on their own.
@@ -576,14 +588,18 @@ typedef struct
 {
     uint8 be_flag;                     // 00
     uint8 work_id;                     // 01
-    uint8 reserved02[6];               // 02
+    uint8 id;                          // 02
+    uint8 type;                        // 03
+    uint8 reserved04[4];               // 04
     uint8 routine_0;                   // 08
     uint8 routine_1;                   // 09
-    uint8 reserved0A[2];               // 0A
-    sint8 routine_C;                   // 0C
-    sint8 value_D;                     // 0D: the cutscene routines' step
-    sint8 timer_E;                     // 0E
-    uint8 reserved0F[5];               // 0F
+    uint8 routine_2;                   // 0A
+    uint8 routine_3;                   // 0B
+    sint8 routine;                     // 0x0C (Capcom: work_0)
+    sint8 work_1;                      // 0D: the cutscene routines' step
+    sint8 timer;                       // 0x0E (Capcom: work_2)
+    uint8 work_3;                      // 0F
+    uint8 reserved10[4];               // 10
     STCOM_SVECTOR position;            // 14
     STCOM_FIXED_VECTOR position_fixed; // 1C
     uint8 reserved2C[0x28];            // 2C

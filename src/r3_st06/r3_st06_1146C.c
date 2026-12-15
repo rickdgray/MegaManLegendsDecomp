@@ -347,7 +347,7 @@ sint32 func_80111DF0(ST06_CRAB *wp)
         ctl->flags_4              = (ctl->flags_4 & ~2) | 4;
         wp->routine_1             = 3;
         *(uint16 *)&wp->routine_2 = 0;
-        wp->u_C.b.byte_C |= 4;
+        wp->u_C.b.work_0 |= 4;
     }
     return 1;
 }

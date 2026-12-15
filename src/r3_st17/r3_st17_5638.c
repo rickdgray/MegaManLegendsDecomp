@@ -53,7 +53,7 @@ void func_80105830(ST17_PIECE *wp)
     uint16 frame;
     sint16 size;
 
-    data = &D_8011B3B8[wp->index_C];
+    data = &D_8011B3B8[wp->index];
     switch (wp->routine_0)
     {
         case 0:

@@ -46,10 +46,14 @@ typedef struct
     uint8 type;                          // 03
     uint8 reserved04[4];                 // 04
     uint8 routine_0;                     // 08
-    uint8 reserved09[2];                 // 09
-    uint8 life_B;                        // 0B
-    sint8 timer_C;                       // 0C
-    uint8 reserved0D[7];                 // 0D
+    uint8 routine_1;                     // 09
+    uint8 routine_2;                     // 0A
+    uint8 routine_3;                     // 0B: also a life
+    sint8 timer;                         // 0x0C (Capcom: work_0)
+    uint8 work_1;                        // 0D
+    uint8 work_2;                        // 0E
+    uint8 work_3;                        // 0F
+    uint8 reserved10[4];                 // 10
     STCOM_SVECTOR position;              // 14
     STCOM23_FIXED_VECTOR position_fixed; // 1C
     STCOM_SVECTOR position_prev;         // 2C

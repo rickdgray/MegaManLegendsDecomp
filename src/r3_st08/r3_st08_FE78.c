@@ -199,7 +199,7 @@ uint8 func_80110434(STAGE_OBJ50 *wp)
     }
     for (i = 0, p = D_8009CF88; i < 0x20; i++, p++)
     {
-        if (p->be_flag != 0 && p->id == 0x26 && p->value_C != 0)
+        if (p->be_flag != 0 && p->id == 0x26 && p->work_0 != 0)
         {
             return 0;
         }

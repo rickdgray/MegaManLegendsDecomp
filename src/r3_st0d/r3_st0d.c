@@ -306,7 +306,7 @@ void func_80100BA4(sint32 arg)
                 obj->rotation.x       = 0;
                 obj->position.z       = -0x4AA;
                 obj->position_fixed.y = obj->position.y << 16;
-                obj->timer_C          = 0;
+                obj->timer            = 0;
                 obj->position_fixed.z = obj->position.z << 16;
                 if (Sce_flag_test(0x12))
                 {
@@ -335,7 +335,7 @@ void func_80100BA4(sint32 arg)
                 obj->rotation.x       = 0;
                 obj->rotation.y       = 0;
                 obj->position.z       = -0x4AA;
-                obj->timer_C          = 0;
+                obj->timer            = 0;
                 obj->work_1           = 2;
                 obj->position_fixed.z = obj->position.z << 16;
             }
@@ -1999,7 +1999,7 @@ void func_80103EDC(ST0D_ACTOR *wp, uint16 *bob)
         fx->id      = 0x15;
         fx->type    = 0;
         fx->work_0  = wp->work_id;
-        fx->timer_D = 0;
+        fx->timer   = 0;
         fx->flags |= 0x20;
     }
     fx = (STAGE_FX *)func_80031618();
@@ -2027,7 +2027,7 @@ void func_80103FF4(ST0D_ACTOR *wp, uint16 *bob)
             wp->position_fixed.y = wp->position.y << 16;
             break;
         case 1:
-            wp->timer_C          = 1;
+            wp->timer            = 1;
             wp->position.y       = bob[1];
             wp->position_fixed.y = wp->position.y << 16;
             wp->routine_1++;
@@ -2110,7 +2110,7 @@ void func_801042D0(ST0D_LIFT *wp, ST0D_PATH *path)
         fx->id      = 0x15;
         fx->type    = 0;
         fx->work_0  = wp->work_id;
-        fx->timer_D = 0;
+        fx->timer   = 0;
         fx->flags |= 0x20;
     }
     fx = (STAGE_FX *)func_80031618();
@@ -2294,7 +2294,7 @@ void func_80104BE0(ST0D_ACTOR *wp, uint16 *bob)
     }
     wp->color_B4     = 0x808080;
     wp->data_10      = D_8010DC08;
-    wp->timer_C      = 0;
+    wp->timer        = 0;
     wp->work_2       = 1;
     bob[0]           = 0;
     bob[1]           = wp->position.y;

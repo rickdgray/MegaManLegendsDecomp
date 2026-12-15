@@ -1172,7 +1172,7 @@ void func_8010263C(STAGE_ROOM_WORK *wp)
                 obj                        = D_8011CB34[0];
                 obj->routine_1             = 2;
                 *(uint16 *)&obj->routine_2 = 0;
-                obj->timer_C               = D_8011CB34[2]->work_id;
+                obj->timer                 = D_8011CB34[2]->work_id;
             }
             break;
         case 4:
@@ -1222,7 +1222,7 @@ void func_8010263C(STAGE_ROOM_WORK *wp)
                 obj                        = D_8011CB34[2];
                 obj->routine_1             = 2;
                 *(uint16 *)&obj->routine_2 = 0;
-                obj->timer_C               = D_8011CB34[3]->work_id;
+                obj->timer                 = D_8011CB34[3]->work_id;
                 obj->work_1                = D_8011CB34[4]->work_id;
                 wp->timer_C                = 0xC8;
             }
@@ -1233,7 +1233,7 @@ void func_8010263C(STAGE_ROOM_WORK *wp)
                 obj                        = D_8011CB34[0];
                 obj->routine_1             = 1;
                 *(uint16 *)&obj->routine_2 = 0;
-                obj->timer_C               = D_8011CB34[4]->work_id;
+                obj->timer                 = D_8011CB34[4]->work_id;
             }
             if (wp->timer_C == 0x50)
             {
@@ -1241,7 +1241,7 @@ void func_8010263C(STAGE_ROOM_WORK *wp)
                 obj                        = D_8011CB34[3];
                 obj->routine_1             = 1;
                 *(uint16 *)&obj->routine_2 = 0;
-                obj->timer_C               = D_8011CB34[4]->work_id;
+                obj->timer                 = D_8011CB34[4]->work_id;
             }
             break;
         case 9:

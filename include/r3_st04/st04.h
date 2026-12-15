@@ -39,7 +39,7 @@ typedef struct
     uint8 routine_1;                        // 09
     uint8 routine_2;                        // 0A
     uint8 routine_3;                        // 0B
-    sint8 timer_C;                          // 0C (Capcom: work_0)
+    sint8 timer;                            // 0x0C (Capcom: work_0)
     sint8 work_1;                           // 0D
     sint8 work_2;                           // 0E
     uint8 work_3;                           // 0F
@@ -87,7 +87,9 @@ typedef struct
 {
     uint8 be_flag;                          // 00
     uint8 work_id;                          // 01
-    uint8 reserved02[6];                    // 02
+    uint8 id;                               // 02
+    uint8 type;                             // 03
+    uint8 reserved04[4];                    // 04
     uint8 routine_0;                        // 08
     uint8 routine_1;                        // 09
     uint8 routine_2;                        // 0A: 1 while flying
@@ -127,7 +129,9 @@ typedef struct
 {
     uint8 be_flag;          // 00
     uint8 work_id;          // 01
-    uint8 reserved02[4];    // 02
+    uint8 id;               // 02
+    uint8 type;             // 03
+    uint8 reserved04[2];    // 04
     uint8 flags;            // 06
     uint8 reserved07;       // 07
     uint8 routine_0;        // 08
@@ -145,14 +149,22 @@ typedef struct
 // A 0x24-byte event slot that drives a scene slot (Scene_obj_ent_open's) kept at +0x1C.
 typedef struct
 {
-    uint8 be_flag;          // 00
-    uint8 work_id;          // 01
-    uint8 reserved02[6];    // 02
-    uint8 routine_0;        // 08
-    uint8 routine_1;        // 09
-    uint8 reserved0A[0x12]; // 0A
-    ST04_SLOT *slot_1C;     // 1C
-    uint8 reserved20[4];    // 20
+    uint8 be_flag;         // 00
+    uint8 work_id;         // 01
+    uint8 id;              // 02
+    uint8 type;            // 03
+    uint8 reserved04[4];   // 04
+    uint8 routine_0;       // 08
+    uint8 routine_1;       // 09
+    uint8 routine_2;       // 0A
+    uint8 routine_3;       // 0B
+    uint8 work_0;          // 0C
+    uint8 work_1;          // 0D
+    uint8 work_2;          // 0E
+    uint8 work_3;          // 0F
+    uint8 reserved10[0xC]; // 10
+    ST04_SLOT *slot_1C;    // 1C
+    uint8 reserved20[4];   // 20
 } ST04_EV;
 
 extern STAGE_FUNC D_8010C974[];
@@ -421,7 +433,18 @@ typedef struct
 {
     uint8 be_flag;                     // 00
     uint8 work_id;                     // 01
-    uint8 reserved02[18];              // 02
+    uint8 id;                          // 02
+    uint8 type;                        // 03
+    uint8 reserved04[4];               // 04
+    uint8 routine_0;                   // 08
+    uint8 routine_1;                   // 09
+    uint8 routine_2;                   // 0A
+    uint8 routine_3;                   // 0B
+    uint8 work_0;                      // 0C
+    uint8 work_1;                      // 0D
+    uint8 work_2;                      // 0E
+    uint8 work_3;                      // 0F
+    uint8 reserved10[4];               // 10
     STCOM_SVECTOR position;            // 14
     STCOM_FIXED_VECTOR position_fixed; // 1C
     uint8 reserved2C[0x28];            // 2C

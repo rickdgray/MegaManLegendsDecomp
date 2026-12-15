@@ -353,9 +353,9 @@ void func_80111118(ST0A_PIECE *wp)
     wp->az        = 0;
     wp->routine_2 = 0;
     wp->routine_0++;
-    wp->timer_B = (rand() & 7) + 0x14;
-    wp->range_C = (rand() & 0x1F) + 0xA;
-    wp->hit_7C  = 0;
+    wp->routine_3 = (rand() & 7) + 0x14;
+    wp->range     = (rand() & 0x1F) + 0xA;
+    wp->hit_7C    = 0;
     func_80111864(wp);
     Sound_call2(0xF9, &wp->position);
 }
@@ -371,10 +371,10 @@ void func_801112C0(ST0A_PIECE *wp)
     wp->vx += wp->ax;
     wp->vy += wp->ay;
     wp->vz += wp->az;
-    if (--wp->timer_B == 0)
+    if (--wp->routine_3 == 0)
     {
         wp->routine_0++;
-        wp->timer_B = (rand() & 0xF) + 0x28;
+        wp->routine_3 = (rand() & 0xF) + 0x28;
     }
     if (++wp->routine_2 >= 3)
     {
@@ -388,10 +388,10 @@ void func_801113CC(ST0A_PIECE *wp)
 
     pos = &wp->position;
     wp->rotation.y += Muku(pos, (STCOM_SVECTOR *)&STAGE_PL.value_3A8, wp->rotation.y & 0xFFF, 0x40);
-    if (--wp->timer_B == 0)
+    if (--wp->routine_3 == 0)
     {
         wp->routine_0++;
-        wp->timer_B = (rand() & 0x1F) + 0x64;
+        wp->routine_3 = (rand() & 0x1F) + 0x64;
         wp->rotation.y += Muku(pos, (STCOM_SVECTOR *)&STAGE_PL.value_3A8, wp->rotation.y & 0xFFF, 0x800);
     }
     if (++wp->routine_2 >= 3)
@@ -420,16 +420,16 @@ void func_801114D0(ST0A_PIECE *wp)
     wp->model.pos_24.x = wp->position.x = wp->fpos.h.x;
     wp->model.pos_24.y = wp->position.y = wp->fpos.h.y;
     wp->model.pos_24.z = wp->position.z = wp->fpos.h.z;
-    range                               = wp->range_C * 4;
-    if (--wp->timer_B == 0 || wp->dist_80 < range * range)
+    range                               = wp->range * 4;
+    if (--wp->routine_3 == 0 || wp->dist_80 < range * range)
     {
-        wp->timer_B = 0xF0;
-        wp->vx      = 0;
-        wp->vy      = 0;
-        wp->vz      = 0;
-        wp->ax      = 0;
-        wp->ay      = 0x180;
-        wp->az      = 0;
+        wp->routine_3 = 0xF0;
+        wp->vx        = 0;
+        wp->vy        = 0;
+        wp->vz        = 0;
+        wp->ax        = 0;
+        wp->ay        = 0x180;
+        wp->az        = 0;
         wp->routine_0++;
         Sound_call2(0xFB, pos);
     }
@@ -461,7 +461,7 @@ void func_80111680(ST0A_PIECE *wp)
     {
         wp->vy = max;
     }
-    if (--wp->timer_B == 0)
+    if (--wp->routine_3 == 0)
     {
         func_801118B4(wp);
         Close_SHL_WORK(wp);

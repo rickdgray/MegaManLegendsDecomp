@@ -526,7 +526,7 @@ void func_80126160(ST05_OBJ *wp)
         obj->value_44.words.integer = -0xC0;
         mark                        = func_8001EB98(&D_80132354[1]);
         mark->sprite.position       = wp->position;
-        mark->value_F               = (uint8)wp->rotation.y >> 6;
+        mark->work_3                = (uint8)wp->rotation.y >> 6;
         obj                         = func_8001EB98(&D_80132354[2]);
         obj->position               = wp->u_B8.part->position;
         obj->position_fixed         = wp->u_B8.part->position_fixed;
@@ -600,15 +600,15 @@ void func_8012656C(STAGE_OBJ *wp)
     pl            = &ST05_PL;
     D_800C0F9A    = 0;
     D_800C0F96[0] = 0;
-    switch (ST05_PL.step_C)
+    switch (ST05_PL.step)
     {
         case 0:
             pl->routine_1++;
-            pl->step_C++;
+            pl->step++;
             break;
         case 1:
             pl->flags_bd |= 0x20;
-            pl->step_C++;
+            pl->step++;
             break;
         case 2:
             size.x = 2;
@@ -616,32 +616,32 @@ void func_8012656C(STAGE_OBJ *wp)
             size.z = 2;
             if (func_80030604(wp, pl, &size, &out) & 1)
             {
-                pl->step_C    = 10;
+                pl->step      = 10;
                 D_800C0F96[0] = D_800C0F9A = pl->pad_128 | pl->pad_138;
             }
             else
             {
-                pl->step_C    = 20;
+                pl->step      = 20;
                 D_800C0F96[0] = D_800C0F9A = pl->pad_12A | pl->pad_138;
             }
             break;
         case 10:
             D_800C0F96[0] = D_800C0F9A = pl->pad_128 | pl->pad_138;
-            pl->step_C++;
+            pl->step++;
             goto count;
         case 20:
             D_800C0F96[0] = D_800C0F9A = pl->pad_12A | pl->pad_138;
-            pl->step_C++;
+            pl->step++;
             // fall through
         case 11:
         case 21:
         count:
-            pl->count_D++;
+            pl->count++;
             break;
     }
-    if (pl->count_D >= 0xB)
+    if (pl->count >= 0xB)
     {
-        *(sint32 *)&pl->step_C = 0;
+        *(sint32 *)&pl->step = 0;
         wp->u_C.b.work_0++;
     }
 }
@@ -716,10 +716,10 @@ void func_801267B0(STAGE_OBJ *wp, uint8 kind)
             fx->be_flag         = MOVE;
             fx->id              = 0xB;
             fx->type            = 3;
-            fx->value_C         = 0;
-            fx->value_D         = 0;
-            fx->timer_E         = 0x14;
-            fx->value_F         = 8;
+            fx->work_0          = 0;
+            fx->work_1          = 0;
+            fx->timer           = 0x14;
+            fx->work_3          = 8;
             fx->sprite.pos_8[0] = wp->position.x;
             fx->sprite.pos_8[1] = wp->position.y - 0x50;
             fx->sprite.pos_8[2] = wp->position.z - 0x28;
@@ -751,7 +751,7 @@ void func_80126990(ST05_SHL *wp)
     }
     else
     {
-        func_800354E0(wp->bit_d);
+        func_800354E0(wp->bit);
         rot.x = func_80039B80();
     }
     rot.y = wp->rot_y & 0xFFF;
@@ -819,8 +819,8 @@ void func_80126990(ST05_SHL *wp)
     wp->color_b4           = 0x02808080;
     wp->id                 = 0x82;
     Model_work_init(wp, 0);
-    wp->id      = 0x2E;
-    wp->timer_b = func_80037634(&Player_work, 2);
+    wp->id        = 0x2E;
+    wp->routine_3 = func_80037634(&Player_work, 2);
     wp->routine_0++;
     func_80127054(wp, 0);
     func_80126F10(wp);
@@ -844,7 +844,7 @@ void func_80126D98(STAGE_SHOT *wp)
     }
     wp->old_fpos = wp->fpos;
     wp->old_pos  = wp->pos;
-    if (wp->timer_b-- != 0)
+    if (wp->routine_3-- != 0)
     {
         wp->fpos.w.x += wp->vel.x << 8;
         wp->fpos.w.y += wp->vel.y << 8;
@@ -885,7 +885,7 @@ void func_80126F10(STAGE_SHOT *wp)
     {
         func_8003430C(&p, 0x20, &wp->pos, 0x20, 0x200, 0xA000, wp->work_id, &wp->col_c4, 0x8000005, 0, 0x80);
     }
-    else if (wp->index_c)
+    else if (wp->index)
     {
         func_8003430C(&p, 0x20, &wp->pos, 0x20, 0x200, 0x6000, wp->work_id, &wp->col_c4, flags | 0x8000000, 0, 0x80);
     }

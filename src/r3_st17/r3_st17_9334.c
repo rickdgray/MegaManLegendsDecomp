@@ -1104,7 +1104,7 @@ void func_8010B7A4(STAGE_OBJ *wp)
                 fx->id              = 0x80;
                 fx->type            = 2;
                 fx->sprite.position = ST17_JOINT(wp)[joint];
-                fx->value_D         = 2;
+                fx->work_1          = 2;
             }
         }
     }
@@ -1172,7 +1172,7 @@ void func_8010BA40(STAGE_OBJ *wp, sint32 side, sint32 level)
         shot->be_flag            = MOVE | TRANS;
         shot->id                 = 1;
         shot->value_4            = 0;
-        shot->value_F            = 4;
+        shot->work_3             = 4;
         shot->position.x         = ST17_JOINT(wp)[D_8011BD60[side]].x;
         shot->position.y         = ST17_JOINT(wp)[D_8011BD60[side]].y - 8;
         shot->position.z         = ST17_JOINT(wp)[D_8011BD60[side]].z;
@@ -1219,7 +1219,7 @@ void func_8010BC84(STAGE_OBJ *wp, sint32 index)
         shot->be_flag            = MOVE | TRANS;
         shot->id                 = 1;
         shot->value_4            = 0;
-        shot->value_F            = 4;
+        shot->work_3             = 4;
         shot->position.x         = ST17_JOINT(wp)[5].x;
         shot->position.y         = ST17_JOINT(wp)[5].y - D_8011BD94[index & 3];
         shot->position.z         = ST17_JOINT(wp)[5].z;

@@ -920,7 +920,7 @@ void func_80101B2C(STAGE_ROOM *wp)
         fx->be_flag = MOVE;
         fx->id      = 1;
         fx->work_0  = 1;
-        fx->timer_D = 1;
+        fx->timer   = 1;
         fx->x_1C    = 0x50;
         fx->y_1E    = 0x40;
     }

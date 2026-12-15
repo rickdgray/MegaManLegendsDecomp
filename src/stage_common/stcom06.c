@@ -13,11 +13,11 @@ void stcom06_func_0000(STCOM06_WORK *wp)
     stcom06_D_0030[wp->routine_0](wp);
     if (!(wp->type & 1))
     {
-        wp->index_F++;
+        wp->index++;
     }
-    if (wp->index_F == 6)
+    if (wp->index == 6)
     {
-        wp->index_F = 0;
+        wp->index = 0;
     }
     pos.x = wp->sprite.pos_8[0];
     pos.y = wp->sprite.pos_8[1];
@@ -42,9 +42,9 @@ void stcom06_func_0128(STCOM06_WORK *wp)
     STCOM_FIXED_VECTOR unused; // never used; retail reserves its frame
 
     wp->routine_2 = wp->routine_3 = 0;
-    wp->count_C                   = 0;
-    wp->flags_E                   = 0;
-    wp->index_F                   = 0;
+    wp->count                     = 0;
+    wp->flags                     = 0;
+    wp->index                     = 0;
     wp->value_7C                  = 0;
     wp->velocity.v.x              = (-rsin(wp->angle_64) * wp->sprite.hit_14) >> 4;
     wp->velocity.v.y              = -wp->sprite.value_18 << 8;
@@ -63,13 +63,13 @@ void stcom06_func_0128(STCOM06_WORK *wp)
     wp->value_78 = 0;
     if (wp->type & 0x80)
     {
-        wp->sprite.value_E = stcom06_D_0018[wp->index_F].a;
-        wp->sprite.value_F = stcom06_D_0018[wp->index_F].b;
+        wp->sprite.value_E = stcom06_D_0018[wp->index].a;
+        wp->sprite.value_F = stcom06_D_0018[wp->index].b;
     }
     else
     {
-        wp->sprite.value_E = stcom06_D_0000[wp->index_F].a;
-        wp->sprite.value_F = stcom06_D_0000[wp->index_F].b;
+        wp->sprite.value_E = stcom06_D_0000[wp->index].a;
+        wp->sprite.value_F = stcom06_D_0000[wp->index].b;
     }
     wp->sprite.value_10 = 0x20;
     wp->value_74        = 1;
@@ -77,12 +77,12 @@ void stcom06_func_0128(STCOM06_WORK *wp)
     if (stcom06_func_0A80(wp) != 0)
     {
         wp->routine_0 = 3;
-        wp->timer_D   = 0;
+        wp->timer     = 0;
     }
     wp->sprite.pos_8[0] = wp->position.x;
     wp->sprite.pos_8[1] = wp->position.y - 0x10;
     wp->sprite.pos_8[2] = wp->position.z;
-    wp->flags_E &= ~4;
+    wp->flags &= ~4;
     wp->routine_0++;
 }
 
@@ -154,13 +154,13 @@ void stcom06_func_0320(STCOM06_WORK *wp)
     wp->sprite.color_4.word = 0x2C808080;
     if (wp->type & 0x80)
     {
-        wp->sprite.value_E = stcom06_D_0018[wp->index_F].a;
-        wp->sprite.value_F = stcom06_D_0018[wp->index_F].b;
+        wp->sprite.value_E = stcom06_D_0018[wp->index].a;
+        wp->sprite.value_F = stcom06_D_0018[wp->index].b;
     }
     else
     {
-        wp->sprite.value_E = stcom06_D_0000[wp->index_F].a;
-        wp->sprite.value_F = stcom06_D_0000[wp->index_F].b;
+        wp->sprite.value_E = stcom06_D_0000[wp->index].a;
+        wp->sprite.value_F = stcom06_D_0000[wp->index].b;
     }
     stcom06_func_0D1C(wp);
     func_80030150(&wp->position_fixed_prev, &wp->position_prev);
@@ -168,16 +168,16 @@ void stcom06_func_0320(STCOM06_WORK *wp)
     if (stcom06_func_0A80(wp) != 0)
     {
         wp->routine_0 = 3;
-        wp->timer_D   = 0;
+        wp->timer     = 0;
     }
-    if (wp->count_C >= 150)
+    if (wp->count >= 150)
     {
         wp->routine_0 = 3;
-        wp->timer_D   = 0;
+        wp->timer     = 0;
     }
     else
     {
-        wp->count_C++;
+        wp->count++;
     }
     wp->sprite.pos_8[0] = wp->position.x;
     wp->sprite.pos_8[1] = wp->position.y - 0x10;
@@ -197,13 +197,13 @@ void stcom06_func_0594(STCOM06_WORK *wp)
     wp->sprite.pos_8[2] = wp->position.z = wp->position_fixed.z >> 16;
     if (wp->type & 0x80)
     {
-        wp->sprite.value_E = stcom06_D_0018[wp->index_F].a;
-        wp->sprite.value_F = stcom06_D_0018[wp->index_F].b;
+        wp->sprite.value_E = stcom06_D_0018[wp->index].a;
+        wp->sprite.value_F = stcom06_D_0018[wp->index].b;
     }
     else
     {
-        wp->sprite.value_E = stcom06_D_0000[wp->index_F].a;
-        wp->sprite.value_F = stcom06_D_0000[wp->index_F].b;
+        wp->sprite.value_E = stcom06_D_0000[wp->index].a;
+        wp->sprite.value_F = stcom06_D_0000[wp->index].b;
     }
     wp->sprite.value_10 = 0x20;
     effect              = func_80031618();
@@ -267,13 +267,13 @@ void stcom06_func_06A0(STCOM06_WORK *wp)
     {
         if (wp->type & 0x80)
         {
-            wp->sprite.value_E = stcom06_D_0018[wp->index_F].a;
-            wp->sprite.value_F = stcom06_D_0018[wp->index_F].b;
+            wp->sprite.value_E = stcom06_D_0018[wp->index].a;
+            wp->sprite.value_F = stcom06_D_0018[wp->index].b;
         }
         else
         {
-            wp->sprite.value_E = stcom06_D_0000[wp->index_F].a;
-            wp->sprite.value_F = stcom06_D_0000[wp->index_F].b;
+            wp->sprite.value_E = stcom06_D_0000[wp->index].a;
+            wp->sprite.value_F = stcom06_D_0000[wp->index].b;
         }
     }
     wp->position_fixed_prev = wp->position_fixed;
@@ -285,7 +285,7 @@ void stcom06_func_06A0(STCOM06_WORK *wp)
     wp->sprite.pos_8[0] = wp->position.x;
     wp->sprite.pos_8[1] = wp->position.y - 0x10;
     wp->sprite.pos_8[2] = wp->position.z;
-    timer               = wp->timer_D;
+    timer               = wp->timer;
     if (timer < 30)
     {
         blink = -1;
@@ -304,7 +304,7 @@ void stcom06_func_06A0(STCOM06_WORK *wp)
                 wp->sprite.color_4.word = 0x2CFFFFFF;
             }
         }
-        wp->timer_D++;
+        wp->timer++;
         return;
     }
     effect = func_80031618();
@@ -332,13 +332,13 @@ void stcom06_func_0934(STCOM06_WORK *wp)
     wp->position_prev       = wp->position;
     if (wp->type & 0x80)
     {
-        wp->sprite.value_E = stcom06_D_0018[wp->index_F].a;
-        wp->sprite.value_F = stcom06_D_0018[wp->index_F].b;
+        wp->sprite.value_E = stcom06_D_0018[wp->index].a;
+        wp->sprite.value_F = stcom06_D_0018[wp->index].b;
     }
     else
     {
-        wp->sprite.value_E = stcom06_D_0000[wp->index_F].a;
-        wp->sprite.value_F = stcom06_D_0000[wp->index_F].b;
+        wp->sprite.value_E = stcom06_D_0000[wp->index].a;
+        wp->sprite.value_F = stcom06_D_0000[wp->index].b;
     }
     wp->sprite.value_10 = 0x20;
     wp->be_flag |= TRANS;

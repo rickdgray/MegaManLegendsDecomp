@@ -26,7 +26,7 @@ void func_80101C64(STAGE_SPIN *wp)
                 effect->be_flag = MOVE;
                 effect->id      = 0x18;
                 effect->type    = 0;
-                effect->value_C = wp->work_id;
+                effect->work_0  = wp->work_id;
             }
         }
     }

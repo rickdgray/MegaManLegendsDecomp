@@ -491,8 +491,8 @@ void func_80101FB4(STAGE_ROOM *wp)
                 ep->id       = 0x80;
                 ep->type     = 0x41;
                 ep->value_4  = 0;
-                ep->value_C  = 0;
-                ep->value_D  = 3;
+                ep->work_0   = 0;
+                ep->work_1   = 3;
                 ep->pos_38.x = D_8011A2D0[wp->frame_10 / 20 - 1].x + (rand() & 0x1F);
                 ep->pos_38.y = D_8011A2D0[wp->frame_10 / 20 - 1].y + (rand() & 0x1F);
                 ep->pos_38.z = D_8011A2D0[wp->frame_10 / 20 - 1].z - 0x1F;
@@ -511,8 +511,8 @@ void func_80101FB4(STAGE_ROOM *wp)
                 ep->id       = 0x80;
                 ep->value_4  = 0;
                 ep->type     = 0x40;
-                ep->value_C  = 0;
-                ep->value_D  = 0;
+                ep->work_0   = 0;
+                ep->work_1   = 0;
                 ep->pos_38.x = pos[rand() & 7].x;
                 ep->pos_38.y = pos[rand() & 7].y;
                 ep->pos_38.z = pos[rand() & 7].z;
@@ -2045,7 +2045,7 @@ void func_8010552C(ST0B_OBJ *wp)
                     ep->be_flag         = 9;
                     ep->id              = 0xF;
                     ep->type            = 3;
-                    ep->value_C         = 0;
+                    ep->work_0          = 0;
                     ep->sprite.pos_8[0] = ((STCOM_SVECTOR *)((uint8 *)wp + (joint << 3) + 0x180))->x;
                     ep->sprite.pos_8[1] = ((STCOM_SVECTOR *)((uint8 *)wp + (joint << 3) + 0x180))->y;
                     ep->sprite.pos_8[2] = ((STCOM_SVECTOR *)((uint8 *)wp + (joint << 3) + 0x180))->z;
@@ -2546,8 +2546,8 @@ void func_80106838(ST0B_JOINTED *wp)
         ep->be_flag         = MOVE | MODEL;
         ep->id              = 0x80;
         ep->type            = 0x42;
-        ep->value_C         = 1;
-        ep->value_D         = 2;
+        ep->work_0          = 1;
+        ep->work_1          = 2;
         ep->sprite.position = wp->joint_180[4];
     }
     wp->part_100[1].value_3 = -1;
@@ -2565,8 +2565,8 @@ void func_801068C8(ST0B_JOINTED *wp)
         ep->be_flag         = MOVE | MODEL;
         ep->id              = 0x80;
         ep->type            = 0x42;
-        ep->value_C         = 1;
-        ep->value_D         = 2;
+        ep->work_0          = 1;
+        ep->work_1          = 2;
         ep->sprite.position = wp->joint_180[6];
     }
     wp->part_100[3].value_3 = -1;
@@ -2584,8 +2584,8 @@ void func_80106958(ST0B_JOINTED *wp)
         ep->be_flag         = MOVE | MODEL;
         ep->id              = 0x80;
         ep->type            = 0x42;
-        ep->value_C         = 1;
-        ep->value_D         = 2;
+        ep->work_0          = 1;
+        ep->work_1          = 2;
         ep->sprite.position = wp->joint_180[8];
     }
     wp->part_100[6].value_3 = -1;
@@ -2602,8 +2602,8 @@ void func_801069E4(ST0B_JOINTED *wp)
         ep->be_flag         = MOVE | MODEL;
         ep->id              = 0x80;
         ep->type            = 0x42;
-        ep->value_C         = 1;
-        ep->value_D         = 2;
+        ep->work_0          = 1;
+        ep->work_1          = 2;
         ep->sprite.position = wp->joint_180[7];
     }
     wp->part_100[5].value_3 = -1;
@@ -2620,8 +2620,8 @@ void func_80106A70(ST0B_OBJ *wp)
         ep->be_flag         = MOVE | MODEL;
         ep->id              = 0x80;
         ep->type            = 0x42;
-        ep->value_C         = 1;
-        ep->value_D         = 2;
+        ep->work_0          = 1;
+        ep->work_1          = 2;
         ep->sprite.position = wp->value_450->position;
     }
     wp->value_450->be_flag &= ~TRANS;
@@ -2689,7 +2689,7 @@ void func_80106C90(ST0B_OBJ *wp)
         ep->be_flag           = MOVE | MODEL;
         ep->id                = 0x10;
         ep->type              = 0;
-        ep->value_C           = 0;
+        ep->work_0            = 0;
         ep->sprite.position   = wp->pos_3C8;
         ep->sprite.position.y = -1;
     }
@@ -2699,7 +2699,7 @@ void func_80106C90(ST0B_OBJ *wp)
         ep->be_flag           = MOVE | MODEL;
         ep->id                = 0x10;
         ep->type              = 1;
-        ep->value_C           = 0;
+        ep->work_0            = 0;
         ep->sprite.position   = wp->pos_3C8;
         ep->sprite.position.y = -1;
     }
@@ -2726,11 +2726,11 @@ void func_80106E4C(ST0B_OBJ *wp)
             ep->type    = 1;
             if (wp->value_45A != -1)
             {
-                ep->value_C = 1;
+                ep->work_0 = 1;
             }
             else
             {
-                ep->value_C = 2;
+                ep->work_0 = 2;
             }
             ep->sprite.position   = wp->position;
             ep->sprite.position.y = -1;
@@ -2752,7 +2752,7 @@ void func_80106F6C(ST0B_OBJ *wp)
         ep->be_flag           = MOVE | MODEL;
         ep->id                = 0x10;
         ep->type              = 0;
-        ep->value_C           = 0;
+        ep->work_0            = 0;
         ep->sprite.position   = wp->pos_3C8;
         ep->sprite.position.y = -1;
     }
@@ -2762,7 +2762,7 @@ void func_80106F6C(ST0B_OBJ *wp)
         ep->be_flag           = MOVE | MODEL;
         ep->id                = 0x10;
         ep->type              = 1;
-        ep->value_C           = 0;
+        ep->work_0            = 0;
         ep->sprite.position   = wp->pos_3C8;
         ep->sprite.position.y = -1;
     }

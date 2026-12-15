@@ -43,7 +43,7 @@ void stcom11_func_003C(STCOM11_WORK *wp)
             wp->routine_1  = 0;
             wp->routine_2  = 0;
             wp->routine_3  = 120;
-            wp->timer_E    = 0;
+            wp->timer      = 0;
             wp->velocity.x = (uint32)(-rsin(wp->angle_64) * 9) >> 10;
             wp->velocity.y = (pl->value_3EA - wp->position.y) / (((sint32)Obj_distance_xyz(wp, pl) + 36) / 36);
             wp->velocity.z = (uint32)(-rcos(wp->angle_64) * 9) >> 10;
@@ -56,7 +56,7 @@ void stcom11_func_003C(STCOM11_WORK *wp)
             wp->routine_3  = 60;
             wp->routine_1  = 0;
             wp->routine_2  = 0;
-            wp->timer_E    = 0;
+            wp->timer      = 0;
             wp->velocity.x = 0x200;
             wp->velocity.y = 0;
             wp->velocity.z = 0;
@@ -72,7 +72,7 @@ void stcom11_func_003C(STCOM11_WORK *wp)
             wp->routine_3  = 60;
             wp->routine_1  = 0;
             wp->routine_2  = 0;
-            wp->timer_E    = 0;
+            wp->timer      = 0;
             wp->velocity.y = 0;
             wp->velocity.z = 0;
             wp->accel.x    = 0;
@@ -121,7 +121,7 @@ void stcom11_func_0308(STCOM11_WORK *wp)
         wp->position_fixed.y += wp->velocity.y << 16;
         wp->position_fixed.z += (wp->velocity.z + wp->accel.z) << 16;
         func_80030150(&wp->position_fixed, &wp->position);
-        if (wp->timer_E == 0 || --wp->timer_E == 0)
+        if (wp->timer == 0 || --wp->timer == 0)
         {
             effect = func_80031618();
             if (effect != NULL)
@@ -129,11 +129,11 @@ void stcom11_func_0308(STCOM11_WORK *wp)
                 effect->be_flag         = MOVE;
                 effect->id              = 0xF;
                 effect->type            = 4;
-                effect->value_C         = 0;
+                effect->work_0          = 0;
                 effect->sprite.pos_8[0] = wp->sprite.pos_8[0];
                 effect->sprite.pos_8[1] = wp->sprite.pos_8[1];
                 effect->sprite.pos_8[2] = wp->sprite.pos_8[2];
-                wp->timer_E             = 2;
+                wp->timer               = 2;
             }
         }
         wp->sprite.pos_8[0] = wp->position.x;
@@ -180,7 +180,7 @@ void stcom11_func_0564(STCOM11_WORK *wp)
         wp->sprite.value_F  = stcom11_D_0014[wp->routine_2 + 1];
         wp->sprite.value_12 = (wp->sprite.value_12 + 8) & 0x3F;
         Obj_pos_set(wp, wp->velocity.x, wp->velocity.y, wp->velocity.z);
-        if (wp->timer_E == 0 || --wp->timer_E == 0)
+        if (wp->timer == 0 || --wp->timer == 0)
         {
             effect = func_80031618();
             if (effect != NULL)
@@ -188,11 +188,11 @@ void stcom11_func_0564(STCOM11_WORK *wp)
                 effect->be_flag         = MOVE;
                 effect->id              = 0xF;
                 effect->type            = 4;
-                effect->value_C         = 0;
+                effect->work_0          = 0;
                 effect->sprite.pos_8[0] = wp->sprite.pos_8[0];
                 effect->sprite.pos_8[1] = wp->sprite.pos_8[1];
                 effect->sprite.pos_8[2] = wp->sprite.pos_8[2];
-                wp->timer_E             = 2;
+                wp->timer               = 2;
             }
         }
         wp->sprite.pos_8[0] = wp->position.x;
@@ -239,7 +239,7 @@ void stcom11_func_077C(STCOM11_WORK *wp)
         wp->sprite.value_F  = stcom11_D_0014[wp->routine_2 + 1];
         wp->sprite.value_12 = (wp->sprite.value_12 + 8) & 0x3F;
         Obj_pos_set(wp, wp->velocity.x, wp->velocity.y, wp->velocity.z);
-        if (wp->timer_E == 0 || --wp->timer_E == 0)
+        if (wp->timer == 0 || --wp->timer == 0)
         {
             effect = func_80031618();
             if (effect != NULL)
@@ -247,11 +247,11 @@ void stcom11_func_077C(STCOM11_WORK *wp)
                 effect->be_flag         = MOVE;
                 effect->id              = 0xF;
                 effect->type            = 4;
-                effect->value_C         = 0;
+                effect->work_0          = 0;
                 effect->sprite.pos_8[0] = wp->sprite.pos_8[0];
                 effect->sprite.pos_8[1] = wp->sprite.pos_8[1];
                 effect->sprite.pos_8[2] = wp->sprite.pos_8[2];
-                wp->timer_E             = 2;
+                wp->timer               = 2;
             }
         }
         wp->sprite.pos_8[0] = wp->position.x;

@@ -143,7 +143,7 @@ void func_801023A4(STAGE_ROOM *wp)
         ST08_PL->flags_bd |= 0x10;
         ST08_PL->rot_440.x   = 0;
         ST08_PL->rot_440.z   = 0;
-        ST08_PL->value_A     = 0;
+        ST08_PL->routine_2   = 0;
         D_80118514           = 0;
         ST08_PL->pos_438.x   = ST08_PL->position.x;
         ST08_PL->pos_438.y   = ST08_PL->position.y;
@@ -380,7 +380,7 @@ void func_80102A24(STAGE_ROOM *wp)
             func_8001E390(0x2E8);
             func_80042314(&Player_work);
             D_800A395C = 1;
-            ST08_PL->value_A++;
+            ST08_PL->routine_2++;
             func_80039820();
             wp->flags_0 = 0;
             break;

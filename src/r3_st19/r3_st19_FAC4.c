@@ -17,12 +17,12 @@ void func_8010FB3C(ST19_TRAIL *wp)
     uint8 *trail;
 
     wp->routine_0 = 1;
-    wp->timer_D   = 1;
+    wp->timer     = 1;
     wp->routine_1 = 0;
     wp->routine_2 = 0;
     wp->routine_3 = 0;
     wp->type_F    = 0;
-    wp->frame_E   = wp->work_0 * 4;
+    wp->frame     = wp->work_0 * 4;
     i             = 0;
     wp->x_1C      = D_80118388[wp->work_0].x;
     trail         = wp->trail_28[0];
@@ -41,7 +41,7 @@ void func_8010FBF4(ST19_TRAIL *wp)
 {
     if (STAGE_FRAME & 1)
     {
-        wp->frame_E++;
+        wp->frame++;
     }
     if (D_8011835C[wp->work_0][0] <= STAGE_SCENE_BYTE(8))
     {
@@ -53,7 +53,7 @@ void func_8010FC58(ST19_TRAIL *wp)
 {
     if (STAGE_FRAME & 1)
     {
-        wp->frame_E++;
+        wp->frame++;
     }
     func_8010FCD4(wp);
     if (STAGE_SCENE_BYTE(8) == D_8011835C[wp->work_0][1])
@@ -90,7 +90,7 @@ void func_8010FCD4(ST19_TRAIL *wp)
             trail[i][0] = 0;
         }
         shade   = 0x40 - (trail[i][0] >> 3) * 4;
-        radius  = (rsin((wp->frame_E & 0x7F) << 5) * 60 >> 12) + 0x50;
+        radius  = (rsin((wp->frame & 0x7F) << 5) * 60 >> 12) + 0x50;
         angle   = trail[i][0] * 8;
         size    = (trail[i][0] >> 1) + 0x14;
         pos.v.x = wp->x_1C + (rsin(angle) * radius >> 12);
@@ -129,7 +129,7 @@ void func_8010FEC4(ST19_PROP *wp)
     wp->work_1    = 0;
     wp->work_2    = 0;
     wp->work_3    = 0;
-    rec           = &D_801183C0[wp->index_C];
+    rec           = &D_801183C0[wp->index];
     rot.x         = rec->rot_x;
     rot.y         = rec->rot_y;
     rot.z         = rec->rot_z;
@@ -169,7 +169,7 @@ void func_8010FFF8(STAGE_FX *wp)
 
 void func_80110040(STAGE_FX *wp)
 {
-    if (wp->timer_D == 0)
+    if (wp->timer == 0)
     {
         D_801184A0[wp->routine_0](wp);
     }
@@ -196,8 +196,8 @@ void func_801100AC(ST19_FX *wp)
                 ep->id       = wp->id;
                 ep->type     = wp->type;
                 ep->work_0   = wp->work_0;
-                ep->timer_D  = 1;
-                ep->frame_E  = 0x40;
+                ep->timer    = 1;
+                ep->frame    = 0x40;
                 ep->type_F   = wp->type_F;
                 ep->x_1C     = D_801184B0[index].x - (rand() & 0x7F);
                 ep->z_20     = D_801184B0[index].z - (rand() & 0x7F);
@@ -222,7 +222,7 @@ void func_80110220(ST19_FX *wp)
 {
     sint8 index;
 
-    if (wp->frame_E > 0)
+    if (wp->frame > 0)
     {
         index = wp->work_0 + wp->type * 2;
         wp->x_1C += D_801184B0[index].dx_9 + (D_801184B0[index].mask_x_D & rand());
@@ -230,7 +230,7 @@ void func_80110220(ST19_FX *wp)
         wp->z_20 += D_801184B0[index].dz_B + (D_801184B0[index].mask_z_F & rand());
         wp->w_24 += D_801184B0[index].dw_C;
         wp->color_18 += 0xFFFEFEFF;
-        wp->frame_E--;
+        wp->frame--;
     }
     else
     {
@@ -746,10 +746,10 @@ void func_8011125C(STAGE_ROOM *wp)
                 fx->be_flag = MOVE;
                 fx->id      = 5;
                 fx->work_0  = 5;
-                fx->frame_E = 2;
+                fx->frame   = 2;
                 fx->x_1C    = 0x1C2;
                 fx->y_1E    = -0x26E;
-                fx->timer_D = 0;
+                fx->timer   = 0;
                 fx->z_20    = 0x1D;
             }
             fx = (STAGE_FX *)func_80031618();
@@ -758,10 +758,10 @@ void func_8011125C(STAGE_ROOM *wp)
                 fx->be_flag = MOVE;
                 fx->id      = 5;
                 fx->work_0  = 5;
-                fx->frame_E = 2;
+                fx->frame   = 2;
                 fx->x_1C    = 0x1C2;
                 fx->y_1E    = -0x26E;
-                fx->timer_D = 0;
+                fx->timer   = 0;
                 fx->z_20    = -0x20;
             }
             break;

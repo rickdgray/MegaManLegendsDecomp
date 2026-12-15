@@ -29,11 +29,11 @@ struct STCOM21_WORK
     uint8 routine_0;       // 08
     uint8 routine_1;       // 09
     uint8 routine_2;       // 0A
-    uint8 value_B;         // 0B: message (villager), lid frame (chest)
-    sint8 value_C;         // 0C: flags (villager), scene flag - 0x400 (chest)
-    sint8 value_D;         // 0D: contents' kind
-    sint8 value_E;         // 0E: timer (villager), contents (chest)
-    sint8 value_F;         // 0F: rotation
+    uint8 routine_3;       // 0B: message (villager), lid frame (chest)
+    sint8 work_0;          // 0C: flags (villager), scene flag - 0x400 (chest)
+    sint8 work_1;          // 0D: contents' kind
+    sint8 work_2;          // 0E: timer (villager), contents (chest)
+    sint8 work_3;          // 0F: rotation
     void *model_10;        // 10
     uint8 reserved14[4];   // 14
     STCOM21_MATRIX matrix; // 18
@@ -59,7 +59,16 @@ typedef struct
     uint8 id;                          // 02
     uint8 type;                        // 03
     uint8 handler;                     // 04
-    uint8 reserved05[0xF];             // 05
+    uint8 reserved05[3];               // 05
+    uint8 routine_0;                   // 08
+    uint8 routine_1;                   // 09
+    uint8 routine_2;                   // 0A
+    uint8 routine_3;                   // 0B
+    uint8 work_0;                      // 0C
+    uint8 work_1;                      // 0D
+    uint8 work_2;                      // 0E
+    uint8 work_3;                      // 0F
+    uint8 reserved10[4];               // 10
     STCOM_SVECTOR position;            // 14
     STCOM_FIXED_VECTOR position_fixed; // 1C
     uint8 reserved2C[0x28];            // 2C

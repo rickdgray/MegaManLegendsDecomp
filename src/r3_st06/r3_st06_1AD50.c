@@ -112,10 +112,10 @@ void func_8011B00C(ST06_EVENT *wp)
             fx->be_flag   = MOVE;
             fx->id        = 0xC;
             fx->type      = 0;
-            fx->value_C   = 0;
-            fx->value_D   = 0;
-            fx->timer_E   = i;
-            fx->value_F   = 0;
+            fx->work_0    = 0;
+            fx->work_1    = 0;
+            fx->timer     = i;
+            fx->work_3    = 0;
             fx->routine_1 = 6 - i * 2;
             fx->routine_2 = 0;
         }
@@ -222,27 +222,27 @@ void func_8011B4E0(sint32 level)
 
     if (level < 0x9C)
     {
-        D_8012BB20[0]->value_F = 1;
+        D_8012BB20[0]->work_3 = 1;
     }
     if (level < 0x7D)
     {
-        D_8012BB20[1]->value_F = 1;
+        D_8012BB20[1]->work_3 = 1;
     }
     if (level < 0x5E)
     {
-        D_8012BB20[2]->value_F = 1;
+        D_8012BB20[2]->work_3 = 1;
     }
     if (level < 0x3E)
     {
-        D_8012BB20[3]->value_F = 1;
+        D_8012BB20[3]->work_3 = 1;
     }
     if (level < 0x1F)
     {
-        D_8012BB20[4]->value_F = 1;
+        D_8012BB20[4]->work_3 = 1;
     }
     if (level == 0)
     {
-        D_8012BB20[5]->value_F = 1;
+        D_8012BB20[5]->work_3 = 1;
         for (i = 0; i < 6; i++)
         {
             D_8012BB20[i]->sprite.value_12 = 1;

@@ -17,16 +17,18 @@ typedef struct
 {
     uint8 be_flag;          // 00
     uint8 work_id;          // 01
-    uint8 reserved02;       // 02
+    uint8 id;               // 02
     uint8 type;             // 03
     uint8 reserved04[4];    // 04
     uint8 routine_0;        // 08
     uint8 routine_1;        // 09
-    uint8 reserved0A[2];    // 0A
-    sint8 script_C;         // 0C: index into stcom29_D_00BC
-    sint8 step_D;           // 0D
-    sint8 timer_E;          // 0E
-    uint8 reserved0F[0x11]; // 0F
+    uint8 routine_2;        // 0A
+    uint8 routine_3;        // 0B
+    sint8 script;           // 0x0C: index into stcom29_D_00BC (Capcom: work_0)
+    sint8 step;             // 0x0D (Capcom: work_1)
+    sint8 timer;            // 0x0E (Capcom: work_2)
+    uint8 work_3;           // 0F
+    uint8 reserved10[0x10]; // 10
     uint32 key_20;          // 20: the model (Stage_hed_model_get)
 } STCOM29_WORK;
 
@@ -35,12 +37,13 @@ typedef struct
 {
     uint8 be_flag;       // 00
     uint8 work_id;       // 01
-    uint8 reserved02;    // 02
+    uint8 id;            // 02
     uint8 type;          // 03
     uint8 reserved04[4]; // 04
     uint8 routine_0;     // 08
     uint8 routine_1;     // 09
-    uint8 reserved0A[2]; // 0A
+    uint8 routine_2;     // 0A
+    uint8 routine_3;     // 0B
     uint8 step_C[5];     // 0C: each layer's step in stcom29_D_0110
     uint8 timer_11[5];   // 11
     uint8 reserved16[6]; // 16

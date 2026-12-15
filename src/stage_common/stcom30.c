@@ -99,10 +99,10 @@ void stcom30_func_0000(STCOM30_WORK *wp)
             stcom30_func_02B4(wp, spawn);
             func_80031A4C(wp);
         }
-        else if (Game_work.value_50 == 0x14 && wp->spawned_9 == 0)
+        else if (Game_work.value_50 == 0x14 && wp->routine_1 == 0)
         {
             stcom30_func_0570(wp, spawn);
-            wp->spawned_9 = 1;
+            wp->routine_1 = 1;
         }
         return;
     }
@@ -142,10 +142,10 @@ void stcom30_func_02B4(STCOM30_WORK *wp, STCOM30_SPAWN *spawn)
                     obj->handler          = spawn->value_4;
                     obj->value_5          = spawn->value_5;
                     obj->rotation.y       = spawn->rotation_7 << 4;
-                    obj->value_C          = spawn->value_8;
-                    obj->value_D          = spawn->value_9;
-                    obj->value_E          = spawn->value_A;
-                    obj->value_F          = spawn->value_B;
+                    obj->work_0           = spawn->value_8;
+                    obj->work_1           = spawn->value_9;
+                    obj->work_2           = spawn->value_A;
+                    obj->work_3           = spawn->value_B;
                     obj->position.x       = spawn->pos_C.x;
                     obj->position.y       = spawn->pos_C.y;
                     obj->position.z       = spawn->pos_C.z;
@@ -182,10 +182,10 @@ void stcom30_func_02B4(STCOM30_WORK *wp, STCOM30_SPAWN *spawn)
                         obj->handler          = spawn->value_4;
                         obj->value_5          = spawn->value_5;
                         obj->rotation.y       = spawn->rotation_7 << 4;
-                        obj->value_C          = spawn->value_8;
-                        obj->value_D          = spawn->value_9;
-                        obj->value_E          = spawn->value_A;
-                        obj->value_F          = spawn->value_B;
+                        obj->work_0           = spawn->value_8;
+                        obj->work_1           = spawn->value_9;
+                        obj->work_2           = spawn->value_A;
+                        obj->work_3           = spawn->value_B;
                         obj->position.x       = spawn->pos_C.x;
                         obj->position.y       = spawn->pos_C.y;
                         obj->position.z       = spawn->pos_C.z;
@@ -205,10 +205,10 @@ void stcom30_func_02B4(STCOM30_WORK *wp, STCOM30_SPAWN *spawn)
                     obj50->type     = spawn->value_3;
                     obj50->value_4  = spawn->value_4;
                     obj50->value_5  = spawn->value_5;
-                    obj50->value_C  = spawn->value_8;
-                    obj50->value_D  = spawn->value_9;
-                    obj50->value_E  = spawn->value_A;
-                    obj50->value_F  = spawn->value_B;
+                    obj50->work_0   = spawn->value_8;
+                    obj50->work_1   = spawn->value_9;
+                    obj50->work_2   = spawn->value_A;
+                    obj50->work_3   = spawn->value_B;
                     obj50->pos_38.x = spawn->pos_C.x;
                     obj50->pos_38.y = spawn->pos_C.y;
                     obj50->pos_38.z = spawn->pos_C.z;
@@ -238,10 +238,10 @@ void stcom30_func_0570(STCOM30_WORK *wp, STCOM30_SPAWN *spawn)
                 obj->handler          = spawn->value_4;
                 obj->value_5          = spawn->value_5;
                 obj->rotation.y       = spawn->rotation_7 << 4;
-                obj->value_C          = spawn->value_8;
-                obj->value_D          = spawn->value_9;
-                obj->value_E          = spawn->value_A;
-                obj->value_F          = spawn->value_B;
+                obj->work_0           = spawn->value_8;
+                obj->work_1           = spawn->value_9;
+                obj->work_2           = spawn->value_A;
+                obj->work_3           = spawn->value_B;
                 obj->position.x       = spawn->pos_C.x;
                 obj->position.y       = spawn->pos_C.y;
                 obj->position.z       = spawn->pos_C.z;
@@ -260,10 +260,10 @@ void stcom30_func_0570(STCOM30_WORK *wp, STCOM30_SPAWN *spawn)
                 obj50->type     = spawn->value_3;
                 obj50->value_4  = spawn->value_4;
                 obj50->value_5  = spawn->value_5;
-                obj50->value_C  = spawn->value_8;
-                obj50->value_D  = spawn->value_9;
-                obj50->value_E  = spawn->value_A;
-                obj50->value_F  = spawn->value_B;
+                obj50->work_0   = spawn->value_8;
+                obj50->work_1   = spawn->value_9;
+                obj50->work_2   = spawn->value_A;
+                obj50->work_3   = spawn->value_B;
                 obj50->pos_38.x = spawn->pos_C.x;
                 obj50->pos_38.y = spawn->pos_C.y;
                 obj50->pos_38.z = spawn->pos_C.z;

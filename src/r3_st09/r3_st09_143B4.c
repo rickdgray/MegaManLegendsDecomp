@@ -9,8 +9,8 @@ void func_801143B4(ST09_PART *wp)
 
 void func_80114400(ST09_PART *wp)
 {
-    wp->ctl.parent_34 = func_80036294(wp->parent_C);
-    if (!(wp->flags_E & 1))
+    wp->ctl.parent_34 = func_80036294(wp->parent);
+    if (!(wp->flags & 1))
     {
         wp->be_flag |= TRANS;
     }
@@ -20,7 +20,7 @@ void func_80114400(ST09_PART *wp)
     wp->value_70                = 0;
     wp->value_74                = 0;
     wp->model_88                = ((STAGE_OBJ *)wp->ctl.parent_34)->model_88;
-    wp->pos_AC.pad              = wp->index_D;
+    wp->pos_AC.pad              = wp->index;
     wp->ctl.flags_0             = 0x10;
     *(uint32 *)&wp->ctl.timer_4 = 0;
     *(uint32 *)&wp->ctl.value_8 = 0;
@@ -45,9 +45,9 @@ void func_801144E8(ST09_PART *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
     ctl                     = &wp->ctl;
-    if (wp->flags_E & 0x20)
+    if (wp->flags & 0x20)
     {
-        wp->flags_E &= ~0x20;
+        wp->flags &= ~0x20;
         wp->color_B4 = 0xFFFFFF;
     }
     else
@@ -57,13 +57,13 @@ void func_801144E8(ST09_PART *wp)
     ctl->random_2 = rand();
     if ((wp->be_flag & TRANS) && (ctl->flags_0 & 0x10))
     {
-        wp->position         = ctl->parent_34->joint_180[wp->index_D];
+        wp->position         = ctl->parent_34->joint_180[wp->index];
         wp->position_fixed.x = wp->position.x << 16;
         wp->position_fixed.y = wp->position.y << 16;
         wp->position_fixed.z = wp->position.z << 16;
         wp->pos_AC           = wp->position;
-        wp->matrix_8C        = ctl->parent_34->joint_240[wp->index_D];
-        wp->pos_AC.pad       = wp->index_D;
+        wp->matrix_8C        = ctl->parent_34->joint_240[wp->index];
+        wp->pos_AC.pad       = wp->index;
     }
     if (ctl->flags_0 & 2)
     {
@@ -83,7 +83,7 @@ void func_801144E8(ST09_PART *wp)
     if (!(ctl->flags_0 & 0x10))
     {
         wp->pos_AC      = wp->position;
-        wp->pos_AC.pad  = wp->index_D;
+        wp->pos_AC.pad  = wp->index;
         D_8011E988[0].x = wp->rotation.z;
         D_8011E988[0].y = wp->rotation.x;
         D_8011E988[0].z = wp->rotation.y;
@@ -151,7 +151,7 @@ void func_80114A18(ST09_PART *wp)
             // A one-pass block (likely a macro body) weights wp_pos's references so it takes s1.
             do
             {
-                if (wp->flags_E & 0x40)
+                if (wp->flags & 0x40)
                 {
                     Obj_pos_set(pl, 0, 0, 0x800);
                 }
@@ -197,7 +197,7 @@ void func_80114A18(ST09_PART *wp)
                 fx->sprite.position = wp->position;
             }
             wp->be_flag &= ~TRANS;
-            wp->flags_E |= 1;
+            wp->flags |= 1;
             ctl->flags_0 = (ctl->flags_0 | 1) & ~0x5E;
             break;
     }
@@ -247,7 +247,7 @@ void func_80114D5C(ST09_PART *wp)
                 fx->sprite.position = wp->position;
             }
             wp->be_flag &= ~TRANS;
-            wp->flags_E |= 1;
+            wp->flags |= 1;
             ctl->flags_0 = (ctl->flags_0 | 1) & ~0x5E;
             break;
     }
@@ -325,7 +325,7 @@ void func_80115014(ST09_PART *wp)
             wp->rotation.x = 0;
             wp->rotation.y = ctl->parent_34->rotation.y;
             wp->rotation.z = 0xC00;
-            wp->flags_E |= 0x10;
+            wp->flags |= 0x10;
             ctl->timer_4 = 10;
             ctl->count_6 = 0;
             ctl->flags_0 = (ctl->flags_0 & ~0x10) | 0x48;
@@ -378,7 +378,7 @@ void func_80115014(ST09_PART *wp)
                 if ((sint16)ctl->timer_4 == 0)
                 {
                     wp->routine_2 = 5;
-                    wp->flags_E |= 4;
+                    wp->flags |= 4;
                     func_800398E0(0xA);
                     Sound_call2(0xC6, &wp->position);
                 }
@@ -395,22 +395,22 @@ void func_80115014(ST09_PART *wp)
             if (hit & 0x3F00)
             {
                 wp->routine_2 = 5;
-                wp->flags_E |= 4;
+                wp->flags |= 4;
                 func_800398E0(0xA);
                 Sound_call2(0xC6, &wp->position);
             }
             if (wp->velocity.x == 0)
             {
                 wp->routine_2 = 5;
-                wp->flags_E |= 4;
+                wp->flags |= 4;
             }
             break;
         case 5:
-            if (!(wp->flags_E & 8))
+            if (!(wp->flags & 8))
             {
                 break;
             }
-            turn           = Muku(&ctl->parent_34->joint_180[wp->index_D], &wp->position, wp->rotation.y, 0x20);
+            turn           = Muku(&ctl->parent_34->joint_180[wp->index], &wp->position, wp->rotation.y, 0x20);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
             if (turn != 0)
             {
@@ -421,7 +421,7 @@ void func_80115014(ST09_PART *wp)
             fixed                = wp->position_fixed;
             rot                  = wp->rotation;
             wp->rotation         = ctl->parent_34->rotation;
-            wp->position         = ctl->parent_34->joint_180[wp->index_D];
+            wp->position         = ctl->parent_34->joint_180[wp->index];
             wp->position_fixed.x = wp->position.x << 16;
             wp->position_fixed.y = wp->position.y << 16;
             wp->position_fixed.z = wp->position.z << 16;
@@ -446,9 +446,9 @@ void func_80115014(ST09_PART *wp)
                 break;
             }
             wp->routine_2  = 7;
-            wp->velocity.x = (ctl->parent_34->joint_180[wp->index_D].x - wp->position.x) / 16;
-            wp->velocity.y = (ctl->parent_34->joint_180[wp->index_D].y - wp->position.y) / 16;
-            wp->velocity.z = (ctl->parent_34->joint_180[wp->index_D].z - wp->position.z) / 16;
+            wp->velocity.x = (ctl->parent_34->joint_180[wp->index].x - wp->position.x) / 16;
+            wp->velocity.y = (ctl->parent_34->joint_180[wp->index].y - wp->position.y) / 16;
+            wp->velocity.z = (ctl->parent_34->joint_180[wp->index].z - wp->position.z) / 16;
             ctl->timer_4   = 0x10;
             // fall through
         case 7:
@@ -470,7 +470,7 @@ void func_80115014(ST09_PART *wp)
             if ((sint16)--ctl->timer_4 < 0)
             {
                 ctl->flags_0 = (ctl->flags_0 | 0x11) & ~0x48;
-                wp->flags_E  = (wp->flags_E | 2) & ~0x18;
+                wp->flags    = (wp->flags | 2) & ~0x18;
             }
             else if (ctl->timer_4 & 1)
             {

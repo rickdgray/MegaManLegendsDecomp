@@ -148,9 +148,9 @@ typedef struct
     uint8 routine_1;                        // 09
     uint8 routine_2;                        // 0A
     uint8 routine_3;                        // 0B
-    sint8 parent_C;                         // 0C: the object it belongs to (Capcom: work_0)
-    sint8 owner_D;                          // 0D: the object whose bones place it (Capcom: work_1)
-    uint8 flags_E;                          // 0E (Capcom: work_2)
+    sint8 parent;                           // 0x0C: the object it belongs to (Capcom: work_0)
+    sint8 owner;                            // 0x0D: the object whose bones place it (Capcom: work_1)
+    uint8 flags;                            // 0x0E (Capcom: work_2)
     uint8 work_3;                           // 0F
     sint32 value_10;                        // 10
     STCOM_SVECTOR position;                 // 14
@@ -199,11 +199,17 @@ typedef struct
 {
     sint8 be_flag;              // 00
     uint8 work_id;              // 01
-    uint8 reserved02[10];       // 02
-    sint8 flags_C;              // 0C
+    uint8 id;                   // 02
+    uint8 type;                 // 03
+    uint8 reserved04[4];        // 04
+    uint8 routine_0;            // 08
+    uint8 routine_1;            // 09
+    uint8 routine_2;            // 0A
+    uint8 routine_3;            // 0B
+    sint8 flags;                // 0x0C (Capcom: work_0)
     sint8 arm_D;                // 0D
     sint8 arm_E;                // 0E
-    sint8 timer_F;              // 0F
+    sint8 timer;                // 0x0F (Capcom: work_3)
     uint8 reserved10[0x5E];     // 10
     sint16 life_6E;             // 6E
     uint8 reserved70[0x42];     // 70
@@ -233,7 +239,14 @@ typedef struct
     uint8 id;                          // 02
     uint8 type;                        // 03
     uint8 value_4;                     // 04
-    uint8 reserved05[0xA];             // 05
+    uint8 reserved05[3];               // 05
+    uint8 routine_0;                   // 08
+    uint8 routine_1;                   // 09
+    uint8 routine_2;                   // 0A
+    uint8 routine_3;                   // 0B
+    uint8 work_0;                      // 0C
+    uint8 work_1;                      // 0D
+    uint8 work_2;                      // 0E
     sint8 type_F;                      // 0F: 0x10 or 9
     uint8 reserved10[4];               // 10
     STCOM_SVECTOR position;            // 14

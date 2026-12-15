@@ -46,11 +46,11 @@ struct STCOM22_WORK
     uint8 routine_0;       // 08
     uint8 routine_1;       // 09
     uint8 routine_2;       // 0A
-    uint8 value_B;         // 0B
-    sint8 value_C;         // 0C
-    sint8 value_D;         // 0D
-    sint8 value_E;         // 0E: lift speed
-    sint8 value_F;         // 0F
+    uint8 routine_3;       // 0B
+    sint8 work_0;          // 0C
+    sint8 work_1;          // 0D
+    sint8 work_2;          // 0E: lift speed
+    sint8 work_3;          // 0F
     void *model_10;        // 10
     uint8 reserved14[4];   // 14
     STCOM22_MATRIX matrix; // 18
@@ -72,10 +72,18 @@ typedef struct
 {
     uint8 be_flag;                     // 00
     uint8 work_id;                     // 01
-    uint8 reserved02[6];               // 02
+    uint8 id;                          // 02
+    uint8 type;                        // 03
+    uint8 reserved04[4];               // 04
     uint8 routine_0;                   // 08
     uint8 routine_1;                   // 09
-    uint8 reserved0A[0xA];             // 0A
+    uint8 routine_2;                   // 0A
+    uint8 routine_3;                   // 0B
+    uint8 work_0;                      // 0C
+    uint8 work_1;                      // 0D
+    uint8 work_2;                      // 0E
+    uint8 work_3;                      // 0F
+    uint8 reserved10[4];               // 10
     STCOM_SVECTOR position;            // 14
     STCOM_FIXED_VECTOR position_fixed; // 1C
     uint8 reserved2C[0x28];            // 2C
