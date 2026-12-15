@@ -21,19 +21,19 @@ typedef union
 
 struct STCOM21_WORK
 {
-    uint8 flags_0;         // 00
-    uint8 index_1;         // 01: pool id and slot
-    uint8 kind_2;          // 02
-    uint8 variant_3;       // 03
+    uint8 be_flag;         // 00
+    uint8 work_id;         // 01: pool id and slot
+    uint8 id;              // 02
+    uint8 type;            // 03
     uint8 reserved04[4];   // 04
     uint8 routine_0;       // 08
     uint8 routine_1;       // 09
     uint8 routine_2;       // 0A
-    uint8 value_B;         // 0B: message (villager), lid frame (chest)
-    sint8 value_C;         // 0C: flags (villager), scene flag - 0x400 (chest)
-    sint8 value_D;         // 0D: contents' kind
-    sint8 value_E;         // 0E: timer (villager), contents (chest)
-    sint8 value_F;         // 0F: rotation
+    uint8 routine_3;       // 0B: message (villager), lid frame (chest)
+    sint8 work_0;          // 0C: flags (villager), scene flag - 0x400 (chest)
+    sint8 work_1;          // 0D: contents' kind
+    sint8 work_2;          // 0E: timer (villager), contents (chest)
+    sint8 work_3;          // 0F: rotation
     void *model_10;        // 10
     uint8 reserved14[4];   // 14
     STCOM21_MATRIX matrix; // 18
@@ -54,12 +54,21 @@ typedef void (*STCOM21_FUNC)(STCOM21_WORK *wp);
 // A 0x3C0-byte work slot (func_80031418) as stcom21_func_1908 sets it up.
 typedef struct
 {
-    uint8 flags_0;                     // 00
-    uint8 index_1;                     // 01
-    uint8 kind_2;                      // 02
-    uint8 value_3;                     // 03
-    uint8 handler_4;                   // 04
-    uint8 reserved05[0xF];             // 05
+    uint8 be_flag;                     // 00
+    uint8 work_id;                     // 01
+    uint8 id;                          // 02
+    uint8 type;                        // 03
+    uint8 handler;                     // 04
+    uint8 reserved05[3];               // 05
+    uint8 routine_0;                   // 08
+    uint8 routine_1;                   // 09
+    uint8 routine_2;                   // 0A
+    uint8 routine_3;                   // 0B
+    uint8 work_0;                      // 0C
+    uint8 work_1;                      // 0D
+    uint8 work_2;                      // 0E
+    uint8 work_3;                      // 0F
+    uint8 reserved10[4];               // 10
     STCOM_SVECTOR position;            // 14
     STCOM_FIXED_VECTOR position_fixed; // 1C
     uint8 reserved2C[0x28];            // 2C
@@ -80,7 +89,7 @@ extern STCOM21_FUNC stcom21_D_000C[];   // villager: routine_1 (talking)
 extern uint32 stcom21_D_001C[];         // villager's model
 extern STCOM21_OFFSET stcom21_D_0028[]; // villager: where its effect appears, by direction
 extern STCOM21_FUNC stcom21_D_0038[];   // chest: routine_0
-extern STCOM21_FUNC stcom21_D_0044[];   // chest: by variant_3
+extern STCOM21_FUNC stcom21_D_0044[];   // chest: by type
 extern STCOM21_FUNC stcom21_D_0050[];   // chest: routine_1
 extern uint32 stcom21_D_005C[];         // chest's model
 extern uint16 stcom21_D_0068[];         // lid angles

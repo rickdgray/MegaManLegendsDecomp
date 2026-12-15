@@ -13,7 +13,7 @@ void func_8010702C(STAGE_OBJ *wp)
     switch (wp->routine_0)
     {
         case 0:
-            wp->flags_0 |= 2;
+            wp->be_flag |= TRANS;
             Model_work_init(wp, NULL);
             wp->scale.words[0] = 0x02000200;
             wp->scale.words[1] = 0x200;
@@ -202,7 +202,7 @@ void func_8010761C(STAGE_OBJ *wp)
     switch (wp->routine_0)
     {
         case 0:
-            wp->flags_0 |= 2;
+            wp->be_flag |= TRANS;
             Model_work_init(wp, NULL);
             wp->scale.words[0]          = 0x2000200;
             wp->scale.words[1]          = 0x200;
@@ -211,8 +211,8 @@ void func_8010761C(STAGE_OBJ *wp)
             wp->value_44.words.fraction = 0;
             wp->value_44.words.integer  = 0;
             wp->value_48.words.fraction = 0;
-            wp->u_C.b.byte_C            = 0;
-            wp->u_C.b.byte_D            = 0;
+            wp->u_C.b.work_0            = 0;
+            wp->u_C.b.work_1            = 0;
             func_80107478(lips, 0);
             func_80107498(lips, 0);
             func_800322A8(wp, 1, 0);
@@ -284,7 +284,7 @@ void func_8010787C(STAGE_OBJ *wp)
 
     face = &wp->u_4E0.face16;
     D_8011B648[wp->routine_1](wp);
-    if (wp->u_C.b.byte_D == 0)
+    if (wp->u_C.b.work_1 == 0)
     {
         func_80032488(wp);
     }
@@ -295,11 +295,11 @@ void func_801078F0(STAGE_OBJ *wp)
 {
     wp->scale.words[0] = 0x02000200;
     wp->scale.words[1] = 0x42100200;
-    wp->flags_0        = (uint8)wp->flags_0 | 2;
+    wp->be_flag        = (uint8)wp->be_flag | 2;
     Model_work_init(wp, NULL);
     func_800322A8(wp, 1, 0);
     func_80107AA4(wp, &wp->u_4E0.face16, 6);
-    wp->u_C.b.byte_D = 0;
+    wp->u_C.b.work_1 = 0;
     wp->routine_1++;
 }
 
@@ -394,7 +394,7 @@ void func_80107C38(STAGE_OBJ *wp)
     switch (wp->routine_0)
     {
         case 0:
-            wp->flags_0 |= 2;
+            wp->be_flag |= TRANS;
             Model_work_init(wp, NULL);
             wp->scale.words[0]     = 0x02000200;
             wp->scale.words[1]     = 0x200;
@@ -515,7 +515,7 @@ void func_80108040(STAGE_OBJ *wp)
     switch (wp->routine_0)
     {
         case 0:
-            wp->flags_0 |= 2;
+            wp->be_flag |= TRANS;
             Model_work_init(wp, NULL);
             wp->scale.words[0]     = 0x02000200;
             wp->scale.words[1]     = 0x200;
@@ -703,7 +703,7 @@ void func_80108668(STAGE_OBJ *wp)
     switch (wp->routine_0)
     {
         case 0:
-            wp->flags_0 |= 2;
+            wp->be_flag |= TRANS;
             Model_work_init(wp, NULL);
             wp->scale.words[0]   = 0x02000200;
             wp->scale.words[1]   = 0x200;
@@ -712,8 +712,8 @@ void func_80108668(STAGE_OBJ *wp)
             wp->value_44.half[0] = 0;
             wp->value_44.half[1] = 0;
             wp->value_48.half[0] = 0;
-            wp->u_C.b.byte_C     = 0;
-            wp->u_C.b.byte_D     = 0;
+            wp->u_C.b.work_0     = 0;
+            wp->u_C.b.work_1     = 0;
             func_801084C4(lips, 0);
             func_801084E4(lips, 0);
             func_800322A8(wp, 3, 0);
@@ -761,7 +761,7 @@ void func_80108864(STAGE_OBJ *wp)
     switch (temp_v1)
     {
         case 0:
-            wp->flags_0 |= 2;
+            wp->be_flag |= TRANS;
             Model_work_init(wp, NULL);
             wp->scale.words[0]          = 0x02000200;
             wp->scale.words[1]          = 0x200;
@@ -770,8 +770,8 @@ void func_80108864(STAGE_OBJ *wp)
             wp->value_44.words.fraction = 0;
             wp->value_44.words.integer  = 0;
             wp->value_48.words.fraction = 0;
-            wp->u_C.b.byte_C            = 0;
-            wp->u_C.b.byte_D            = 0;
+            wp->u_C.b.work_0            = 0;
+            wp->u_C.b.work_1            = 0;
             func_800322A8(wp, 1, 0);
             wp->routine_0++;
             return;
@@ -786,7 +786,7 @@ void func_80108998(STAGE_OBJ *wp)
 {
     if (wp->routine_0 == 0)
     {
-        wp->flags_0 = (uint8)wp->flags_0 | 2;
+        wp->be_flag = (uint8)wp->be_flag | 2;
         Model_work_init(wp, NULL);
         wp->scale.words[0] = 0x02000200;
         wp->scale.words[1] = 0x42100200;
@@ -821,7 +821,7 @@ void func_80108A28(STAGE_OBJ *wp)
 
 void func_80108B28(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
 {
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     Model_work_init(wp, NULL);
     wp->scale.words[0] = 0x02000200;
     wp->scale.words[1] = 0x200;

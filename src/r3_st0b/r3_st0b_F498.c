@@ -12,12 +12,12 @@ void func_8010F498(STAGE_OBJ *wp)
 void func_8010F534(STCOM18_WORK *wp)
 {
     wp->sprite.value_12 = 0;
-    wp->flags_0 |= 0x22;
-    if (!(wp->flags_F & 1))
+    wp->be_flag |= 0x22;
+    if (!(wp->flags & 1))
     {
         wp->sprite.value_E = 0x40;
         wp->sprite.value_F = 0x80;
-        if (!(wp->flags_F & 0x10))
+        if (!(wp->flags & 0x10))
         {
             wp->sprite.color_4.word = 0x2C808080;
         }
@@ -29,7 +29,7 @@ void func_8010F534(STCOM18_WORK *wp)
     }
     else
     {
-        if (!(wp->flags_F & 8))
+        if (!(wp->flags & 8))
         {
             wp->sprite.value_E = D_8011B61C[0].a;
             wp->sprite.value_F = D_8011B61C[0].b;
@@ -45,35 +45,35 @@ void func_8010F534(STCOM18_WORK *wp)
     wp->sprite.pos_8[0] = wp->position.x;
     wp->sprite.pos_8[1] = wp->position.y;
     wp->sprite.pos_8[2] = wp->position.z;
-    if (!(wp->flags_F & 2))
+    if (!(wp->flags & 2))
     {
         wp->sprite.value_10 = 0x20;
-        if (!(wp->flags_F & 0x10))
+        if (!(wp->flags & 0x10))
         {
-            wp->kind_E = 4;
+            wp->kind = 4;
         }
         else
         {
-            wp->kind_E = 0x20;
+            wp->kind = 0x20;
         }
     }
     else
     {
         wp->sprite.value_10 = 0x10;
-        wp->kind_E          = 8;
+        wp->kind            = 8;
     }
-    if (!(wp->flags_F & 0x20))
+    if (!(wp->flags & 0x20))
     {
-        wp->timer_B = 0xF0;
+        wp->routine_3 = 0xF0;
     }
     else
     {
-        wp->timer_B = 0x4B;
+        wp->routine_3 = 0x4B;
     }
     wp->data_10  = NULL;
     wp->value_78 = 0;
     wp->hit_BC   = 0;
-    func_800341BC(&wp->position, wp->sprite.value_10, 0, 0xA000, wp->value_1, &wp->hit_BC, wp->kind_E | 0x8000000, 0, 0x80);
+    func_800341BC(&wp->position, wp->sprite.value_10, 0, 0xA000, wp->work_id, &wp->hit_BC, wp->kind | 0x8000000, 0, 0x80);
     if (func_80049C24(wp))
     {
         wp->routine_0 = 2;
@@ -89,15 +89,15 @@ void func_8010F6F8(STCOM18_WORK *wp)
     sint32 frame;
     sint32 hit;
 
-    wp->timer_B--;
-    if (!(wp->flags_F & 1))
+    wp->routine_3--;
+    if (!(wp->flags & 1))
     {
         wp->sprite.value_12 = (wp->sprite.value_12 + 8) & 0x3F;
     }
     else
     {
-        frame = (0xF0 - wp->timer_B) % 6;
-        if (!(wp->flags_F & 8))
+        frame = (0xF0 - wp->routine_3) % 6;
+        if (!(wp->flags & 8))
         {
             wp->sprite.value_E = D_8011B61C[frame].a;
             wp->sprite.value_F = D_8011B61C[frame].b;
@@ -110,7 +110,7 @@ void func_8010F6F8(STCOM18_WORK *wp)
         wp->sprite.color_4.word = 0x2C808080;
         Pos_Shadow_Trans(&wp->position, 0x30, 0x200, 0);
     }
-    if (wp->timer_B != 0 && wp->position.y < 0)
+    if (wp->routine_3 != 0 && wp->position.y < 0)
     {
         wp->velocity.v.x += wp->accel.x;
         wp->velocity.v.y += wp->accel.y;
@@ -125,7 +125,7 @@ void func_8010F6F8(STCOM18_WORK *wp)
     }
     else
     {
-        wp->flags_0 = 0;
+        wp->be_flag = 0;
         Close_SHL_WORK(wp);
     }
     if (wp->hit_BC & 0x2000000)
@@ -135,14 +135,14 @@ void func_8010F6F8(STCOM18_WORK *wp)
     }
     else
     {
-        func_800341BC(&wp->position, wp->sprite.value_10, 0, 0xA000, wp->value_1, &wp->hit_BC, wp->kind_E | 0x8000000, 0, 0x80);
+        func_800341BC(&wp->position, wp->sprite.value_10, 0, 0xA000, wp->work_id, &wp->hit_BC, wp->kind | 0x8000000, 0, 0x80);
         wp->hit_BC = 0;
         hit        = func_80049C24(wp);
         if (hit)
         {
             wp->routine_0++;
         }
-        if (!(wp->flags_F & 4))
+        if (!(wp->flags & 4))
         {
             func_80037738(hit, 0x28);
         }
@@ -157,7 +157,7 @@ void func_8010F960(STAGE_OBJ *wp)
     fx = (STAGE_FX *)func_80031618();
     if (fx != NULL)
     {
-        if (wp->u_E.b.byte_F & 1)
+        if (wp->u_E.b.work_3 & 1)
         {
             func_8010F9CC(wp, fx);
         }
@@ -166,26 +166,26 @@ void func_8010F960(STAGE_OBJ *wp)
             func_8010FA0C(wp, fx);
         }
     }
-    wp->flags_0 = 0;
+    wp->be_flag = 0;
     Close_SHL_WORK(wp);
 }
 
 void func_8010F9CC(STAGE_OBJ *wp, STAGE_FX *fx)
 {
-    fx->flags_0                     = 7;
-    fx->kind_2                      = 0x80;
-    fx->variant_3                   = 0x42;
+    fx->be_flag                     = MOVE | TRANS | MODEL;
+    fx->id                          = 0x80;
+    fx->type                        = 0x42;
     *(STCOM_SVECTOR *)&fx->value_38 = wp->position;
 }
 
 void func_8010FA0C(STAGE_OBJ *wp, STAGE_FX *fx)
 {
-    fx->flags_0   = 3;
-    fx->kind_2    = 0x83;
-    fx->variant_3 = 0;
-    fx->x_1C      = wp->position.x;
-    fx->y_1E      = -1;
-    fx->z_20      = wp->position.z;
+    fx->be_flag = MOVE | TRANS;
+    fx->id      = 0x83;
+    fx->type    = 0;
+    fx->x_1C    = wp->position.x;
+    fx->y_1E    = -1;
+    fx->z_20    = wp->position.z;
 }
 
 void func_8010FA3C(STAGE_OBJ *wp)
@@ -204,11 +204,11 @@ void func_8010FA78(ST0B_10C_B *wp)
     wp->sprite.color_4.word = 0x2E40E040;
     wp->routine_1           = 0;
     wp->routine_2           = 0;
-    wp->byte_C              = 0;
-    wp->byte_E              = 0;
-    wp->byte_F              = 0;
+    wp->work_0              = 0;
+    wp->work_2              = 0;
+    wp->work_3              = 0;
     wp->count_CC            = 0;
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     wp->sprite.pos_8[0] = wp->position.x = wp->position_fixed.f.x.words.integer;
     wp->sprite.pos_8[1] = wp->position.y = wp->position_fixed.f.y.words.integer;
     wp->sprite.pos_8[2] = wp->position.z = wp->position_fixed.f.z.words.integer;
@@ -226,7 +226,7 @@ void func_8010FB6C(ST0B_10C_B *wp)
     wp->sprite.pos_8[2] = wp->position.z;
     if (wp->routine_3 == 0)
     {
-        wp->byte_C = 1;
+        wp->work_0 = 1;
         wp->routine_0++;
         wp->sprite.dir_1C = func_8011010C(wp);
         Sound_call2(0xF1, &wp->position);
@@ -246,7 +246,7 @@ void func_8010FC18(ST0B_10C_B *wp)
     hit = func_80049C24(wp);
     if (hit != 0)
     {
-        func_80037738(hit, D_8011B64C[wp->byte_D]);
+        func_80037738(hit, D_8011B64C[wp->work_1]);
         wp->routine_3 = 0x18;
         wp->count_CC  = 0;
         wp->routine_0++;
@@ -263,7 +263,7 @@ void func_8010FC18(ST0B_10C_B *wp)
     }
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->position_prev       = wp->position;
-    if (wp->byte_C >= 0)
+    if (wp->work_0 >= 0)
     {
         wp->sprite.pos_8[0] = wp->position.x;
         wp->sprite.pos_8[1] = wp->position.y;
@@ -303,9 +303,9 @@ void func_8010FC18(ST0B_10C_B *wp)
         wp->sprite.pos_8[1] = wp->position.y;
         wp->sprite.pos_8[2] = wp->position.z;
     }
-    if (wp->flags_0 & 1)
+    if (wp->be_flag & MOVE)
     {
-        func_800341BC(&wp->position, 0xC0, 0, 0xA000, wp->reserved01, &wp->sprite.hit_14, D_8011B640[wp->byte_D] | 0x49000000, 0, 0x80);
+        func_800341BC(&wp->position, 0xC0, 0, 0xA000, wp->work_id, &wp->sprite.hit_14, D_8011B640[wp->work_1] | 0x49000000, 0, 0x80);
     }
     wp->sprite.hit_14 = 0;
 }
@@ -324,7 +324,7 @@ void func_80110058(ST0B_10C_B *wp)
     else
     {
         wp->sprite.color_4.word = 0x2E000000;
-        wp->flags_0 &= ~2;
+        wp->be_flag &= ~TRANS;
     }
     wp->count_CC++;
     if (wp->routine_3 == 0)

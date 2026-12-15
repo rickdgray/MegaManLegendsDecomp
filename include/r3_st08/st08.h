@@ -27,22 +27,32 @@ typedef struct
 // A 0x24-byte event slot (freed through Close_EVE_WORK) with a key at +0x20.
 typedef struct
 {
-    uint8 flags_0;         // 00
-    uint8 reserved01[7];   // 01
-    uint8 routine_0;       // 08
-    uint8 reserved09[0xB]; // 09
-    uint8 value_14;        // 14
-    uint8 value_15;        // 15
-    uint8 value_16;        // 16
-    uint8 value_17;        // 17
-    uint8 value_18;        // 18
-    uint8 value_19;        // 19
-    uint8 value_1A;        // 1A
-    uint8 value_1B;        // 1B
-    uint8 value_1C;        // 1C
-    uint8 value_1D;        // 1D
-    uint8 reserved1E[2];   // 1E
-    uint32 key_20;         // 20
+    uint8 be_flag;       // 00
+    uint8 work_id;       // 01
+    uint8 id;            // 02
+    uint8 type;          // 03
+    uint8 reserved04[4]; // 04
+    uint8 routine_0;     // 08
+    uint8 routine_1;     // 09
+    uint8 routine_2;     // 0A
+    uint8 routine_3;     // 0B
+    uint8 work_0;        // 0C
+    uint8 work_1;        // 0D
+    uint8 work_2;        // 0E
+    uint8 work_3;        // 0F
+    uint8 reserved10[4]; // 10
+    uint8 value_14;      // 14
+    uint8 value_15;      // 15
+    uint8 value_16;      // 16
+    uint8 value_17;      // 17
+    uint8 value_18;      // 18
+    uint8 value_19;      // 19
+    uint8 value_1A;      // 1A
+    uint8 value_1B;      // 1B
+    uint8 value_1C;      // 1C
+    uint8 value_1D;      // 1D
+    uint8 reserved1E[2]; // 1E
+    uint32 key_20;       // 20
 } ST08_EV;
 
 // Scale choices copied to the stack by func_8010C3D8.
@@ -213,20 +223,30 @@ void func_80111A2C(ST08_EV *wp);
 // A 0x24-byte event slot (freed through Close_EVE_WORK) with a key at +0x1C.
 typedef struct
 {
-    uint8 flags_0;         // 00
-    uint8 reserved01[7];   // 01
-    uint8 routine_0;       // 08
-    uint8 reserved09[0xB]; // 09
-    uint8 value_14;        // 14
-    uint8 value_15;        // 15
-    uint8 value_16;        // 16
-    uint8 value_17;        // 17
-    uint8 value_18;        // 18
-    uint8 value_19;        // 19
-    uint8 value_1A;        // 1A
-    uint8 reserved1B;      // 1B
-    uint32 key_1C;         // 1C
-    uint8 reserved20[4];   // 20
+    uint8 be_flag;       // 00
+    uint8 work_id;       // 01
+    uint8 id;            // 02
+    uint8 type;          // 03
+    uint8 reserved04[4]; // 04
+    uint8 routine_0;     // 08
+    uint8 routine_1;     // 09
+    uint8 routine_2;     // 0A
+    uint8 routine_3;     // 0B
+    uint8 work_0;        // 0C
+    uint8 work_1;        // 0D
+    uint8 work_2;        // 0E
+    uint8 work_3;        // 0F
+    uint8 reserved10[4]; // 10
+    uint8 value_14;      // 14
+    uint8 value_15;      // 15
+    uint8 value_16;      // 16
+    uint8 value_17;      // 17
+    uint8 value_18;      // 18
+    uint8 value_19;      // 19
+    uint8 value_1A;      // 1A
+    uint8 reserved1B;    // 1B
+    uint32 key_1C;       // 1C
+    uint8 reserved20[4]; // 20
 } ST08_EV1C;
 
 extern STAGE_ROOM_FUNC D_80113110[];
@@ -248,12 +268,20 @@ typedef struct
 // Player_work as the stage's scenes see it: where a scene puts the player (+0x428..+0x448).
 typedef struct
 {
-    sint8 flags_0;                // 00
-    uint8 reserved01[7];          // 01
+    sint8 be_flag;                // 00
+    uint8 work_id;                // 01
+    uint8 id;                     // 02
+    uint8 type;                   // 03
+    uint8 reserved04[4];          // 04
     uint8 routine_0;              // 08
     uint8 routine_1;              // 09
-    uint8 value_A;                // 0A
-    uint8 reserved0B[9];          // 0B
+    uint8 routine_2;              // 0A
+    uint8 routine_3;              // 0B
+    uint8 work_0;                 // 0C
+    uint8 work_1;                 // 0D
+    uint8 work_2;                 // 0E
+    uint8 work_3;                 // 0F
+    uint8 reserved10[4];          // 10
     STCOM_SVECTOR position;       // 14
     uint8 reserved1C[0x38];       // 1C
     STCOM_SVECTOR rotation;       // 54
@@ -334,19 +362,19 @@ typedef struct
 // word-wide resets of +0x44..+0x74 named.
 typedef struct
 {
-    sint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
-    uint8 kind_2;                           // 02
-    uint8 variant_3;                        // 03
+    sint8 be_flag;                          // 00
+    uint8 work_id;                          // 01
+    uint8 id;                               // 02
+    uint8 type;                             // 03
     uint8 reserved04[4];                    // 04
     uint8 routine_0;                        // 08
     uint8 routine_1;                        // 09
     uint8 routine_2;                        // 0A
     uint8 routine_3;                        // 0B
-    sint8 timer_C;                          // 0C
-    sint8 value_D;                          // 0D
-    sint8 value_E;                          // 0E
-    sint8 value_F;                          // 0F
+    sint8 timer;                            // 0x0C (Capcom: work_0)
+    sint8 work_1;                           // 0D
+    sint8 work_2;                           // 0E
+    sint8 work_3;                           // 0F
     void *data_10;                          // 10
     STCOM_SVECTOR position;                 // 14
     STCOM_FIXED_VECTOR position_fixed;      // 1C
@@ -382,12 +410,20 @@ void func_80105B9C(ST08_ACTOR *wp, ST08_HIT *hit);
 // A 0x10C-byte slot of ROCK_NEO's pool at D_8009CF88 (32 of them), as func_80110434 reads it.
 typedef struct
 {
-    sint8 flags_0;          // 00
-    uint8 reserved01;       // 01
-    uint8 kind_2;           // 02
-    uint8 reserved03[9];    // 03
-    sint8 value_C;          // 0C
-    uint8 reserved0D[0xFF]; // 0D
+    sint8 be_flag;          // 00
+    uint8 work_id;          // 01
+    uint8 id;               // 02
+    uint8 type;             // 03
+    uint8 reserved04[4];    // 04
+    uint8 routine_0;        // 08
+    uint8 routine_1;        // 09
+    uint8 routine_2;        // 0A
+    uint8 routine_3;        // 0B
+    sint8 work_0;           // 0C
+    uint8 work_1;           // 0D
+    uint8 work_2;           // 0E
+    uint8 work_3;           // 0F
+    uint8 reserved10[0xFC]; // 10
 } ST08_SLOT10C;
 
 extern ST08_SLOT10C D_8009CF88[];
@@ -401,19 +437,19 @@ uint8 func_80110434(STAGE_OBJ50 *wp);
 // record at +0xBC).
 typedef struct
 {
-    uint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
-    uint8 kind_2;                           // 02
-    uint8 variant_3;                        // 03
+    uint8 be_flag;                          // 00
+    uint8 work_id;                          // 01
+    uint8 id;                               // 02
+    uint8 type;                             // 03
     uint8 reserved04[4];                    // 04
     uint8 routine_0;                        // 08
     uint8 routine_1;                        // 09
     uint8 routine_2;                        // 0A
     uint8 routine_3;                        // 0B
-    sint8 value_C;                          // 0C
-    sint8 value_D;                          // 0D
-    sint8 value_E;                          // 0E
-    sint8 value_F;                          // 0F
+    sint8 work_0;                           // 0C
+    sint8 work_1;                           // 0D
+    sint8 work_2;                           // 0E
+    sint8 work_3;                           // 0F
     void *data_10;                          // 10
     STCOM_SVECTOR position;                 // 14
     STCOM_FIXED_VECTOR position_fixed;      // 1C
@@ -472,14 +508,24 @@ extern ST08_ANIM D_80113B1C[];
 // ST08_EV as a five-layer texture animation: each layer's script step and frames left.
 typedef struct
 {
-    uint8 flags_0;         // 00
-    uint8 reserved01[7];   // 01
-    uint8 routine_0;       // 08
-    uint8 reserved09[0xB]; // 09
-    uint8 step_14[5];      // 14
-    uint8 timer_19[5];     // 19
-    uint8 reserved1E[2];   // 1E
-    uint32 key_20;         // 20
+    uint8 be_flag;       // 00
+    uint8 work_id;       // 01
+    uint8 id;            // 02
+    uint8 type;          // 03
+    uint8 reserved04[4]; // 04
+    uint8 routine_0;     // 08
+    uint8 routine_1;     // 09
+    uint8 routine_2;     // 0A
+    uint8 routine_3;     // 0B
+    uint8 work_0;        // 0C
+    uint8 work_1;        // 0D
+    uint8 work_2;        // 0E
+    uint8 work_3;        // 0F
+    uint8 reserved10[4]; // 10
+    uint8 step_14[5];    // 14
+    uint8 timer_19[5];   // 19
+    uint8 reserved1E[2]; // 1E
+    uint32 key_20;       // 20
 } ST08_ANIM_EV;
 
 extern uint8 D_80118344[5][29][2]; // per layer: frame, then frames to hold it (0xFF loops)
@@ -488,15 +534,25 @@ extern uint8 D_80118468[5][4];     // per layer: the four corners' base u/v
 // ST08_EV1C as a two-layer texture animation.
 typedef struct
 {
-    uint8 flags_0;         // 00
-    uint8 reserved01[7];   // 01
-    uint8 routine_0;       // 08
-    uint8 reserved09[0xB]; // 09
-    uint8 step_14[2];      // 14
-    uint8 timer_16[2];     // 16
-    uint8 reserved18[4];   // 18
-    uint32 key_1C;         // 1C
-    uint8 reserved20[4];   // 20
+    uint8 be_flag;       // 00
+    uint8 work_id;       // 01
+    uint8 id;            // 02
+    uint8 type;          // 03
+    uint8 reserved04[4]; // 04
+    uint8 routine_0;     // 08
+    uint8 routine_1;     // 09
+    uint8 routine_2;     // 0A
+    uint8 routine_3;     // 0B
+    uint8 work_0;        // 0C
+    uint8 work_1;        // 0D
+    uint8 work_2;        // 0E
+    uint8 work_3;        // 0F
+    uint8 reserved10[4]; // 10
+    uint8 step_14[2];    // 14
+    uint8 timer_16[2];   // 16
+    uint8 reserved18[4]; // 18
+    uint32 key_1C;       // 1C
+    uint8 reserved20[4]; // 20
 } ST08_ANIM2_EV;
 
 extern uint8 D_80118484[2][29][2]; // per layer: frame, then frames to hold it (0xFF loops)

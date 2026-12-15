@@ -194,8 +194,8 @@ void func_8010579C(STAGE_ROOM *wp)
     mask = ~2; // retail ands with -3 held in a register
     if (wp->frame_10 == 0)
     {
-        STAGE_PL.flags_0 &= mask;
-        wp->child_24->flags_0 &= mask;
+        STAGE_PL.be_flag &= mask;
+        wp->child_24->be_flag &= mask;
         Scene_obj_ent_open(&D_80130534[0]);
         D_800BBB38 = 3;
         func_80106F38(0xD);
@@ -209,7 +209,7 @@ void func_80105818(ST1A_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        wp->child[1]->flags_0 &= ~2;
+        wp->child[1]->be_flag &= ~TRANS;
         for (i = 2; i < 11; i++)
         {
             Scene_obj_ent_open(&D_80130520[i]);
@@ -243,7 +243,7 @@ void func_80105918(ST1A_ROOM *wp)
     {
         for (i = 2; i < 11; i++)
         {
-            wp->child[i]->flags_0 &= ~2;
+            wp->child[i]->be_flag &= ~TRANS;
         }
         D_800BBB38 = 0;
         Scene_obj_ent_open(&D_801305FC[0]);
@@ -259,11 +259,11 @@ void func_8010599C(STAGE_ROOM *wp)
     if (wp->frame_10 == 0)
     {
         child = wp->child_50;
-        child->flags_0 &= ~2;
+        child->be_flag &= ~TRANS;
         pl = &Player_work;
-        pl->flags_0 |= 2;
+        pl->be_flag |= TRANS;
         child = wp->child_24;
-        child->flags_0 |= 2;
+        child->be_flag |= TRANS;
         func_80106F38(0xF);
     }
 }
@@ -329,7 +329,7 @@ void func_80105BB0(STAGE_ROOM *wp)
     if (wp->frame_10 == 0)
     {
         pl = &Player_work;
-        pl->flags_0 &= ~2;
+        pl->be_flag &= ~TRANS;
     }
 }
 
@@ -340,7 +340,7 @@ void func_80105BE0(STAGE_ROOM *wp)
     if (wp->frame_10 == 0)
     {
         pl = &Player_work;
-        pl->flags_0 |= 2;
+        pl->be_flag |= TRANS;
     }
 }
 
@@ -414,9 +414,9 @@ void func_80105DD8(STAGE_ROOM *wp)
         pl                 = &Player_work;
         STAGE_PL.value_448 = 0x30;
         mask               = ~2;
-        pl->flags_0 &= mask;
-        wp->child_54->flags_0 &= mask;
-        wp->child_28->flags_0 |= 2;
+        pl->be_flag &= mask;
+        wp->child_54->be_flag &= mask;
+        wp->child_28->be_flag |= TRANS;
         D_800BBB38 = 3;
         func_80106F38(0xD);
     }
@@ -431,7 +431,7 @@ void func_80105E70(ST1A_ROOM *wp)
     {
         for (i = 2; i < 11; i++)
         {
-            wp->child[i]->flags_0 |= 2;
+            wp->child[i]->be_flag |= TRANS;
         }
         D_80139734    = 0;
         wp->routine_6 = 0;
@@ -463,10 +463,10 @@ void func_80105F88(ST1A_ROOM *wp)
     {
         for (i = 1; i < 11; i++)
         {
-            wp->child[i]->flags_0 &= ~2;
+            wp->child[i]->be_flag &= ~TRANS;
         }
         D_800BBA90[3].flags_0 = 0;
-        wp->child[11]->flags_0 |= 2;
+        wp->child[11]->be_flag |= TRANS;
         func_80106F38(0xC);
     }
 }
@@ -569,7 +569,7 @@ void func_80106278(STAGE_ROOM *wp)
             STAGE_PL.value_440   = 0;
             STAGE_PL.value_442   = 0;
             STAGE_PL.value_444   = 0;
-            pl->flags_0 |= 2;
+            pl->be_flag |= TRANS;
             STAGE_PL.flags_bd |= 0x10;
             func_80106FBC(4);
             func_80106FF4(4);
@@ -619,7 +619,7 @@ void func_801064A8(STAGE_ROOM *wp)
     if (wp->frame_10 == 0)
     {
         pl = &Player_work;
-        pl->flags_0 &= ~2;
+        pl->be_flag &= ~TRANS;
     }
 }
 
@@ -631,7 +631,7 @@ void func_801064D8(STAGE_ROOM *wp)
     switch (wp->frame_10)
     {
         case 0:
-            pl->flags_0 |= 2;
+            pl->be_flag |= TRANS;
             func_80106FBC(4);
             func_80106FF4(4);
             break;
@@ -678,8 +678,8 @@ void func_80106628(STAGE_ROOM *wp)
     mask = ~2; // retail ands with -3 held in a register
     if (wp->frame_10 == 0)
     {
-        STAGE_PL.flags_0 &= mask;
-        wp->child_24->flags_0 &= mask;
+        STAGE_PL.be_flag &= mask;
+        wp->child_24->be_flag &= mask;
         Scene_obj_ent_open(&D_8013064C[0]);
         Scene_obj_ent_open(&D_8013064C[1]);
         func_80106F38(0x10);
@@ -695,8 +695,8 @@ void func_801066A0(STAGE_ROOM *wp)
     switch (wp->frame_10)
     {
         case 0:
-            wp->child_28->flags_0 &= ~2;
-            wp->child_2C->flags_0 &= ~2;
+            wp->child_28->be_flag &= ~TRANS;
+            wp->child_2C->be_flag &= ~TRANS;
             STAGE_PL.routine_0   = 3;
             STAGE_PL.routine_1   = 1;
             STAGE_PL.pos_438.z   = 0x640;
@@ -708,7 +708,7 @@ void func_801066A0(STAGE_ROOM *wp)
             STAGE_PL.value_440   = 0;
             STAGE_PL.value_442   = 0;
             STAGE_PL.value_444   = 0;
-            pl->flags_0 |= 2;
+            pl->be_flag |= TRANS;
             STAGE_PL.flags_bd |= 0x10;
             func_80106FBC(6);
             func_80106FF4(7);
@@ -720,7 +720,7 @@ void func_801066A0(STAGE_ROOM *wp)
             obj->position_fixed.v.y = -0xC1 << 16;
             obj->rotation.z         = 0;
             obj->position.z         = 0x5C0;
-            obj->flags_0 |= 2;
+            obj->be_flag |= TRANS;
             obj->rotation.x         = 0;
             obj->position_fixed.v.z = 0x5C0 << 16;
             obj->rotation.y         = 0x800;
@@ -768,10 +768,10 @@ void func_8010693C(ST1A_ROOM *wp)
     mask = ~2; // retail ands with -3 held in a register
     if (wp->frame_10 == 0)
     {
-        STAGE_PL.flags_0 &= mask;
-        wp->child[0]->flags_0 &= mask;
-        wp->child[1]->flags_0 |= 2;
-        wp->child[2]->flags_0 |= 2;
+        STAGE_PL.be_flag &= mask;
+        wp->child[0]->be_flag &= mask;
+        wp->child[1]->be_flag |= TRANS;
+        wp->child[2]->be_flag |= TRANS;
         func_80106F38(0x10);
     }
 }
@@ -788,11 +788,11 @@ void func_801069CC(STAGE_ROOM *wp)
             func_80031824(wp->child_2C);
             wp->child_28 = NULL;
             wp->child_2C = NULL;
-            pl->flags_0 |= 2;
+            pl->be_flag |= TRANS;
             func_80106FBC(6);
             func_80106FF4(8);
             STAGE_PL.value_448 = 0x80;
-            wp->child_24->flags_0 |= 2;
+            wp->child_24->be_flag |= TRANS;
             func_80106F38(2);
             break;
         case 0x2D:
@@ -830,7 +830,7 @@ void func_80106B50(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        STAGE_PL.flags_0 &= ~2;
+        STAGE_PL.be_flag &= ~TRANS;
         child                     = wp->child_24;
         child->position.y         = -0xC1;
         child->position.z         = 0x620;
@@ -841,7 +841,7 @@ void func_80106B50(STAGE_ROOM *wp)
         child->rotation.z         = 0;
         child->rotation.x         = 0;
         child->rotation.y         = 0x800;
-        child->flags_0 |= 2;
+        child->be_flag |= TRANS;
     }
 }
 
@@ -865,7 +865,7 @@ void func_80106BC8(STAGE_ROOM *wp)
             STAGE_PL.value_440   = 0;
             STAGE_PL.value_442   = 0;
             STAGE_PL.value_444   = 0;
-            pl->flags_0 |= 2;
+            pl->be_flag |= TRANS;
             STAGE_PL.flags_bd |= 0x10;
             wp->routine_6 = 0;
             break;

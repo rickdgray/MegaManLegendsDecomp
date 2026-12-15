@@ -86,7 +86,7 @@ void func_80100C84(STAGE_ROOM_WORK *wp)
                 D_800C3570            = 2;
                 wp->flags_0           = 0;
                 STAGE_GAME_BYTE(0x7B) = 0;
-                pl->flags_0 |= 1;
+                pl->be_flag |= MOVE;
                 Cd_subcmd(0, 1, 0);
                 func_80042314(&Player_work);
             }

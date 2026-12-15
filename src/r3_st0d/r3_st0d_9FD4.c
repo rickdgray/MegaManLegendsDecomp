@@ -11,14 +11,14 @@ void func_8010A010(STAGE_OBJ50 *wp)
     STCOM_FIXED_VECTOR unused; // unused: reserves the frame's 0x10 extra bytes
     sint32 flag;
 
-    wp->flags_0 |= 6;
-    if (wp->variant_3 == 0)
+    wp->be_flag |= TRANS | MODEL;
+    if (wp->type == 0)
     {
         flag           = wp->pos_38.pad;
         wp->pos_38.pad = 0;
         wp->value_44   = flag;
     }
-    Model_work_init(wp, &wp->variant_3);
+    Model_work_init(wp, &wp->type);
     wp->matrix.words[0] = 0x1000;
     wp->matrix.words[1] = 0;
     wp->matrix.words[2] = 0x1000;
@@ -39,13 +39,13 @@ void func_8010A0C0(STAGE_OBJ50 *wp)
 {
     STCOM_SVECTOR pos;
 
-    D_80112458[wp->variant_3](wp);
-    if (wp->variant_3 != 2)
+    D_80112458[wp->type](wp);
+    if (wp->type != 2)
     {
         func_80051B68(wp, 7, 0, 0);
         pos = wp->pos_38;
         pos.y -= 0x2D;
-        func_800341BC(&pos, 0x28, 0, 0x8000, wp->index_1, &wp->value_48, 0x4000000, 0, 0x80);
+        func_800341BC(&pos, 0x28, 0, 0x8000, wp->work_id, &wp->value_48, 0x4000000, 0, 0x80);
         wp->value_48 = 0;
     }
 }
@@ -57,11 +57,11 @@ void func_8010A190(STAGE_OBJ50 *wp)
     ep = (STAGE_OBJ50 *)func_80031618();
     if (ep != NULL)
     {
-        ep->flags_0   = 5;
-        ep->kind_2    = 0x80;
-        ep->variant_3 = 0x41;
-        ep->pos_38    = wp->pos_38;
-        ep->pos_38.y  = wp->pos_38.y - 0x28;
+        ep->be_flag  = MOVE | MODEL;
+        ep->id       = 0x80;
+        ep->type     = 0x41;
+        ep->pos_38   = wp->pos_38;
+        ep->pos_38.y = wp->pos_38.y - 0x28;
         func_80031A4C(wp);
     }
 }
@@ -126,22 +126,22 @@ void func_8010A2EC(ST0D_STCOM21_WORK *wp)
             {
                 func_8005C150(0, 2, 0, 0);
             }
-            else if (wp->value_D == 0)
+            else if (wp->work_1 == 0)
             {
-                func_80063BC8(&wp->pos_38, 2, 0, wp->value_E);
+                func_80063BC8(&wp->pos_38, 2, 0, wp->work_2);
             }
-            else if (wp->value_D != 1)
+            else if (wp->work_1 != 1)
             {
-                if (wp->value_D & 0x80)
+                if (wp->work_1 & 0x80)
                 {
-                    zenny = (((wp->value_D & 0x7F) << 8) | (uint8)wp->value_E) * 10;
+                    zenny = (((wp->work_1 & 0x7F) << 8) | (uint8)wp->work_2) * 10;
                     func_8005C150(0, 1, zenny / 10, 0);
-                    Sce_flag_on(wp->value_C + 0x400);
+                    Sce_flag_on(wp->work_0 + 0x400);
                 }
-                else if (wp->value_E != -1)
+                else if (wp->work_2 != -1)
                 {
-                    func_8005C150(0, 0, (uint8)wp->value_E, 0);
-                    Sce_flag_on(wp->value_C + 0x400);
+                    func_8005C150(0, 0, (uint8)wp->work_2, 0);
+                    Sce_flag_on(wp->work_0 + 0x400);
                 }
                 else
                 {
@@ -155,7 +155,7 @@ void func_8010A2EC(ST0D_STCOM21_WORK *wp)
             {
                 func_80042314(pl);
                 Player_work.target_184 = NULL;
-                pl->flags_0 |= 2;
+                pl->be_flag |= TRANS;
                 wp->routine_1 = 0;
                 wp->routine_2 = 0;
             }
@@ -168,23 +168,23 @@ void func_8010A4CC(ST0D_STCOM21_WORK *wp)
     switch (wp->routine_2)
     {
         case 0:
-            if (wp->value_D != 1)
+            if (wp->work_1 != 1)
             {
                 Sound_call2(0x13C, &wp->pos_38);
             }
-            wp->value_F = (wp->value_B + 0x10) & 0x3F;
+            wp->work_3 = (wp->routine_3 + 0x10) & 0x3F;
             wp->routine_2++;
             // fall through
         case 1:
             wp->routine_2++;
             // fall through
         case 2:
-            if (wp->value_F != wp->value_B)
+            if (wp->work_3 != wp->routine_3)
             {
                 ST0D_STCOM21_IDENTITY(&wp->matrix);
-                RotMatrixZ((sint16)D_8011247C[wp->value_B & 7] >> 2, &wp->matrix.m);
-                RotMatrixY(wp->value_B << 6, &wp->matrix.m);
-                wp->value_B = (wp->value_B + 1) & 0x3F;
+                RotMatrixZ((sint16)D_8011247C[wp->routine_3 & 7] >> 2, &wp->matrix.m);
+                RotMatrixY(wp->routine_3 << 6, &wp->matrix.m);
+                wp->routine_3 = (wp->routine_3 + 1) & 0x3F;
             }
             else if (wp->routine_2 == 2)
             {
@@ -192,9 +192,9 @@ void func_8010A4CC(ST0D_STCOM21_WORK *wp)
             }
             break;
         case 3:
-            if (wp->value_D == 1 && wp->value_E != -1)
+            if (wp->work_1 == 1 && wp->work_2 != -1)
             {
-                func_80063BC8(&wp->pos_38, 2, 0, wp->value_E);
+                func_80063BC8(&wp->pos_38, 2, 0, wp->work_2);
             }
             wp->routine_2++;
             break;
@@ -216,17 +216,17 @@ void func_8010A670(STAGE_OBJ50 *wp)
     ep = (STAGE_OBJ50 *)func_80031734();
     if (ep != NULL)
     {
-        ep->flags_0   = wp->flags_0;
-        ep->variant_3 = 2;
-        ep->kind_2    = wp->kind_2;
+        ep->be_flag   = wp->be_flag;
+        ep->type      = 2;
+        ep->id        = wp->id;
         ep->pos_38    = wp->pos_38;
         ep->pos_38.y  = wp->pos_38.y - 0x50;
         ep->routine_1 = 0;
         ep->routine_3 = 0;
         ep->value_44  = (sint32)wp;
-        Model_work_init(ep, &ep->variant_3);
-        wp->variant_3 = 1;
-        Model_work_init(wp, &wp->variant_3);
+        Model_work_init(ep, &ep->type);
+        wp->type = 1;
+        Model_work_init(wp, &wp->type);
         wp->matrix.words[0] = 0x1000;
         wp->matrix.words[1] = 0;
         wp->matrix.words[2] = 0x1000;
@@ -243,8 +243,8 @@ void func_8010A670(STAGE_OBJ50 *wp)
 void func_8010A748(ST0D_STCOM21_WORK *wp)
 {
     ST0D_STCOM21_IDENTITY(&wp->matrix);
-    RotMatrixZ((sint16)D_8011247C[wp->value_B & 7] >> 2, &wp->matrix.m);
-    RotMatrixY(wp->value_B << 6, &wp->matrix.m);
+    RotMatrixZ((sint16)D_8011247C[wp->routine_3 & 7] >> 2, &wp->matrix.m);
+    RotMatrixY(wp->routine_3 << 6, &wp->matrix.m);
 }
 
 void func_8010A7D4(ST0D_STCOM21_WORK *wp)
@@ -261,7 +261,7 @@ void func_8010A7D4(ST0D_STCOM21_WORK *wp)
             wp->y_48.value = wp->pos_38.y << 16;
             // fall through
         case 1:
-            if (chest->value_D == 1 && chest->value_E == 0x10)
+            if (chest->work_1 == 1 && chest->work_2 == 0x10)
             {
                 func_8010AA54(chest);
             }
@@ -274,24 +274,24 @@ void func_8010A7D4(ST0D_STCOM21_WORK *wp)
             wp->pos_38.y = wp->y_48.words.integer;
             if (top < wp->pos_38.y)
             {
-                chest->variant_3  = 0;
+                chest->type       = 0;
                 chest->routine_0  = 1;
                 chest->routine_1  = 0;
                 chest->y_48.value = 0;
                 chest->speed_4C   = 0;
-                Model_work_init(chest, &chest->variant_3);
+                Model_work_init(chest, &chest->type);
                 ST0D_STCOM21_IDENTITY(&chest->matrix);
                 RotMatrixX(0, &chest->matrix.m);
-                RotMatrixY(chest->value_B << 6, &chest->matrix.m);
+                RotMatrixY(chest->routine_3 << 6, &chest->matrix.m);
                 RotMatrixZ(0, &chest->matrix.m);
                 func_80031A4C(wp);
             }
             else
             {
                 ST0D_STCOM21_IDENTITY(&wp->matrix);
-                RotMatrixZ((sint16)D_8011247C[chest->value_B & 7], &wp->matrix.m);
-                RotMatrixY(wp->value_F << 6, &wp->matrix.m);
-                chest->value_B++;
+                RotMatrixZ((sint16)D_8011247C[chest->routine_3 & 7], &wp->matrix.m);
+                RotMatrixY(wp->work_3 << 6, &wp->matrix.m);
+                chest->routine_3++;
             }
             break;
     }
@@ -332,9 +332,9 @@ void func_8010AA54(ST0D_STCOM21_WORK *wp)
         obj = func_80031418();
         if (obj != NULL)
         {
-            obj->flags_0          = 1;
-            obj->kind_2           = 0x10;
-            obj->handler_4        = 1;
+            obj->be_flag          = MOVE;
+            obj->id               = 0x10;
+            obj->handler          = 1;
             obj->position         = wp->pos_38;
             obj->rotation.y       = i * 0x600;
             obj->position_fixed.x = obj->position.x << 16;
@@ -352,7 +352,7 @@ void func_8010AB1C(STAGE_OBJ50 *wp)
     D_8011248C[wp->routine_0](wp);
     pos = wp->pos_38;
     pos.y -= 0x2D;
-    func_800341BC(&pos, 0x32, 0, 0x8000, wp->index_1, &wp->value_48, 0x4000000, 0, 0x80);
+    func_800341BC(&pos, 0x32, 0, 0x8000, wp->work_id, &wp->value_48, 0x4000000, 0, 0x80);
     wp->value_48 = 0;
 }
 
@@ -361,11 +361,11 @@ void func_8010ABDC(STAGE_OBJ50 *wp)
     STCOM_FIXED_VECTOR unused; // unused: reserves the frame's 0x10 extra bytes
     sint32 flag;
 
-    wp->flags_0 |= 6;
+    wp->be_flag |= TRANS | MODEL;
     flag           = wp->pos_38.pad;
     wp->pos_38.pad = 0;
     wp->value_44   = flag;
-    Model_work_init(wp, &wp->variant_3);
+    Model_work_init(wp, &wp->type);
     wp->matrix.words[0] = 0x1000;
     wp->matrix.words[1] = 0;
     wp->matrix.words[2] = 0x1000;
@@ -417,22 +417,22 @@ void func_8010ACC0(ST0D_STCOM21_WORK *wp)
             {
                 func_8005C150(1, 2, 0, 0);
             }
-            else if (wp->value_D == 0)
+            else if (wp->work_1 == 0)
             {
-                func_80063BC8(&wp->pos_38, 2, 0, wp->value_E);
+                func_80063BC8(&wp->pos_38, 2, 0, wp->work_2);
             }
-            else if (wp->value_D != 1)
+            else if (wp->work_1 != 1)
             {
-                if (wp->value_D & 0x80)
+                if (wp->work_1 & 0x80)
                 {
-                    zenny = (((wp->value_D & 0x7F) << 8) | (uint8)wp->value_E) * 10;
+                    zenny = (((wp->work_1 & 0x7F) << 8) | (uint8)wp->work_2) * 10;
                     func_8005C150(1, 1, zenny / 10, 0);
-                    Sce_flag_on(wp->value_C + 0x400);
+                    Sce_flag_on(wp->work_0 + 0x400);
                 }
-                else if (wp->value_E != -1)
+                else if (wp->work_2 != -1)
                 {
-                    func_8005C150(1, 0, (uint8)wp->value_E, 0);
-                    Sce_flag_on(wp->value_C + 0x400);
+                    func_8005C150(1, 0, (uint8)wp->work_2, 0);
+                    Sce_flag_on(wp->work_0 + 0x400);
                 }
                 else
                 {
@@ -446,7 +446,7 @@ void func_8010ACC0(ST0D_STCOM21_WORK *wp)
             {
                 func_80042314(pl);
                 Player_work.target_184 = NULL;
-                pl->flags_0 |= 2;
+                pl->be_flag |= TRANS;
                 wp->routine_0 = 1;
                 wp->routine_1 = 0;
             }
@@ -461,18 +461,18 @@ void func_8010AEAC(STAGE_OBJ50 *wp)
     ep = (STAGE_OBJ50 *)func_80031618();
     if (ep != NULL)
     {
-        ep->flags_0   = 5;
-        ep->kind_2    = 0x80;
-        ep->variant_3 = 0x41;
-        ep->pos_38    = wp->pos_38;
-        ep->pos_38.y  = wp->pos_38.y - 0x28;
+        ep->be_flag  = MOVE | MODEL;
+        ep->id       = 0x80;
+        ep->type     = 0x41;
+        ep->pos_38   = wp->pos_38;
+        ep->pos_38.y = wp->pos_38.y - 0x28;
         func_80031A4C(wp);
     }
 }
 
 uint8 func_8010AF28(ST0D_STCOM21_WORK *wp)
 {
-    if ((wp->u_44.flag == 0 || Sce_flag_test(wp->u_44.flag)) && !Sce_flag_test(wp->value_C + 0x400) && wp->value_E != -1)
+    if ((wp->u_44.flag == 0 || Sce_flag_test(wp->u_44.flag)) && !Sce_flag_test(wp->work_0 + 0x400) && wp->work_2 != -1)
     {
         return 1;
     }
@@ -483,10 +483,10 @@ void func_8010AF94(STAGE_OBJ *wp)
 {
     STAGE_OBJ *owner;
 
-    owner = func_80036294(wp->u_C.b.byte_C);
-    if (STAGE_GAME.value_50 != 0xD || owner->u_C.b.byte_C != 0)
+    owner = func_80036294(wp->u_C.b.work_0);
+    if (STAGE_GAME.value_50 != 0xD || owner->u_C.b.work_0 != 0)
     {
-        D_801124C0[wp->variant_3](wp);
+        D_801124C0[wp->type](wp);
     }
 }
 
@@ -504,7 +504,7 @@ void func_8010B04C(ST0D_PAIRS *wp)
     wp->routine_1 = 0;
     wp->routine_2 = 0;
     wp->routine_3 = 0;
-    wp->value_F   = 0;
+    wp->work_3    = 0;
     for (i = 0, pair = wp->pair_28[0]; i < 16; i++)
     {
         pair[0] = 0;
@@ -521,16 +521,16 @@ void func_8010B08C(ST0D_FLAMES *wp)
     uint32 i;
 
     flame = wp->flame_28;
-    owner = func_80036294(wp->value_C);
-    if (wp->timer_D == 0)
+    owner = func_80036294(wp->work_0);
+    if (wp->timer == 0)
     {
-        if (!(owner->flags_0 & 1))
+        if (!(owner->be_flag & MOVE))
         {
             wp->routine_0++;
             return;
         }
     }
-    else if (wp->timer_D == 1)
+    else if (wp->timer == 1)
     {
         if (owner->value_44.half[0] == 0)
         {
@@ -538,17 +538,17 @@ void func_8010B08C(ST0D_FLAMES *wp)
             return;
         }
     }
-    if (wp->count_F < 0x40)
+    if (wp->count < 0x40)
     {
-        wp->count_F++;
+        wp->count++;
     }
     wp->x_1C = owner->position.x;
     wp->y_1E = owner->position.y;
     wp->z_20 = owner->position.z;
-    dist     = D_801124A8[wp->timer_D];
+    dist     = D_801124A8[wp->timer];
     wp->x_1C += (rsin((owner->rotation.y + 0x800) & 0xFFF) * dist) >> 12;
     wp->z_20 += (rcos((owner->rotation.y + 0x800) & 0xFFF) * dist) >> 12;
-    wp->y_1E -= D_801124B8[wp->timer_D];
+    wp->y_1E -= D_801124B8[wp->timer];
     for (i = 0; i < 6; i++)
     {
         if (flame[i].flags_0 & 1)
@@ -559,7 +559,7 @@ void func_8010B08C(ST0D_FLAMES *wp)
                 flame[i].frame_1 = 0;
             }
         }
-        else if (i < (wp->count_F >> 2))
+        else if (i < (wp->count >> 2))
         {
             flame[i].flags_0 |= 1;
         }
@@ -616,7 +616,7 @@ void func_8010B29C(ST0D_FLAMES *wp, sint16 angle, sint8 arg)
     p->xy_8    = *(uint32 *)&pos.x;
     p->z_10    = *(uint32 *)&pos.z;
     p->uv_24   = ((v + 0x1F) << 8) | (u + 0x1F);
-    p->size_18 = D_801124B0[wp->timer_D] - frame * 2;
+    p->size_18 = D_801124B0[wp->timer] - frame * 2;
     rot        = ((sint16)(rot - 0x800) - (frame << 5)) & 0xFFF;
     p->pad_20  = 0;
     pos.x      = wp->x_1C + ((rsin(rot) * len) >> 12);
@@ -629,7 +629,7 @@ void func_8010B29C(ST0D_FLAMES *wp, sint16 angle, sint8 arg)
     p->xy_8    = *(uint32 *)&pos.x;
     p->z_10    = *(uint32 *)&pos.z;
     p->uv_24   = ((v + 0x1F) << 8) | (u + 0x1F);
-    p->size_18 = D_801124B0[wp->timer_D] - frame * 2;
+    p->size_18 = D_801124B0[wp->timer] - frame * 2;
     p->pad_20  = 0;
 }
 
@@ -645,15 +645,15 @@ void func_8010B544(ST0D_FLAMES *wp)
     uint32 i;
 
     flame = wp->flame_28;
-    owner = func_80036294(wp->value_C);
-    if (!(owner->flags_0 & 1))
+    owner = func_80036294(wp->work_0);
+    if (!(owner->be_flag & MOVE))
     {
         wp->routine_0++;
         return;
     }
-    if (wp->count_F < 0x40)
+    if (wp->count < 0x40)
     {
-        wp->count_F++;
+        wp->count++;
     }
     wp->x_1C = owner->position.x;
     wp->y_1E = owner->position.y;
@@ -671,7 +671,7 @@ void func_8010B544(ST0D_FLAMES *wp)
                 flame[i].frame_1 = 0;
             }
         }
-        else if (i < (wp->count_F >> 1))
+        else if (i < (wp->count >> 1))
         {
             flame[i].flags_0 |= 1;
         }
@@ -736,15 +736,15 @@ void func_8010B9B8(ST0D_FLAMES *wp)
     ST0D_FLAME *flame;
     uint32 i;
     flame = wp->flame_28;
-    owner = func_80036294(wp->value_C);
+    owner = func_80036294(wp->work_0);
     if (owner->value_44.half[0] == 0)
     {
         wp->routine_0++;
         return;
     }
-    if (wp->count_F < 0x40)
+    if (wp->count < 0x40)
     {
-        wp->count_F++;
+        wp->count++;
     }
     wp->x_1C = owner->position.x;
     wp->y_1E = owner->position.y;
@@ -762,7 +762,7 @@ void func_8010B9B8(ST0D_FLAMES *wp)
                 flame[i].frame_1 = 0;
             }
         }
-        else if (i < (wp->count_F >> 1))
+        else if (i < (wp->count >> 1))
         {
             flame[i].flags_0 |= 1;
         }

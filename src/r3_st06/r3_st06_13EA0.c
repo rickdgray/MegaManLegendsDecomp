@@ -17,15 +17,15 @@ void func_80113EA0(ST06_OBJ *wp)
             if (!(Moji_flag & 0x8000000))
             {
                 wp->value_44.half[0] = 0x200;
-                wp->u_C.b.byte_C     = -0x60;
+                wp->u_C.b.work_0     = -0x60;
                 wp->routine_1++;
             }
             break;
         case 2:
-            if (--wp->u_C.b.byte_C == 0)
+            if (--wp->u_C.b.work_0 == 0)
             {
                 Sce_event_next();
-                wp->u_C.b.byte_C     = 3;
+                wp->u_C.b.work_0     = 3;
                 wp->value_44.half[0] = 0;
                 wp->routine_1++;
             }
@@ -46,7 +46,7 @@ void func_80113EA0(ST06_OBJ *wp)
                 wp->position.y         = -1;
                 wp->position.z         = -0x1371;
                 wp->value_44.half[0]   = 0x140;
-                wp->u_C.b.byte_C       = -0x22;
+                wp->u_C.b.work_0       = -0x22;
                 wp->rotation.y         = 0;
                 wp->position_fixed.v.x = wp->position.x << 16;
                 wp->position_fixed.v.y = wp->position.y << 16;
@@ -55,7 +55,7 @@ void func_80113EA0(ST06_OBJ *wp)
             }
             break;
         case 4:
-            if (--wp->u_C.b.byte_C == 0)
+            if (--wp->u_C.b.work_0 == 0)
             {
                 wp->routine_0 = 2;
                 wp->routine_1 = 0;
@@ -84,7 +84,7 @@ void func_801140FC(STAGE_ACTOR *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
     D_80125464[wp->routine_0](wp);
-    if (wp->flags_0 & 2)
+    if (wp->be_flag & TRANS)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
     }
@@ -103,7 +103,7 @@ void func_801141EC(ST06_ACTOR *wp)
     STCOM_FIXED_VECTOR unused; // retail's frame has room for it
 
     wp->turn_64 = 0x80;
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     Model_work_init(wp, NULL);
     wp->scale.words[0]        = 0x2000200;
     wp->scale.words[1]        = 0x200;

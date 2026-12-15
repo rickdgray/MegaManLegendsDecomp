@@ -25,8 +25,8 @@ void stcom23_func_003C(STCOM23_WORK *wp)
     wp->value_C0 = 0;
     wp->hit_C4   = 0;
     wp->value_C8 = 0;
-    wp->flags_0 |= 6;
-    wp->model_78 = stcom23_D_0000[wp->variant_3].model_10;
+    wp->be_flag |= TRANS | MODEL;
+    wp->model_78 = stcom23_D_0000[wp->type].model_10;
     v.x          = 0;
     v.y          = 0;
     v.z          = -0x1000;
@@ -36,21 +36,21 @@ void stcom23_func_003C(STCOM23_WORK *wp)
     v.y        = n.y;
     v.z        = n.z;
     wp->dir_CC = v;
-    speed = wp->speed_6E = stcom23_D_0000[wp->variant_3].speed_2;
+    speed = wp->speed_6E = stcom23_D_0000[wp->type].speed_2;
     wp->velocity.x       = (v.x * speed) >> 4;
     wp->velocity.y       = (v.y * speed) >> 4;
     wp->velocity.z       = (v.z * speed) >> 4;
-    speed                = stcom23_D_0000[wp->variant_3].accel_4;
+    speed                = stcom23_D_0000[wp->type].accel_4;
     wp->accel.x          = (v.x * speed) >> 4;
     wp->accel.y          = (v.y * speed) >> 4;
     wp->accel.z          = (v.z * speed) >> 4;
-    wp->kind_2           = stcom23_D_0000[wp->variant_3].kind_0;
-    Model_work_init(wp, &stcom23_D_0000[wp->variant_3].variant_1);
+    wp->id               = stcom23_D_0000[wp->type].kind_0;
+    Model_work_init(wp, &stcom23_D_0000[wp->type].variant_1);
     wp->draw_pos.x         = wp->position.x;
     wp->draw_pos.y         = wp->position.y;
     wp->draw_pos.z         = wp->position.z;
     wp->position_fixed.v.x = wp->position.x << 16;
-    wp->kind_2             = 0;
+    wp->id                 = 0;
     wp->position_fixed.v.y = wp->position.y << 16;
     wp->position_fixed.v.z = wp->position.z << 16;
     wp->fixed_prev         = wp->position_fixed.v;
@@ -61,9 +61,9 @@ void stcom23_func_003C(STCOM23_WORK *wp)
     wp->trail[3].v         = wp->trail[2].v;
     wp->color_B4           = 0x808080;
     wp->routine_0++;
-    wp->life_B = stcom23_D_0000[wp->variant_3].life_20;
+    wp->routine_3 = stcom23_D_0000[wp->type].life_20;
     stcom23_func_0954(wp);
-    stcom23_D_0134[stcom23_D_0000[wp->variant_3].type_1C](wp);
+    stcom23_D_0134[stcom23_D_0000[wp->type].type_1C](wp);
 }
 
 void stcom23_func_03E4(STCOM23_WORK *wp)
@@ -74,16 +74,16 @@ void stcom23_func_03E4(STCOM23_WORK *wp)
     sint32 speed;
     sint32 result;
 
-    result = func_80037694(wp, stcom23_D_0000[wp->variant_3].value_22);
+    result = func_80037694(wp, stcom23_D_0000[wp->type].value_22);
     if (result != 0)
     {
         if (result != 0x7FFF)
         {
             goto destroyed;
         }
-        if (wp->hit_C4 & stcom23_D_0000[wp->variant_3].hit_mask_24)
+        if (wp->hit_C4 & stcom23_D_0000[wp->type].hit_mask_24)
         {
-            stcom23_D_0144[stcom23_D_0000[wp->variant_3].type_1C](wp);
+            stcom23_D_0144[stcom23_D_0000[wp->type].type_1C](wp);
             Close_SHL_WORK(wp);
         }
     }
@@ -93,7 +93,7 @@ void stcom23_func_03E4(STCOM23_WORK *wp)
     wp->trail[2].v    = wp->trail[1].v;
     wp->trail[1].v    = wp->trail[0].v;
     wp->trail[0].v    = wp->position;
-    if (wp->life_B-- != 0)
+    if (wp->routine_3-- != 0)
     {
         d.x = wp->target_B8->x - wp->position.x;
         d.y = wp->target_B8->y - wp->position.y;
@@ -105,16 +105,16 @@ void stcom23_func_03E4(STCOM23_WORK *wp)
             d.z >>= 2;
         }
         VectorNormalS(&d, &unit);
-        func_80033F04(&dir, &unit, &wp->dir_CC, stcom23_D_0000[wp->variant_3].turn_8, stcom23_D_0000[wp->variant_3].turn_C);
+        func_80033F04(&dir, &unit, &wp->dir_CC, stcom23_D_0000[wp->type].turn_8, stcom23_D_0000[wp->type].turn_C);
         wp->dir_CC     = dir;
         speed          = wp->speed_6E;
         wp->velocity.x = (dir.x * speed) >> 4;
         wp->velocity.y = (dir.y * speed) >> 4;
         wp->velocity.z = (dir.z * speed) >> 4;
-        speed          = wp->speed_6E + stcom23_D_0000[wp->variant_3].accel_4;
-        if (speed >= stcom23_D_0000[wp->variant_3].speed_max_6)
+        speed          = wp->speed_6E + stcom23_D_0000[wp->type].accel_4;
+        if (speed >= stcom23_D_0000[wp->type].speed_max_6)
         {
-            wp->speed_6E = stcom23_D_0000[wp->variant_3].speed_max_6;
+            wp->speed_6E = stcom23_D_0000[wp->type].speed_max_6;
         }
         else
         {
@@ -131,13 +131,13 @@ void stcom23_func_03E4(STCOM23_WORK *wp)
     else
     {
     destroyed:
-        stcom23_D_0144[stcom23_D_0000[wp->variant_3].type_1C](wp);
+        stcom23_D_0144[stcom23_D_0000[wp->type].type_1C](wp);
         Close_SHL_WORK(wp);
         return;
     }
     stcom23_func_0954(wp);
     stcom23_func_0B18(wp);
-    stcom23_D_013C[stcom23_D_0000[wp->variant_3].type_1C](wp);
+    stcom23_D_013C[stcom23_D_0000[wp->type].type_1C](wp);
 }
 
 void stcom23_func_085C(STCOM23_WORK *wp)
@@ -151,7 +151,7 @@ void stcom23_func_0864(STCOM23_WORK *wp)
 
 void stcom23_func_0888(STCOM23_WORK *wp)
 {
-    wp->timer_C = 10;
+    wp->timer = 10;
     Sound_call2(0x141, &wp->position);
 }
 
@@ -161,13 +161,13 @@ void stcom23_func_08B8(STCOM23_WORK *wp)
 
 void stcom23_func_08C0(STCOM23_WORK *wp)
 {
-    if (wp->timer_C != 0)
+    if (wp->timer != 0)
     {
-        if (wp->timer_C == 1)
+        if (wp->timer == 1)
         {
             Sound_call2(0x142, &wp->position);
         }
-        wp->timer_C--;
+        wp->timer--;
     }
 }
 
@@ -184,8 +184,8 @@ void stcom23_func_0934(STCOM23_WORK *wp)
 // Registers the hit box.
 void stcom23_func_0954(STCOM23_WORK *wp)
 {
-    func_800341BC(&wp->position, stcom23_D_0000[wp->variant_3].size_1F, 0, 0x8000, wp->index_1, &wp->hit_C4,
-                  stcom23_D_0000[wp->variant_3].hit_kind_21 | 0x40A0000, 0, 0x80);
+    func_800341BC(&wp->position, stcom23_D_0000[wp->type].size_1F, 0, 0x8000, wp->work_id, &wp->hit_C4,
+                  stcom23_D_0000[wp->type].hit_kind_21 | 0x40A0000, 0, 0x80);
     wp->hit_C4 = 0;
 }
 
@@ -215,9 +215,9 @@ void stcom23_func_0AAC(STCOM23_WORK *wp)
     effect = func_80031618();
     if (effect != NULL)
     {
-        effect->flags_0           = 5;
-        effect->kind_2            = 0x80;
-        effect->variant_3         = 0x42;
+        effect->be_flag           = MOVE | MODEL;
+        effect->id                = 0x80;
+        effect->type              = 0x42;
         effect->sprite.position.x = wp->position.x;
         effect->sprite.position.y = wp->position.y;
         effect->sprite.position.z = wp->position.z;

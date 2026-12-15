@@ -164,12 +164,12 @@ void func_80107F24(ST06_PL_SCRIPT *wp)
             if (!(Moji_flag & 0x08000000))
             {
                 Cd_xa_seek_id(0x70003);
-                wp->timer_E = 0xA;
+                wp->timer = 0xA;
                 wp->routine_D++;
             }
             break;
         case 4:
-            if (--wp->timer_E == 0)
+            if (--wp->timer == 0)
             {
                 Sce_event_next();
                 wp->routine_D++;

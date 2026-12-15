@@ -7,7 +7,7 @@
 
 void func_80014AC0(WORK_3C0 *wp, SCRIPT_WORK *sp)
 {
-    wp->routine_0 |= 2;
+    wp->be_flag |= TRANS;
     Model_work_init((MODEL_WORK *)wp, 0);
     *(uint32 *)&wp->scale.vx = 0x04000400;
     *(uint32 *)&wp->scale.vz = 0x42100400;
@@ -23,10 +23,10 @@ void func_80014AC0(WORK_3C0 *wp, SCRIPT_WORK *sp)
     *(uint32 *)&wp->ang.vx = 0;
     *(uint32 *)&wp->ang.vz = 0;
     wp->box_10             = 0;
-    sp->data               = D_800820E0[wp->field_C][wp->type_3];
+    sp->data               = D_800820E0[wp->work_0][wp->type];
     if (sp->data == NULL)
     {
-        wp->routine_8 = 2;
+        wp->routine_0 = 2;
         return;
     }
     sp->pos       = 0;
@@ -38,7 +38,7 @@ void func_80014AC0(WORK_3C0 *wp, SCRIPT_WORK *sp)
     sp->add_A     = 0;
     sp->add_C     = 0;
     sp->add_E     = 0;
-    wp->routine_8++;
+    wp->routine_0++;
     func_800150E0(wp, sp);
 }
 
@@ -121,13 +121,13 @@ void script_exec(WORK_3C0 *wp, SCRIPT_WORK *sp)
                 sp->pos += 1;
                 break;
             case 17:
-                wp->slot_D  = 1;
-                wp->field_E = sp->data[sp->pos + 1];
-                wp->timer_F = 0;
+                wp->slot   = 1;
+                wp->work_2 = sp->data[sp->pos + 1];
+                wp->timer  = 0;
                 sp->pos += 2;
                 break;
             case 18:
-                wp->slot_D = 0;
+                wp->slot = 0;
                 sp->pos += 1;
                 break;
             case 19:
@@ -161,7 +161,7 @@ void script_exec(WORK_3C0 *wp, SCRIPT_WORK *sp)
                 sp->pos += 2;
                 break;
             case 27:
-                wp->routine_8 = 2;
+                wp->routine_0 = 2;
                 return;
             case 26:
                 sp->pos = sp->data[sp->pos + 1];
@@ -207,50 +207,50 @@ void func_800150E0(WORK_3C0 *wp, SCRIPT_WORK *sp)
     wp->scale.vx += sp->add_A;
     wp->scale.vy += sp->add_C;
     wp->scale.vz += sp->add_E;
-    if (wp->slot_D)
+    if (wp->slot)
     {
-        switch (wp->field_E)
+        switch (wp->work_2)
         {
             case 0:
-                if (wp->timer_F == 0)
+                if (wp->timer == 0)
                 {
                     Sound_call(0xD6, 0, 0);
-                    wp->timer_F = 18;
+                    wp->timer = 18;
                 }
                 else
                 {
-                    wp->timer_F--;
+                    wp->timer--;
                 }
                 break;
             case 1:
-                if (wp->timer_F == 0)
+                if (wp->timer == 0)
                 {
                     Sound_call(0xD7, 0, 0);
-                    wp->timer_F = 10;
+                    wp->timer = 10;
                 }
                 else
                 {
-                    wp->timer_F--;
+                    wp->timer--;
                 }
                 break;
             case 2:
-                if (wp->timer_F == 0)
+                if (wp->timer == 0)
                 {
                     Sound_call(0xD7, 0, 0);
-                    wp->timer_F = 8;
+                    wp->timer = 8;
                 }
                 else
                 {
-                    wp->timer_F--;
+                    wp->timer--;
                 }
                 break;
             case 3:
                 Sound_call(0xDA, 0, 0);
-                wp->slot_D = 0;
+                wp->slot = 0;
                 break;
             case 4:
                 Sound_call(0xD9, 0, 0);
-                wp->slot_D = 0;
+                wp->slot = 0;
                 break;
         }
     }
@@ -275,7 +275,7 @@ void func_800153CC(WORK_3C0 *wp, SCRIPT_WORK *sp)
 
 void func_800153EC(WORK_3C0 *wp)
 {
-    D_80082104[wp->routine_8](wp, &wp->script);
+    D_80082104[wp->routine_0](wp, &wp->script);
 }
 
 void func_80015428(CODE_800133D8_WORK *wp)
@@ -293,12 +293,12 @@ void func_80015428(CODE_800133D8_WORK *wp)
                     op = func_80031418();
                     if (op != NULL)
                     {
-                        op->routine_0           = 1;
-                        op->type_3              = i;
-                        op->id_2                = 0;
-                        *(uint16 *)&op->flag_4  = 0;
-                        *(uint32 *)&op->field_C = 0;
-                        op->field_C             = wp->field_8;
+                        op->be_flag             = MOVE;
+                        op->type                = i;
+                        op->id                  = 0;
+                        *(uint16 *)&op->handler = 0;
+                        *(uint32 *)&op->work_0  = 0;
+                        op->work_0              = wp->field_8;
                     }
                 }
                 wp->timer_6 = 300;

@@ -32,14 +32,20 @@ typedef struct
 // The 0x10C-byte work slot of a floating mine (freed through ROCK_NEO's Close_SHL_WORK).
 typedef struct
 {
-    uint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
-    uint8 reserved02[6];                    // 02
+    uint8 be_flag;                          // 00
+    uint8 work_id;                          // 01
+    uint8 id;                               // 02
+    uint8 type;                             // 03
+    uint8 reserved04[4];                    // 04
     uint8 routine_0;                        // 08
     uint8 routine_1;                        // 09
-    uint8 reserved0A[2];                    // 0A
-    sint8 param_C;                          // 0C: 1 once hit
-    uint8 reserved0D[7];                    // 0D
+    uint8 routine_2;                        // 0A
+    uint8 routine_3;                        // 0B
+    sint8 param;                            // 0x0C: 1 once hit (Capcom: work_0)
+    uint8 work_1;                           // 0D
+    uint8 work_2;                           // 0E
+    uint8 work_3;                           // 0F
+    uint8 reserved10[4];                    // 10
     STCOM_SVECTOR position;                 // 14
     STCOM_FIXED_VECTOR position_fixed;      // 1C
     STCOM_SVECTOR position_prev;            // 2C

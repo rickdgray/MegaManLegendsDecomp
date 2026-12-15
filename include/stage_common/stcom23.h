@@ -14,10 +14,10 @@ typedef union
     } f;
 } STCOM23_FIXED_VECTOR;
 
-// A missile's parameters, by variant_3 (stcom23_D_0000, 0x2C bytes each).
+// A missile's parameters, by type (stcom23_D_0000, 0x2C bytes each).
 typedef struct
 {
-    uint8 kind_0;        // 00: kind_2 while it sets up
+    uint8 kind_0;        // 00: id while it sets up
     uint8 variant_1;     // 01
     uint16 speed_2;      // 02: starting speed
     sint16 accel_4;      // 04
@@ -40,16 +40,20 @@ typedef struct
 // trail.
 typedef struct
 {
-    uint8 flags_0;                       // 00
-    uint8 index_1;                       // 01
-    uint8 kind_2;                        // 02
-    uint8 variant_3;                     // 03
+    uint8 be_flag;                       // 00
+    uint8 work_id;                       // 01
+    uint8 id;                            // 02
+    uint8 type;                          // 03
     uint8 reserved04[4];                 // 04
     uint8 routine_0;                     // 08
-    uint8 reserved09[2];                 // 09
-    uint8 life_B;                        // 0B
-    sint8 timer_C;                       // 0C
-    uint8 reserved0D[7];                 // 0D
+    uint8 routine_1;                     // 09
+    uint8 routine_2;                     // 0A
+    uint8 routine_3;                     // 0B: also a life
+    sint8 timer;                         // 0x0C (Capcom: work_0)
+    uint8 work_1;                        // 0D
+    uint8 work_2;                        // 0E
+    uint8 work_3;                        // 0F
+    uint8 reserved10[4];                 // 10
     STCOM_SVECTOR position;              // 14
     STCOM23_FIXED_VECTOR position_fixed; // 1C
     STCOM_SVECTOR position_prev;         // 2C

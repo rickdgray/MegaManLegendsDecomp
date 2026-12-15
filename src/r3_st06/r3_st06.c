@@ -103,13 +103,13 @@ void func_80100804(STAGE_ROOM_WORK *wp)
             break;
         case 1:
             obj                        = D_8012BE94;
-            obj->variant_3             = 1;
+            obj->type                  = 1;
             obj->value_4               = 3;
             *(uint32 *)&obj->routine_0 = 0;
             *(uint32 *)&obj->u_C       = 0;
             obj                        = D_8012BE98;
             obj->value_4               = 3;
-            obj->variant_3             = 0;
+            obj->type                  = 0;
             *(uint32 *)&obj->routine_0 = 0;
             *(uint32 *)&obj->u_C       = 0;
             wp->routine_4              = 2;
@@ -165,8 +165,8 @@ void func_801009AC(STAGE_ROOM_WORK *wp)
                 ev = Open_EVE_WORK();
                 if (ev != NULL)
                 {
-                    ev->flags_0 = 1;
-                    ev->kind_2  = 8;
+                    ev->be_flag = MOVE;
+                    ev->id      = 8;
                 }
                 wp->routine_4 = 1;
             }
@@ -430,10 +430,10 @@ void func_801010E4(ST06_SPAWN *rec)
         if (obj != NULL)
         {
             D_8012BEC8[i]               = obj;
-            obj->flags_0                = 1;
-            obj->kind_2                 = rec->kind_1;
+            obj->be_flag                = MOVE;
+            obj->id                     = rec->kind_1;
             obj->value_4                = rec->handler_2;
-            obj->variant_3              = 1;
+            obj->type                   = 1;
             *(sint32 *)&obj->position.x = *(sint32 *)&rec->pos_C.x; // x and y
             *(sint32 *)&obj->u_C        = rec->value_8;
             obj->position.z             = rec->pos_C.z;
@@ -452,10 +452,10 @@ void func_801011D8(ST06_SPAWN *rec)
     obj = func_80031418();
     if (obj != NULL)
     {
-        obj->flags_0                = 1;
-        obj->kind_2                 = rec->kind_1;
+        obj->be_flag                = MOVE;
+        obj->id                     = rec->kind_1;
         obj->value_4                = rec->handler_2;
-        obj->variant_3              = rec->variant_4;
+        obj->type                   = rec->variant_4;
         *(sint32 *)&obj->position.x = *(sint32 *)&rec->pos_C.x; // x and y
         *(sint32 *)&obj->u_C        = rec->value_8;
         obj->position.z             = rec->pos_C.z;
@@ -563,7 +563,7 @@ void func_80101470(STAGE_ROOM *wp)
             }
             break;
         case 4:
-            STAGE_PL.flags_0 &= ~2;
+            STAGE_PL.be_flag &= ~TRANS;
             wp->tbl_A4[1](wp);
             if (*(uint8 *)wp->tbl_A4 == 0xFF)
             {
@@ -585,7 +585,7 @@ void func_80101470(STAGE_ROOM *wp)
             }
             break;
         case 7:
-            STAGE_PL.flags_0 |= 2;
+            STAGE_PL.be_flag |= TRANS;
             wp->tbl_A4[1](wp);
             if (*(uint8 *)wp->tbl_A4 == 0xFF)
             {

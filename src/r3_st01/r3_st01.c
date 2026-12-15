@@ -204,20 +204,20 @@ void func_801006A8(STAGE_WORK *wp)
     switch (wp->routine_2)
     {
         case 0:
-            wp->timer_C = 4;
-            wp->value_D = 5;
+            wp->timer  = 4;
+            wp->work_1 = 5;
             wp->routine_2++;
             break;
         case 1:
-            if (--wp->timer_C <= 0)
+            if (--wp->timer <= 0)
             {
-                wp->timer_C = 4;
+                wp->timer = 4;
                 wp->position.x--;
             }
-            if (--wp->value_D <= 0)
+            if (--wp->work_1 <= 0)
             {
                 wp->position.y++;
-                wp->value_D = 5;
+                wp->work_1 = 5;
                 if (wp->position.y >= 0xDC)
                 {
                     wp->routine_2++;
@@ -225,19 +225,19 @@ void func_801006A8(STAGE_WORK *wp)
             }
             break;
         case 2:
-            if (--wp->timer_C <= 0)
+            if (--wp->timer <= 0)
             {
                 wp->position.x--;
-                wp->timer_C = 4;
+                wp->timer = 4;
                 if (wp->position.x < -0x121)
                 {
-                    wp->timer_C = 0x1E;
+                    wp->timer = 0x1E;
                     wp->routine_2++;
                 }
             }
             break;
         case 3:
-            if (--wp->timer_C <= 0)
+            if (--wp->timer <= 0)
             {
                 func_80031824(wp);
             }
@@ -256,7 +256,7 @@ void func_8010080C(STAGE_WORK *wp)
         wp->rot_y_56       = 0x400;
         wp->value_78       = 0;
         wp->value_10       = 0;
-        wp->flags_0 |= 2;
+        wp->be_flag |= TRANS;
         wp->routine_0++;
     }
     D_80100F8C[wp->routine_1](wp);

@@ -12,8 +12,8 @@ void func_800D8840(SHL_WORK *wp)
     SVECTOR unused_s;
     VECTOR unused_v;
 
-    func_800354E0(wp->bit_d);
-    wp->timer_b = 0;
+    func_800354E0(wp->bit);
+    wp->routine_3 = 0;
     wp->routine_0++;
     Sound_call2(0x12B, &wp->pos);
 }
@@ -32,8 +32,8 @@ void func_800D888C(SHL_WORK *wp)
     uint32 r2;
     sint32 push;
 
-    wp->timer_b++;
-    tp   = func_80036294(wp->index_c);
+    wp->routine_3++;
+    tp   = func_80036294(wp->index);
     p    = tp->pos;
     r    = func_80037634(&Player_work, 7);
     r2   = r * 2;
@@ -41,7 +41,7 @@ void func_800D888C(SHL_WORK *wp)
     for (i = 0; i < 64; i++)
     {
         fx = &D_800A3B40[i];
-        if (fx->routine_0 == 0 || fx->kind_2 != 0x87 || fx->routine_8 >= 5)
+        if (fx->be_flag == 0 || fx->id != 0x87 || fx->routine_0 >= 5)
         {
             continue;
         }
@@ -72,7 +72,7 @@ void func_800D888C(SHL_WORK *wp)
             fx->pos_38.vx += (d.vx * push) >> 12;
             fx->pos_38.vz += (d.vz * push) >> 12;
             tmp = fx->pos_38;
-            Pos_map_push_out(&tmp, &old, 1, &D_8008A310[fx->index_a]);
+            Pos_map_push_out(&tmp, &old, 1, &D_8008A310[fx->routine_2]);
             fx->pos_38.vx = tmp.vx;
             fx->pos_38.vy = tmp.vy;
             fx->pos_38.vz = tmp.vz;

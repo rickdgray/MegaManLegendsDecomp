@@ -15,9 +15,9 @@ void func_800D8854(SHL_WORK *wp)
     VECTOR v;
     MATRIX m;
 
-    wp->flags_0 |= 2;
-    wp->flags_6 |= 0x20;
-    func_800354E0(wp->bit_d);
+    wp->be_flag |= TRANS;
+    wp->flags |= 0x20;
+    func_800354E0(wp->bit);
     wp->col_c4 = 0;
     wp->col_c8 = 0;
     wp->box_78 = &D_800D8E18;
@@ -50,10 +50,10 @@ void func_800D8854(SHL_WORK *wp)
     wp->draw.spr.scale_97          = 0x80;
     wp->draw.spr.size_98           = D_800D8E24[Player_work.value_50c];
     wp->hit_7c                     = 0;
-    wp->timer_b                    = 0;
+    wp->routine_3                  = 0;
     wp->routine_1                  = 0;
     wp->routine_0++;
-    if (wp->mode_a)
+    if (wp->routine_2)
     {
         wp->old_pos.pad = wp->pos.pad = 0x6208;
     }
@@ -78,15 +78,15 @@ void func_800D8A7C(SHL_WORK *wp)
     }
     wp->old_fpos = wp->fpos;
     wp->old_pos  = wp->pos;
-    if (wp->timer_b < 15)
+    if (wp->routine_3 < 15)
     {
         wp->vel.vx += wp->ax;
         wp->vel.vy += wp->ay;
         wp->vel.vz += wp->az;
     }
-    if (wp->timer_b++ < func_80037634(&Player_work, 3))
+    if (wp->routine_3++ < func_80037634(&Player_work, 3))
     {
-        if (wp->timer_b & 1)
+        if (wp->routine_3 & 1)
         {
             wp->draw.spr.scale_96 = 0xA0;
             wp->draw.spr.scale_97 = 0x60;
@@ -110,7 +110,7 @@ void func_800D8A7C(SHL_WORK *wp)
         return;
     }
     func_800D8D5C(wp);
-    if (wp->timer_b & 1)
+    if (wp->routine_3 & 1)
     {
         func_800D8CF4(wp);
     }
@@ -123,12 +123,12 @@ void func_800D8C6C(SHL_WORK *wp)
     fx = func_80031618();
     if (fx)
     {
-        fx->routine_0 = 5;
-        fx->kind_2    = 0x80;
-        fx->flag_3    = 2;
-        fx->value_d   = D_800D8E2C[Player_work.value_50c];
-        fx->value_e   = 1;
-        fx->pos_38    = wp->pos;
+        fx->be_flag = MOVE | MODEL;
+        fx->id      = 0x80;
+        fx->type    = 2;
+        fx->work_1  = D_800D8E2C[Player_work.value_50c];
+        fx->work_2  = 1;
+        fx->pos_38  = wp->pos;
     }
 }
 
@@ -139,12 +139,12 @@ void func_800D8CF4(SHL_WORK *wp)
     fx = func_80031618();
     if (fx)
     {
-        fx->routine_0 = 1;
-        fx->kind_2    = 0x83;
-        fx->flag_3    = 1;
-        fx->x_1c      = wp->pos.vx;
-        fx->y_1e      = wp->pos.vy;
-        fx->z_20      = wp->pos.vz;
+        fx->be_flag = MOVE;
+        fx->id      = 0x83;
+        fx->type    = 1;
+        fx->x_1c    = wp->pos.vx;
+        fx->y_1e    = wp->pos.vy;
+        fx->z_20    = wp->pos.vz;
     }
 }
 
@@ -155,12 +155,12 @@ void func_800D8D5C(SHL_WORK *wp)
 
     size  = wp->draw.spr.size_98;
     flags = func_800375D4(&Player_work, 3);
-    if (wp->index_c)
+    if (wp->index)
     {
-        func_8003430C(&wp->pos, size, &wp->old_pos, size, 0x200, 0x6000, wp->value_1, &wp->col_c4, flags | 0x88000000, 0, 0x80);
+        func_8003430C(&wp->pos, size, &wp->old_pos, size, 0x200, 0x6000, wp->work_id, &wp->col_c4, flags | 0x88000000, 0, 0x80);
     }
     else
     {
-        func_8003430C(&wp->pos, size, &wp->old_pos, size, 0x200, 0x4000, wp->value_1, &wp->col_c4, flags | 0x88000000, 0, 0x80);
+        func_8003430C(&wp->pos, size, &wp->old_pos, size, 0x200, 0x4000, wp->work_id, &wp->col_c4, flags | 0x88000000, 0, 0x80);
     }
 }

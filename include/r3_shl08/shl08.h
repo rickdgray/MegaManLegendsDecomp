@@ -7,25 +7,28 @@
 // The homing shot: SHL_WORK's header and model data, a target and a four-point trail.
 typedef struct
 {
-    uint8 flags_0; // 00
-    uint8 value_1; // 01
-    uint8 reserved02;
-    uint8 type_3; // 03: 0x80 set while homing
+    uint8 be_flag; // 00
+    uint8 work_id; // 01
+    uint8 id;
+    uint8 type; // 03: 0x80 set while homing
     uint8 reserved04[2];
-    uint8 flags_6; // 06
+    uint8 flags; // 06
     uint8 reserved07;
-    uint8 routine_0; // 08
-    uint8 reserved09[2];
-    uint8 timer_b; // 0B
-    sint8 index_c; // 0C
-    sint8 bit_d;   // 0D
-    uint8 reserved0e[6];
-    SVECTOR pos;        // 14
-    SHL_FIXED fpos;     // 1C
-    SVECTOR old_pos;    // 2C
-    SHL_FIXED old_fpos; // 34
-    SVECTOR vel;        // 44
-    sint16 ax, ay, az;  // 4C
+    uint8 routine_0;     // 08
+    uint8 routine_1;     // 09
+    uint8 routine_2;     // 0A
+    uint8 routine_3;     // 0B: also a timer
+    sint8 index;         // 0x0C (Capcom: work_0)
+    sint8 bit;           // 0x0D (Capcom: work_1)
+    uint8 work_2;        // 0E
+    uint8 work_3;        // 0F
+    uint8 reserved10[4]; // 10
+    SVECTOR pos;         // 14
+    SHL_FIXED fpos;      // 1C
+    SVECTOR old_pos;     // 2C
+    SHL_FIXED old_fpos;  // 34
+    SVECTOR vel;         // 44
+    sint16 ax, ay, az;   // 4C
     uint8 reserved52[0x12];
     sint16 rot_y; // 64
     uint8 reserved66[0x12];

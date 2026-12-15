@@ -36,21 +36,25 @@ typedef struct
 // The 0x24-byte event slot (freed through Close_EVE_WORK).
 typedef struct
 {
-    uint8 flags_0;          // 00
-    uint8 reserved01[2];    // 01
-    uint8 variant_3;        // 03: index into stcom33_D_0000
+    uint8 be_flag;          // 00
+    uint8 work_id;          // 01
+    uint8 id;               // 02
+    uint8 type;             // 03: index into stcom33_D_0000
     uint8 reserved04[4];    // 04
     uint8 routine_0;        // 08
     uint8 routine_1;        // 09
-    uint8 scroll_A;         // 0A
-    uint8 reverse_B;        // 0B: scrolls up
-    sint8 strips_C;         // 0C: 1 moves only the first strip, 2 only the second
-    uint8 reserved0D[0x17]; // 0D
+    uint8 routine_2;        // 0A: also a scroll
+    uint8 routine_3;        // 0B: also a reverse: scrolls up
+    sint8 strips;           // 0x0C: 1 moves only the first strip, 2 only the second (Capcom: work_0)
+    uint8 work_1;           // 0D
+    uint8 work_2;           // 0E
+    uint8 work_3;           // 0F
+    uint8 reserved10[0x14]; // 10
 } STCOM33_WORK;
 
 typedef void (*STCOM33_FUNC)(STCOM33_WORK *wp);
 
-extern STCOM33_SCROLL stcom33_D_0000[]; // by variant_3
+extern STCOM33_SCROLL stcom33_D_0000[]; // by type
 extern STCOM33_FUNC stcom33_D_003C[];   // routine_0 handlers (stcom33_func_0000)
 
 // ROCK_NEO.EXE.

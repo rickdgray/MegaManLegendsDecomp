@@ -18,7 +18,7 @@ uint8 func_80102DF8(void)
 
 void func_80102E3C(ST1C_OBJ *wp)
 {
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     Model_work_init(wp, NULL);
     wp->value_64               = 0;
     wp->rotation_prev.v.x      = 0;
@@ -75,7 +75,7 @@ void func_80102FD0(ST1C_OBJ *wp)
             pos.y = wp->position.y - 0x92;
             pos.z = wp->position.z;
             func_80039FAC(&pos, 0xD4, 0, 0);
-            pl->flags_0 &= ~2;
+            pl->be_flag &= ~TRANS;
             wp->routine_2++;
             break;
         case 1:
@@ -91,7 +91,7 @@ void func_80102FD0(ST1C_OBJ *wp)
             if (D_800987B0[0] == 0)
             {
                 func_80039E18();
-                pl->flags_0 |= 2;
+                pl->be_flag |= TRANS;
                 wp->routine_2++;
             }
             break;
@@ -129,7 +129,7 @@ void func_80103178(ST1C_OBJ *wp)
             pos.y = wp->position.y - 0x92;
             pos.z = wp->position.z;
             func_80039FAC(&pos, 0xD4, 0, 0);
-            pl->flags_0 &= ~2;
+            pl->be_flag &= ~TRANS;
             wp->routine_2++;
             break;
         case 1:
@@ -137,27 +137,27 @@ void func_80103178(ST1C_OBJ *wp)
             {
                 if (func_80102DF8() == 0xFF)
                 {
-                    wp->timer_C   = 1;
+                    wp->timer     = 1;
                     wp->routine_2 = 3;
                 }
                 else
                 {
                     func_800322A8(wp, 0xB, 0);
-                    wp->timer_C = 0x1E;
+                    wp->timer = 0x1E;
                     wp->routine_2++;
                 }
             }
             break;
         case 2:
-            if (--wp->timer_C == 0)
+            if (--wp->timer == 0)
             {
-                wp->timer_C = 0xF;
+                wp->timer = 0xF;
                 func_800322A8(wp, 0xC, 0);
                 wp->routine_2++;
             }
             break;
         case 3:
-            if (--wp->timer_C == 0)
+            if (--wp->timer == 0)
             {
                 func_800322A8(wp, 8, 0);
                 slot = func_80102DF8();
@@ -183,7 +183,7 @@ void func_80103178(ST1C_OBJ *wp)
                     Sce_flag_off(slot + 0x54B);
                     func_8001E3F0(0x19);
                 }
-                pl->flags_0 |= 2;
+                pl->be_flag |= TRANS;
                 wp->routine_2++;
             }
             break;
@@ -218,7 +218,7 @@ void func_8010343C(STAGE_OBJ *wp)
 void func_8010345C(STAGE_OBJ *wp)
 {
     D_80104478[wp->routine_0](wp);
-    if ((uint8)wp->flags_0 & 2)
+    if ((uint8)wp->be_flag & TRANS)
     {
         Model_Shadow_Trans(wp, 0x3C, 0x200, 0);
     }
@@ -234,10 +234,10 @@ void func_801034C8(ST1C_OBJ50 *wp)
     switch (wp->routine_0)
     {
         case 0:
-            wp->flags_0 |= 6;
-            wp->variant_3 = D_801044C4[wp->index_C];
-            Model_work_init(wp, &wp->variant_3);
-            if (wp->index_C == 5)
+            wp->be_flag |= TRANS | MODEL;
+            wp->type = D_801044C4[wp->index];
+            Model_work_init(wp, &wp->type);
+            if (wp->index == 5)
             {
                 wp->color_40 = 0x2808080;
             }
@@ -245,15 +245,15 @@ void func_801034C8(ST1C_OBJ50 *wp)
             {
                 wp->color_40 = 0x808080;
             }
-            wp->pos_38.x = D_80104484[wp->index_C].x;
-            wp->pos_38.y = D_80104484[wp->index_C].y;
-            wp->pos_38.z = D_80104484[wp->index_C].z;
+            wp->pos_38.x = D_80104484[wp->index].x;
+            wp->pos_38.y = D_80104484[wp->index].y;
+            wp->pos_38.z = D_80104484[wp->index].z;
             wp->model_10 = D_801044CC;
             wp->routine_0++;
             // fall through
         case 1:
             rot.x = 0;
-            rot.y = D_80104484[wp->index_C].pad;
+            rot.y = D_80104484[wp->index].pad;
             rot.z = 0;
             RotMatrixYXZ(&rot, &wp->matrix);
             scale.x = 0x200;
@@ -262,7 +262,7 @@ void func_801034C8(ST1C_OBJ50 *wp)
             ScaleMatrix(&wp->matrix, &scale);
             if (pl->target_184 == wp)
             {
-                func_80063BC8(&wp->pos_38, 0, 0, wp->index_C + 0x3C);
+                func_80063BC8(&wp->pos_38, 0, 0, wp->index + 0x3C);
             }
             break;
     }

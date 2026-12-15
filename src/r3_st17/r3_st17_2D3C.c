@@ -10,55 +10,55 @@ void func_80102D3C(STAGE_OBJ *wp)
     switch (wp->routine_0)
     {
         case 0:
-            wp->variant_3 = 1;
-            wp->flags_0 |= 2;
-            Model_work_init(wp, &wp->variant_3);
+            wp->type = 1;
+            wp->be_flag |= TRANS;
+            Model_work_init(wp, &wp->type);
             wp->scale.words[0] = 0x2000200;
             wp->scale.words[1] = 0x200;
             wp->scale.v.pad    = 0x4210;
             wp->anim_prev_AD   = 0xFF;
             wp->value_78       = 0;
             wp->anim_AC        = 0;
-            wp->u_C.b.byte_C   = 0;
-            wp->u_C.b.byte_D   = 1;
-            wp->u_E.b.byte_E   = 0x38;
-            wp->u_E.b.byte_F   = 0;
+            wp->u_C.b.work_0   = 0;
+            wp->u_C.b.work_1   = 1;
+            wp->u_E.b.work_2   = 0x38;
+            wp->u_E.b.work_3   = 0;
             wp->routine_0++;
             // fall through
         case 1:
-            wp->rotation.z = D_8011AF58[wp->u_E.b.byte_E] - 0x222;
-            wp->u_E.b.byte_E++;
-            if (wp->u_E.b.byte_F < 2)
+            wp->rotation.z = D_8011AF58[wp->u_E.b.work_2] - 0x222;
+            wp->u_E.b.work_2++;
+            if (wp->u_E.b.work_3 < 2)
             {
-                if (wp->u_E.b.byte_E == 0x44)
+                if (wp->u_E.b.work_2 == 0x44)
                 {
-                    wp->u_E.b.byte_E = 0;
-                    wp->u_E.b.byte_F++;
+                    wp->u_E.b.work_2 = 0;
+                    wp->u_E.b.work_3++;
                 }
             }
-            else if (wp->u_E.b.byte_E == 0x67)
+            else if (wp->u_E.b.work_2 == 0x67)
             {
                 wp->routine_0++;
             }
             break;
         case 2:
             wp->anim_AC      = 8;
-            wp->u_C.b.byte_C = 0;
-            wp->u_C.b.byte_D = 0;
+            wp->u_C.b.work_0 = 0;
+            wp->u_C.b.work_1 = 0;
             wp->routine_0++;
             break;
         case 3:
             if (wp->value_A4 == 8)
             {
-                wp->variant_3 = 0;
-                Model_work_init(wp, &wp->variant_3);
+                wp->type = 0;
+                Model_work_init(wp, &wp->type);
                 wp->scale.words[0] = 0x2000200;
                 wp->scale.words[1] = 0x200;
                 wp->scale.v.pad    = 0x4210;
                 wp->value_78       = 0;
                 wp->anim_AC        = 8;
                 wp->anim_prev_AD   = 0xFF;
-                wp->u_C.b.byte_C   = 8;
+                wp->u_C.b.work_0   = 8;
                 wp->routine_0++;
             }
             break;
@@ -67,16 +67,16 @@ void func_80102D3C(STAGE_OBJ *wp)
     }
     if (wp->anim_AC != wp->anim_prev_AD)
     {
-        if (wp->u_C.b.byte_D == 0)
+        if (wp->u_C.b.work_1 == 0)
         {
-            func_800322A8(wp, wp->anim_AC, wp->u_C.b.byte_C);
+            func_800322A8(wp, wp->anim_AC, wp->u_C.b.work_0);
             return;
         }
-        func_80032304(wp, wp->anim_AC, wp->u_C.b.byte_C);
+        func_80032304(wp, wp->anim_AC, wp->u_C.b.work_0);
     }
     else
     {
-        if (wp->u_C.b.byte_D == 0)
+        if (wp->u_C.b.work_1 == 0)
         {
             func_80032488(wp);
             return;
@@ -95,7 +95,7 @@ void func_80103014(STAGE_OBJ *wp)
 {
     wp->scale.words[0] = 0x02000200;
     wp->scale.words[1] = 0x42100200;
-    wp->flags_0        = (uint8)wp->flags_0 | 2;
+    wp->be_flag        = (uint8)wp->be_flag | 2;
     Model_work_init(wp, NULL);
     func_800322A8(wp, 1, 0);
     wp->routine_1++;
@@ -149,7 +149,7 @@ void func_80103108(STAGE_OBJ *wp)
                 }
                 if (wp->rotation.z == 0)
                 {
-                    if (!(wp->u_C.b.byte_D & 1))
+                    if (!(wp->u_C.b.work_1 & 1))
                     {
                         part->value_C = (part->random_6 >> 4) & 3;
                     }
@@ -200,7 +200,7 @@ void func_80103108(STAGE_OBJ *wp)
         func_80032488(wp);
     }
     flag = (part->flags_4 << 3) & 0x80;
-    func_800341BC(ST17_JOINT(wp), 0xDC, 0, 0x8000, wp->value_1, &part->hit_28, part->value_8 | 0x5880000, 0x800000, flag);
+    func_800341BC(ST17_JOINT(wp), 0xDC, 0, 0x8000, wp->work_id, &part->hit_28, part->value_8 | 0x5880000, 0x800000, flag);
     part->hit_28.value_0 = 0;
 }
 
@@ -213,7 +213,7 @@ void func_801033E4(STAGE_OBJ *wp, ST17_PART28 *part)
     part->value_10 = 0;
     part->timer_A  = 0;
     part->value_C  = -1;
-    part->value_8  = D_80098844[wp->kind_2]->value_A;
+    part->value_8  = D_80098844[wp->id]->value_A;
     part->vx_12 = part->vy_14 = part->vz_16 = part->value_18 = 0;
     part->value_1A                                           = 0;
     part->value_1C                                           = 0;
@@ -222,7 +222,7 @@ void func_801033E4(STAGE_OBJ *wp, ST17_PART28 *part)
     part->hit_28.value_0                             = 0;
     part->hit_28.value_4                             = 0;
     Track_reset(part->track_30, 0, 0);
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     Model_work_init(wp, NULL);
     wp->scale.words[0]      = 0x02000200;
     wp->scale.words[1]      = 0x42100200;
@@ -232,7 +232,7 @@ void func_801033E4(STAGE_OBJ *wp, ST17_PART28 *part)
     wp->value_48.half[0]    = 0;
     wp->value_44.half[1]    = 0;
     wp->value_44.half[0]    = 0;
-    life                    = D_80098844[wp->kind_2]->life_C * 16;
+    life                    = D_80098844[wp->id]->life_C * 16;
     wp->value_78            = (sint32)D_8011B054;
     wp->routine_0           = 1;
     wp->routine_1           = 0;
@@ -315,7 +315,7 @@ void func_80103520(STAGE_OBJ *wp, ST17_PART28 *part)
 // The second argument is the work slot's +0x308, which starts with the owner's pointer.
 void func_801036B4(STAGE_OBJ *wp, STAGE_OBJ **owner)
 {
-    (*owner)->u_C.b.byte_C |= 1 << wp->u_C.b.byte_C;
+    (*owner)->u_C.b.work_0 |= 1 << wp->u_C.b.work_0;
     func_80031824(wp);
 }
 
@@ -351,10 +351,10 @@ void func_801037B4(STAGE_OBJ *wp, ST17_PART28 *part)
             ep = func_80031618();
             if (ep != NULL)
             {
-                ep->flags_0   = 5;
-                ep->kind_2    = 0x80;
-                ep->variant_3 = 0x41;
-                ep->pos_38    = wp->position;
+                ep->be_flag = MOVE | MODEL;
+                ep->id      = 0x80;
+                ep->type    = 0x41;
+                ep->pos_38  = wp->position;
             }
             part->timer_E = 0;
             if (wp->position.z < 0x400)
@@ -388,10 +388,10 @@ void func_801037B4(STAGE_OBJ *wp, ST17_PART28 *part)
                 ep = func_80031618();
                 if (ep != NULL)
                 {
-                    ep->flags_0   = 5;
-                    ep->kind_2    = 0x80;
-                    ep->variant_3 = 0x41;
-                    ep->pos_38    = wp->position;
+                    ep->be_flag = MOVE | MODEL;
+                    ep->id      = 0x80;
+                    ep->type    = 0x41;
+                    ep->pos_38  = wp->position;
                 }
                 part->flags_4 |= 0x20;
                 wp->value_44.half[1] = 0x80;

@@ -15,8 +15,8 @@ void stcom33_func_0000(STCOM33_WORK *wp)
 void stcom33_func_003C(STCOM33_WORK *wp)
 {
     wp->routine_1 = 0;
-    wp->scroll_A  = 0;
-    wp->reverse_B = 0;
+    wp->routine_2 = 0;
+    wp->routine_3 = 0;
     wp->routine_0++;
 }
 
@@ -27,13 +27,13 @@ void stcom33_func_0058(STCOM33_WORK *wp)
     sint32 ofs;
     sint32 v;
 
-    v   = wp->variant_3;
-    ofs = wp->scroll_A;
+    v   = wp->type;
+    ofs = wp->routine_2;
     if (Sce_flag_test(stcom33_D_0000[v].flag_A) == 0)
     {
         return;
     }
-    if (wp->strips_C != 2)
+    if (wp->strips != 2)
     {
         p      = STCOM33_PACKET_PTR++;
         rect.x = stcom33_D_0000[v].x0;
@@ -52,7 +52,7 @@ void stcom33_func_0058(STCOM33_WORK *wp)
         }
     }
     ofs >>= 1;
-    if (wp->strips_C != 1)
+    if (wp->strips != 1)
     {
         p      = STCOM33_PACKET_PTR++;
         rect.x = stcom33_D_0000[v].x1;
@@ -70,12 +70,12 @@ void stcom33_func_0058(STCOM33_WORK *wp)
             addPrim(&Disp_env_ptr->ot_88, p);
         }
     }
-    if (wp->reverse_B != 0)
+    if (wp->routine_3 != 0)
     {
-        wp->scroll_A = (wp->scroll_A + stcom33_D_0000[v].speed_8) & 0x3F;
+        wp->routine_2 = (wp->routine_2 + stcom33_D_0000[v].speed_8) & 0x3F;
     }
     else
     {
-        wp->scroll_A = (wp->scroll_A - stcom33_D_0000[v].speed_8) & 0x3F;
+        wp->routine_2 = (wp->routine_2 - stcom33_D_0000[v].speed_8) & 0x3F;
     }
 }

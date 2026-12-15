@@ -14,18 +14,18 @@ void stcom07_func_0000(STCOM07_WORK *wp)
 
 void stcom07_func_003C(STCOM07_WORK *wp)
 {
-    wp->flags_0 |= 6;
-    Model_work_init(wp, &wp->type_3);
+    wp->be_flag |= TRANS | MODEL;
+    Model_work_init(wp, &wp->type);
     wp->matrix.words[0] = 0x1000;
     wp->matrix.words[1] = 0;
     wp->matrix.words[2] = 0x1000;
     wp->matrix.words[3] = 0;
     wp->matrix.words[4] = 0x1000;
-    RotMatrixY(wp->rot_C << 10, &wp->matrix.m);
+    RotMatrixY(wp->rot << 10, &wp->matrix.m);
     wp->color_40 = 0x808080;
     wp->routine_0++;
     wp->quad_44 = Model_face_get(wp->model_14, 0x10000);
-    switch (wp->type_3)
+    switch (wp->type)
     {
         case 0:
             wp->quad_44[0].tex.words[0] = 0xB7D0B7E7;
@@ -74,7 +74,7 @@ void stcom07_func_02F4(STCOM07_WORK *wp)
 {
     if (Map_cell_get(&wp->position) == Map_cell_get(&Player_work.position) && Sce_flag_test(0x7B1) != 0)
     {
-        wp->timer_B = 24;
+        wp->routine_3 = 24;
         wp->routine_0++;
     }
 }
@@ -85,16 +85,16 @@ void stcom07_func_0360(STCOM07_WORK *wp)
     STCOM07_QUAD *quad;
     sint32 i;
 
-    if (wp->timer_B != 0)
+    if (wp->routine_3 != 0)
     {
-        wp->timer_B--;
+        wp->routine_3--;
         wp->matrix.words[1]  = 0;
         wp->matrix.words[3]  = 0;
         wp->matrix.words[0]  = 0x1000;
         wp->matrix.words[2]  = 0x1000;
         wp->matrix.words[4]  = 0x1000;
-        wp->matrix.m.m[1][1] = (wp->timer_B << 12) / 24;
-        RotMatrixY(wp->rot_C << 10, &wp->matrix.m);
+        wp->matrix.m.m[1][1] = (wp->routine_3 << 12) / 24;
+        RotMatrixY(wp->rot << 10, &wp->matrix.m);
         for (i = 0; i < 4; i++)
         {
             quad = &wp->quad_44[i];
@@ -114,7 +114,7 @@ void stcom07_func_0488(STCOM07_WORK *wp)
 {
     if (Map_cell_get(&wp->position) == Map_cell_get(&Player_work.position) && Sce_flag_test(0x7B1) == 0)
     {
-        wp->timer_B = 0;
+        wp->routine_3 = 0;
         wp->routine_0++;
     }
 }
@@ -125,16 +125,16 @@ void stcom07_func_04F4(STCOM07_WORK *wp)
     STCOM07_QUAD *quad;
     sint32 i;
 
-    if (wp->timer_B < 24)
+    if (wp->routine_3 < 24)
     {
-        wp->timer_B++;
+        wp->routine_3++;
         wp->matrix.words[1]  = 0;
         wp->matrix.words[3]  = 0;
         wp->matrix.words[0]  = 0x1000;
         wp->matrix.words[2]  = 0x1000;
         wp->matrix.words[4]  = 0x1000;
-        wp->matrix.m.m[1][1] = (wp->timer_B << 12) / 24;
-        RotMatrixY(wp->rot_C << 10, &wp->matrix.m);
+        wp->matrix.m.m[1][1] = (wp->routine_3 << 12) / 24;
+        RotMatrixY(wp->rot << 10, &wp->matrix.m);
         for (i = 0; i < 4; i++)
         {
             quad = &wp->quad_44[i];

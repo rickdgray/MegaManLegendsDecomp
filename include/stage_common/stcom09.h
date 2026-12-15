@@ -22,11 +22,20 @@ typedef struct
 // The 0x10C-byte slot stcom09_func_0D28 spawns (stcom06's emitter, kind 6).
 typedef struct
 {
-    uint8 flags_0;                     // 00
-    uint8 reserved01;                  // 01
-    uint8 kind_2;                      // 02
-    uint8 variant_3;                   // 03
-    uint8 reserved04[0x10];            // 04
+    uint8 be_flag;                     // 00
+    uint8 work_id;                     // 01
+    uint8 id;                          // 02
+    uint8 type;                        // 03
+    uint8 reserved04[4];               // 04
+    uint8 routine_0;                   // 08
+    uint8 routine_1;                   // 09
+    uint8 routine_2;                   // 0A
+    uint8 routine_3;                   // 0B
+    uint8 work_0;                      // 0C
+    uint8 work_1;                      // 0D
+    uint8 work_2;                      // 0E
+    uint8 work_3;                      // 0F
+    uint8 reserved10[4];               // 10
     STCOM_SVECTOR position;            // 14
     STCOM_FIXED_VECTOR position_fixed; // 1C
     uint8 reserved2C[0x38];            // 2C
@@ -46,21 +55,21 @@ typedef union
 // The 0x3C0-byte work slot stcom09 runs on (freed through ROCK_NEO's func_80031824).
 typedef struct
 {
-    uint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
-    uint8 kind_2;                           // 02: index into D_80098844
-    uint8 index_3;                          // 03: stcom09_D_0000 handler
+    uint8 be_flag;                          // 00
+    uint8 work_id;                          // 01
+    uint8 id;                               // 02: index into D_80098844
+    uint8 type;                             // 03: stcom09_D_0000 handler
     uint8 reserved04[2];                    // 04
-    uint8 flags_6;                          // 06
+    uint8 flags;                            // 06
     uint8 reserved07;                       // 07
     uint8 routine_0;                        // 08
     uint8 routine_1;                        // 09
-    uint8 timer_A;                          // 0A
-    uint8 reserved0B;                       // 0B
-    sint8 flag_C;                           // 0C: scene flag 0x400 + this
-    sint8 value_D;                          // 0D: message kind
-    sint8 param_E;                          // 0E
-    uint8 reserved0F;                       // 0F
+    uint8 routine_2;                        // 0A: also a timer
+    uint8 routine_3;                        // 0B
+    sint8 flag;                             // 0x0C: scene flag 0x400 + this (Capcom: work_0)
+    sint8 work_1;                           // 0D: message kind
+    sint8 param;                            // 0x0E (Capcom: work_2)
+    uint8 work_3;                           // 0F
     void *data_10;                          // 10
     STCOM_SVECTOR position;                 // 14
     STCOM_FIXED_VECTOR position_fixed;      // 1C: position as 16.16
@@ -105,7 +114,7 @@ typedef struct
 
 typedef void (*STCOM09_FUNC)(STCOM09_WORK *wp);
 
-extern STCOM09_FUNC stcom09_D_0000[]; // handlers by index_3 (stcom09_func_0000)
+extern STCOM09_FUNC stcom09_D_0000[]; // handlers by type (stcom09_func_0000)
 extern STCOM09_FUNC stcom09_D_0008[]; // routine_0 handlers (stcom09_func_06A0)
 extern uint8 stcom09_D_001C[];        // data_10
 extern uint8 stcom09_D_0028[];        // data_78

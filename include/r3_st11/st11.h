@@ -61,20 +61,22 @@ void func_80107DBC(STAGE_SHOT *wp, sint32 arg);
 // with ROCK_NEO's generic layout up to 0x88, then a model's draw data.
 typedef struct
 {
-    sint8 flags_0; // 00
-    uint8 value_1; // 01
-    uint8 kind_2;  // 02
-    uint8 type_3;  // 03: 0x40 set for a shot fired by another object
+    sint8 be_flag; // 00
+    uint8 work_id; // 01
+    uint8 id;      // 02
+    uint8 type;    // 03: 0x40 set for a shot fired by another object
     uint8 reserved04[2];
-    uint8 flags_6; // 06
+    uint8 flags; // 06
     uint8 reserved07;
-    uint8 routine_0; // 08
-    uint8 routine_1; // 09
-    uint8 mode_a;    // 0A
-    uint8 timer_b;   // 0B
-    sint8 index_c;   // 0C
-    sint8 bit_d;     // 0D
-    uint8 reserved0e[6];
+    uint8 routine_0;             // 08
+    uint8 routine_1;             // 09
+    uint8 routine_2;             // 0A: also a mode
+    uint8 routine_3;             // 0B: also a timer
+    sint8 index;                 // 0x0C (Capcom: work_0)
+    sint8 bit;                   // 0x0D (Capcom: work_1)
+    uint8 work_2;                // 0E
+    uint8 work_3;                // 0F
+    uint8 reserved10[4];         // 10
     STCOM_SVECTOR pos;           // 14
     STAGE_FIXED_VECTOR fpos;     // 1C
     STCOM_SVECTOR old_pos;       // 2C

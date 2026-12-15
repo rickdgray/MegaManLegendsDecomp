@@ -11,11 +11,11 @@ void func_801054B0(ST04_ACTOR *wp)
     STCOM_FIXED_VECTOR fixed;
     ST04_ACTOR_CTL *ctl;
 
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     ctl = &wp->ctl;
-    if (wp->variant_3 != 0)
+    if (wp->type != 0)
     {
-        Model_work_init(wp, &wp->variant_3);
+        Model_work_init(wp, &wp->type);
     }
     else
     {
@@ -81,11 +81,11 @@ void func_801055F0(ST04_ACTOR *wp)
     {
         func_80032488(wp);
     }
-    if (wp->flags_0 & 2)
+    if (wp->be_flag & TRANS)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
     }
-    if (wp->flags_0 & 1)
+    if (wp->be_flag & MOVE)
     {
         func_80051B68(wp, 1, -1, 0);
     }
@@ -216,8 +216,8 @@ void func_80105B18(ST04_ACTOR *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    D_8010C9CC[wp->variant_3](wp);
-    if (wp->flags_0 & 2)
+    D_8010C9CC[wp->type](wp);
+    if (wp->be_flag & TRANS)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
     }
@@ -259,7 +259,7 @@ void func_80105C08(ST04_ACTOR *wp)
                 pos.y = -1;
                 pos.z = 0xE10;
                 func_80039FAC(&cam, 0x100, Angle_xz_svector(&pos, &wp->position) + 0x800, D_800A396C);
-                pl->flags_0 &= ~2;
+                pl->be_flag &= ~TRANS;
                 wp->routine_0 = 0xA;
             }
             else if (Sce_flag_test(0x60F))
@@ -295,7 +295,7 @@ void func_80105C08(ST04_ACTOR *wp)
             if (!(Moji_flag & 0x8000000))
             {
                 func_80039E18();
-                pl->flags_0 |= 2;
+                pl->be_flag |= TRANS;
                 wp->routine_0++;
             }
             break;
@@ -382,8 +382,8 @@ void func_80106048(ST04_ACTOR *wp)
     sint16 temp_v0;
 
     wp->turn_64 = 0x80;
-    wp->flags_0 |= 2;
-    Model_work_init(wp, &wp->variant_3);
+    wp->be_flag |= TRANS;
+    Model_work_init(wp, &wp->type);
     wp->scale.words[0]   = 0x02000200;
     wp->scale.words[1]   = 0x200;
     wp->scale.v.pad      = 0x4210;
@@ -404,8 +404,8 @@ void func_801060E8(ST04_ACTOR *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    D_8010CA2C[wp->variant_3](wp);
-    if (wp->flags_0 & 2)
+    D_8010CA2C[wp->type](wp);
+    if (wp->be_flag & TRANS)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
     }

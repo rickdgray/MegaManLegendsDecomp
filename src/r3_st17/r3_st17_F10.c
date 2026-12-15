@@ -14,7 +14,7 @@ void func_80100F10(STAGE_OBJ *wp)
         case 3:
             break;
         case 0:
-            wp->flags_0 |= 2;
+            wp->be_flag |= TRANS;
             func_8002F9EC(wp, 0);
             wp->scale.words[0]   = 0x02000200;
             wp->scale.words[1]   = 0x200;
@@ -23,8 +23,8 @@ void func_80100F10(STAGE_OBJ *wp)
             wp->value_48.half[0] = -0x10E;
             wp->anim_AC          = 1;
             wp->value_78         = 0;
-            wp->u_C.b.byte_C     = 0;
-            wp->u_C.b.byte_D     = 0;
+            wp->u_C.b.work_0     = 0;
+            wp->u_C.b.work_1     = 0;
             wp->anim_prev_AD     = 0xFF;
             wp->routine_0++;
             break;
@@ -34,16 +34,16 @@ void func_80100F10(STAGE_OBJ *wp)
             wp->position_fixed.v.x = x << 0x10;
             break;
         case 4:
-            if (wp->u_C.b.byte_C < 0x40)
+            if (wp->u_C.b.work_0 < 0x40)
             {
                 wp->rotation.z -= 3;
-                wp->u_C.b.byte_C++;
+                wp->u_C.b.work_0++;
             }
-            if (wp->u_C.b.byte_D < 0x3C)
+            if (wp->u_C.b.work_1 < 0x3C)
             {
                 wp->value_44.half[0] -= 9;
                 wp->value_48.half[0] -= 9;
-                wp->u_C.b.byte_D++;
+                wp->u_C.b.work_1++;
             }
             Obj_pos_set(wp, wp->value_44.half[0], 0, wp->value_48.half[0]);
             break;

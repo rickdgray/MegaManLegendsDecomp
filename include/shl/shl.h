@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "psyq/libgte.h"
+#include "work.h" // the pool slot header and be_flag's bits
 
 // Shared by the special-weapon (SHL) modules r3_shl02 ... r3_shl0d, each loaded at 0x800D8800
 // when its weapon is equipped. ROCK_NEO.EXE's SHL table (0x80089A28) points every weapon at the
@@ -142,21 +143,21 @@ extern SHL_PLAYER Player_work;
 // One shot object: ROCK_NEO.EXE's generic object layout up to 0x88, then the draw data.
 typedef struct SHL_WORK
 {
-    uint8 flags_0; // 00
-    uint8 value_1; // 01
-    uint8 value_2; // 02
-    uint8 type_3;  // 03: 0x40 set for a shot fired by another object
+    uint8 be_flag; // 00
+    uint8 work_id; // 01
+    uint8 id;      // 02
+    uint8 type;    // 03: 0x40 set for a shot fired by another object
     uint8 reserved04[2];
-    uint8 flags_6; // 06
+    uint8 flags; // 06
     uint8 reserved07;
     uint8 routine_0; // 08
     uint8 routine_1; // 09
-    uint8 mode_a;    // 0A
-    uint8 timer_b;   // 0B
-    sint8 index_c;   // 0C
-    sint8 bit_d;     // 0D
-    sint8 value_e;   // 0E
-    sint8 value_f;   // 0F
+    uint8 routine_2; // 0A: also a mode
+    uint8 routine_3; // 0B: also a timer
+    sint8 index;     // 0x0C (Capcom: work_0)
+    sint8 bit;       // 0x0D (Capcom: work_1)
+    sint8 work_2;    // 0E
+    sint8 work_3;    // 0F
     uint8 reserved10[4];
     SVECTOR pos;        // 14
     SHL_FIXED fpos;     // 1C
@@ -210,22 +211,23 @@ extern SHL_GAME Game_work;
 // free one from the 64-slot table D_800A3B40.
 typedef struct
 {
-    sint8 routine_0; // 00
-    uint8 reserved01;
-    uint8 kind_2; // 02
-    uint8 flag_3; // 03
+    sint8 be_flag; // 00
+    uint8 work_id;
+    uint8 id;   // 02
+    uint8 type; // 03
     uint8 reserved04[4];
-    uint8 routine_8; // 08
-    uint8 reserved09;
-    uint8 index_a; // 0A
-    uint8 reserved0b;
-    uint8 value_c; // 0C
-    uint8 value_d; // 0D
-    uint8 value_e; // 0E
-    uint8 reserved0f[0xD];
-    sint16 x_1c; // 1C
-    sint16 y_1e; // 1E
-    sint16 z_20; // 20
+    uint8 routine_0; // 08
+    uint8 routine_1;
+    uint8 routine_2; // 0A: also a value: the size, indexing D_8008A310 (r3_shl07), as in W48_86
+    uint8 routine_3;
+    uint8 work_0;          // 0C
+    uint8 work_1;          // 0D
+    uint8 work_2;          // 0E
+    uint8 work_3;          // 0F
+    uint8 reserved10[0xC]; // 10
+    sint16 x_1c;           // 1C
+    sint16 y_1e;           // 1E
+    sint16 z_20;           // 20
     uint8 reserved22[0xE];
     sint16 vx_30; // 30
     sint16 vy_32; // 32

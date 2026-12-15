@@ -5,7 +5,7 @@ void func_8011E75C(ST06_BOAT *wp)
 {
     wp->color_B4 = 0x808080;
     D_8012B7CC[wp->routine_0](wp, &wp->ctl_CC);
-    func_800341BC(&wp->position, 0x200, 0, 0x8000, wp->value_1, &wp->ctl_CC.hit_10, 0x4880000, 0, 0x80);
+    func_800341BC(&wp->position, 0x200, 0, 0x8000, wp->work_id, &wp->ctl_CC.hit_10, 0x4880000, 0, 0x80);
     wp->ctl_CC.hit_10 = 0;
 }
 
@@ -20,13 +20,13 @@ void func_8011E7E8(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
             wp->rotation.x = 0;
             wp->rotation.y = 0x400;
             wp->rotation.z = 0;
-            wp->flags_0 |= 6;
+            wp->be_flag |= TRANS | MODEL;
             wp->position_AC = wp->position;
             Model_work_init(wp, NULL);
             wp->color_B4     = 0x808080;
             wp->data_78      = D_8012B7D8;
-            wp->sway_D       = 0;
-            wp->timer_C      = 0;
+            wp->sway         = 0;
+            wp->timer        = 0;
             ctl->flags_0     = 1;
             ctl->wave_4      = 0;
             ctl->life_prev_C = 0x180;
@@ -159,7 +159,7 @@ void func_8011EEBC(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
             if (ctl->life_8 <= 0)
             {
                 ctl->flags_0 &= ~1;
-                wp->timer_C   = 0;
+                wp->timer     = 0;
                 wp->routine_2 = 1;
                 func_8001E3F0(0x1B);
             }
@@ -176,18 +176,18 @@ void func_8011EEBC(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
         case 0:
             break;
         case 1:
-            if (wp->timer_C % 5 == 0)
+            if (wp->timer % 5 == 0)
             {
                 mask = 0xF;
                 fx   = func_80031618();
                 if (fx != NULL)
                 {
-                    rnd           = rand();
-                    bits          = rnd;
-                    fx->flags_0   = 5;
-                    fx->kind_2    = 0x80;
-                    fx->variant_3 = 0x41;
-                    fx->value_D   = 1;
+                    rnd         = rand();
+                    bits        = rnd;
+                    fx->be_flag = MOVE | MODEL;
+                    fx->id      = 0x80;
+                    fx->type    = 0x41;
+                    fx->work_1  = 1;
                     func_80030058(&fixed, wp->rotation.y, -0x2000, 0, 0);
                     func_80030150(&fixed, &pos);
                     if (!(rnd & 1))
@@ -205,8 +205,8 @@ void func_8011EEBC(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
                     fx->sprite.position.y = wp->position.y + ((bits >> 8) & 0xF);
                 }
             }
-            wp->timer_C++;
-            if (wp->timer_C == 0x15)
+            wp->timer++;
+            if (wp->timer == 0x15)
             {
                 wp->routine_2++;
             }
@@ -215,13 +215,13 @@ void func_8011EEBC(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
             fx = func_80031618();
             if (fx != NULL)
             {
-                fx->flags_0   = 1;
-                fx->kind_2    = 0xB;
-                fx->variant_3 = 3;
-                fx->timer_E   = 0x28;
-                fx->value_C   = 0;
-                fx->value_D   = 0;
-                fx->value_F   = 0xC;
+                fx->be_flag = MOVE;
+                fx->id      = 0xB;
+                fx->type    = 3;
+                fx->timer   = 0x28;
+                fx->work_0  = 0;
+                fx->work_1  = 0;
+                fx->work_3  = 0xC;
                 func_80030058(&fixed, wp->rotation.y, -0x2000, 0, 0);
                 func_80030150(&fixed, &pos);
                 fx->sprite.pos_8[0] = wp->position.x + pos.x;
@@ -239,8 +239,8 @@ void func_8011F1B4(ST06_BOAT *wp)
 
     if (wp->routine_2 != 0)
     {
-        wp->rotation.z = D_8012B7E4[(uint8)(wp->sway_D % 36)];
-        wp->sway_D++;
+        wp->rotation.z = D_8012B7E4[(uint8)(wp->sway % 36)];
+        wp->sway++;
     }
     STAGE_MATRIX_IDENTITY(wp->matrix_8C.w);
     ScaleMatrix(&wp->matrix_8C.m, &scale);
@@ -260,7 +260,7 @@ void func_8011F2EC(ST06_10C *wp)
     obj                = STAGE_SCENE_OBJ(0);
     wp->position       = obj->position;
     wp->position_fixed = obj->position_fixed;
-    wp->flags_0 |= 6;
+    wp->be_flag |= TRANS | MODEL;
     Model_work_init(wp, NULL);
     wp->color_B4 = 0x808080;
     wp->value_78 = 0;
@@ -288,9 +288,9 @@ void func_8011F454(ST06_10C *wp)
     obj                = STAGE_SCENE_OBJ(0);
     wp->position       = obj->position;
     wp->position_fixed = obj->position_fixed;
-    wp->value_C ^= 1;
+    wp->work_0 ^= 1;
     wp->position_AC = wp->position;
-    if (wp->value_C & 1)
+    if (wp->work_0 & 1)
     {
         wp->position_AC.x += 8;
     }

@@ -10,11 +10,11 @@ void func_80114838(ST0B_SPLASH *wp)
 {
     sint32 arg;
 
-    wp->flags_0 |= 2;
-    if (wp->variant_3 >= 2)
+    wp->be_flag |= TRANS;
+    if (wp->type >= 2)
     {
         wp->routine_0 = 3;
-        switch (wp->variant_3 - 2)
+        switch (wp->type - 2)
         {
             case 0:
             case 1:
@@ -39,16 +39,16 @@ void func_80114838(ST0B_SPLASH *wp)
         return;
     }
     wp->matrix.s.size[2] = 0;
-    wp->matrix.s.size[0] = D_8011BCD0[wp->variant_3][wp->value_C];
-    wp->matrix.s.size[1] = D_8011BCE8[wp->variant_3][wp->value_C];
-    if (wp->variant_3 == 0)
+    wp->matrix.s.size[0] = D_8011BCD0[wp->type][wp->work_0];
+    wp->matrix.s.size[1] = D_8011BCE8[wp->type][wp->work_0];
+    if (wp->type == 0)
     {
-        wp->matrix.s.size[3] = D_8011BD00[wp->value_C];
-        wp->matrix.s.size[4] = D_8011BD18[wp->variant_3][wp->value_C];
+        wp->matrix.s.size[3] = D_8011BD00[wp->work_0];
+        wp->matrix.s.size[4] = D_8011BD18[wp->type][wp->work_0];
         wp->matrix.s.size[5] = 0;
         Sound_call2(0x14F, &wp->pos_38);
     }
-    Model_work_init(wp, &wp->variant_3);
+    Model_work_init(wp, &wp->type);
     wp->matrix.s.w[0]    = 0x1000;
     wp->matrix.s.w[2]    = 0x1000;
     wp->matrix.s.w[4]    = 0x1000;
@@ -70,7 +70,7 @@ void func_80114A14(ST0B_SPLASH *wp)
     size = wp->matrix.s.size;
     size[0] += size[1];
     size[2] += size[0];
-    if (wp->variant_3 == 0)
+    if (wp->type == 0)
     {
         size[3] += size[4];
         size[5] += size[3];
@@ -134,7 +134,7 @@ void func_80114B44(ST0B_SPLASH *wp)
     wp->routine_1++;
     angle = wp->routine_1 << 7;
     turn  = angle; // a second variable: retail keeps the angle in a1 and copies it to a0
-    switch (wp->variant_3 - 2)
+    switch (wp->type - 2)
     {
         case 0:
             wp->matrix.m.m[0][0] = wp->matrix.m.m[2][2] = 0x300;
@@ -165,7 +165,7 @@ void func_80114C94(ST0B_SPLASH *wp)
     wp->matrix.s.w[3] = 0;
     wp->routine_1     = frame;
     frame             = (uint8)frame;
-    switch (wp->variant_3 - 2)
+    switch (wp->type - 2)
     {
         case 0:
             wp->matrix.m.m[0][0] = wp->matrix.m.m[2][2] = 0x300;
@@ -205,7 +205,7 @@ void func_80114DAC(ST0B_RING *wp)
         return;
     }
     c = level * 8;
-    if (wp->variant_3 == 4)
+    if (wp->type == 4)
     {
         size        = (wp->routine_1 + 0xC) << 6;
         wp->size_28 = size;
@@ -225,7 +225,7 @@ void func_80114E5C(ST0B_DRIFT *wp)
     uint32 uv;
 
     D_8011BE20[wp->routine_0](wp);
-    if (wp->variant_3 != 0)
+    if (wp->type != 0)
     {
         p          = Billboard_get();
         p->code_4  = wp->color_18;
@@ -242,9 +242,9 @@ void func_80114E5C(ST0B_DRIFT *wp)
 
 void func_80114F1C(STAGE_OBJ *wp)
 {
-    if (wp->variant_3 == 0)
+    if (wp->type == 0)
     {
-        wp->flags_0 |= 2;
+        wp->be_flag |= TRANS;
     }
     wp->position_prev.z = 0x10;
     wp->routine_0++;
@@ -301,10 +301,10 @@ void func_80115068(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *po
         fx = (ST0B_GLOW *)func_80031618();
         if (fx != NULL)
         {
-            fx->flags_0   = 1;
-            fx->kind_2    = 0x11;
-            fx->variant_3 = textured;
-            fx->value_C   = type;
+            fx->be_flag   = MOVE;
+            fx->id        = 0x11;
+            fx->type      = textured;
+            fx->work_0    = type;
             fx->color_18  = 0x2E808080;
             fx->xy_1C.h.x = pos->x;
             fx->xy_1C.h.y = pos->y;
@@ -348,10 +348,10 @@ void func_80115270(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *po
         fx = (ST0B_GLOW *)func_80031618();
         if (fx != NULL)
         {
-            fx->flags_0   = 1;
-            fx->kind_2    = 0x11;
-            fx->variant_3 = textured;
-            fx->value_C   = type;
+            fx->be_flag   = MOVE;
+            fx->id        = 0x11;
+            fx->type      = textured;
+            fx->work_0    = type;
             fx->color_18  = 0x2E808080;
             fx->xy_1C.h.x = pos->x;
             fx->xy_1C.h.y = pos->y;
@@ -384,10 +384,10 @@ void func_80115478(STAGE_OBJ *wp)
 {
     STAGE_OBJ *owner;
 
-    owner = func_80036294(wp->u_C.b.byte_C);
-    if (STAGE_GAME.value_50 != 0xD || owner->u_C.b.byte_C != 0)
+    owner = func_80036294(wp->u_C.b.work_0);
+    if (STAGE_GAME.value_50 != 0xD || owner->u_C.b.work_0 != 0)
     {
-        D_8011BE48[wp->variant_3](wp);
+        D_8011BE48[wp->type](wp);
     }
 }
 
@@ -405,7 +405,7 @@ void func_80115530(ST0B_PAIRS *wp)
     wp->routine_1 = 0;
     wp->routine_2 = 0;
     wp->routine_3 = 0;
-    wp->value_F   = 0;
+    wp->work_3    = 0;
     for (i = 0, pair = wp->pair_28[0]; i < 16; i++)
     {
         pair[0] = 0;
@@ -422,16 +422,16 @@ void func_80115570(ST0B_FLAMES *wp)
     uint32 i;
 
     flame = wp->flame_28;
-    owner = func_80036294(wp->value_C);
-    if (wp->timer_D == 0)
+    owner = func_80036294(wp->work_0);
+    if (wp->timer == 0)
     {
-        if (!(owner->flags_0 & 1))
+        if (!(owner->be_flag & MOVE))
         {
             wp->routine_0++;
             return;
         }
     }
-    else if (wp->timer_D == 1)
+    else if (wp->timer == 1)
     {
         if (owner->value_44.half[0] == 0)
         {
@@ -439,17 +439,17 @@ void func_80115570(ST0B_FLAMES *wp)
             return;
         }
     }
-    if (wp->count_F < 0x40)
+    if (wp->count < 0x40)
     {
-        wp->count_F++;
+        wp->count++;
     }
     wp->x_1C = owner->position.x;
     wp->y_1E = owner->position.y;
     wp->z_20 = owner->position.z;
-    dist     = D_8011BE30[wp->timer_D];
+    dist     = D_8011BE30[wp->timer];
     wp->x_1C += (rsin((owner->rotation.y + 0x800) & 0xFFF) * dist) >> 12;
     wp->z_20 += (rcos((owner->rotation.y + 0x800) & 0xFFF) * dist) >> 12;
-    wp->y_1E -= D_8011BE40[wp->timer_D];
+    wp->y_1E -= D_8011BE40[wp->timer];
     for (i = 0; i < 6; i++)
     {
         if (flame[i].flags_0 & 1)
@@ -460,7 +460,7 @@ void func_80115570(ST0B_FLAMES *wp)
                 flame[i].frame_1 = 0;
             }
         }
-        else if (i < (wp->count_F >> 2))
+        else if (i < (wp->count >> 2))
         {
             flame[i].flags_0 |= 1;
         }
@@ -517,7 +517,7 @@ void func_80115780(ST0B_FLAMES *wp, sint16 angle, sint8 arg)
     p->xy_8    = *(uint32 *)&pos.x;
     p->z_10    = *(uint32 *)&pos.z;
     p->uv_24   = ((v + 0x1F) << 8) | (u + 0x1F);
-    p->size_18 = D_8011BE38[wp->timer_D] - frame * 2;
+    p->size_18 = D_8011BE38[wp->timer] - frame * 2;
     rot        = ((sint16)(rot - 0x800) - (frame << 5)) & 0xFFF;
     p->pad_20  = 0;
     pos.x      = wp->x_1C + ((rsin(rot) * len) >> 12);
@@ -530,7 +530,7 @@ void func_80115780(ST0B_FLAMES *wp, sint16 angle, sint8 arg)
     p->xy_8    = *(uint32 *)&pos.x;
     p->z_10    = *(uint32 *)&pos.z;
     p->uv_24   = ((v + 0x1F) << 8) | (u + 0x1F);
-    p->size_18 = D_8011BE38[wp->timer_D] - frame * 2;
+    p->size_18 = D_8011BE38[wp->timer] - frame * 2;
     p->pad_20  = 0;
 }
 
@@ -546,15 +546,15 @@ void func_80115A28(ST0B_FLAMES *wp)
     uint32 i;
 
     flame = wp->flame_28;
-    owner = func_80036294(wp->value_C);
-    if (!(owner->flags_0 & 1))
+    owner = func_80036294(wp->work_0);
+    if (!(owner->be_flag & MOVE))
     {
         wp->routine_0++;
         return;
     }
-    if (wp->count_F < 0x40)
+    if (wp->count < 0x40)
     {
-        wp->count_F++;
+        wp->count++;
     }
     wp->x_1C = owner->position.x;
     wp->y_1E = owner->position.y;
@@ -572,7 +572,7 @@ void func_80115A28(ST0B_FLAMES *wp)
                 flame[i].frame_1 = 0;
             }
         }
-        else if (i < (wp->count_F >> 1))
+        else if (i < (wp->count >> 1))
         {
             flame[i].flags_0 |= 1;
         }
@@ -637,15 +637,15 @@ void func_80115E9C(ST0B_FLAMES *wp)
     ST0B_FLAME *flame;
     uint32 i;
     flame = wp->flame_28;
-    owner = func_80036294(wp->value_C);
+    owner = func_80036294(wp->work_0);
     if (owner->value_44.half[0] == 0)
     {
         wp->routine_0++;
         return;
     }
-    if (wp->count_F < 0x40)
+    if (wp->count < 0x40)
     {
-        wp->count_F++;
+        wp->count++;
     }
     wp->x_1C = owner->position.x;
     wp->y_1E = owner->position.y;
@@ -663,7 +663,7 @@ void func_80115E9C(ST0B_FLAMES *wp)
                 flame[i].frame_1 = 0;
             }
         }
-        else if (i < (wp->count_F >> 1))
+        else if (i < (wp->count >> 1))
         {
             flame[i].flags_0 |= 1;
         }
@@ -702,7 +702,7 @@ void func_80116170(STAGE_FX *wp)
 {
     wp->mode_14  = 0x3DC8000A;
     wp->color_18 = 0x2E808080;
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     wp->u_22      = D_8011BE78[0];
     wp->v_23      = D_8011BE79[0];
     wp->w_24      = D_8011BE8C[0];
@@ -710,11 +710,11 @@ void func_80116170(STAGE_FX *wp)
     wp->routine_2 = 0;
     wp->routine_0++;
     wp->routine_1 = 0;
-    if (wp->value_C != 0)
+    if (wp->work_0 != 0)
     {
         Sound_call2(0x9B, &wp->x_1C);
     }
-    wp->timer_D = wp->y_1E;
+    wp->timer = wp->y_1E;
 }
 
 void func_80116228(STAGE_FX *wp)
@@ -735,6 +735,6 @@ void func_80116228(STAGE_FX *wp)
         wp->u_22      = D_8011BE78[i * 2];
         wp->v_23      = D_8011BE79[i * 2];
         wp->w_24      = D_8011BE8C[wp->routine_1];
-        wp->y_1E      = wp->timer_D - (D_8011BE8C[wp->routine_1] >> 1);
+        wp->y_1E      = wp->timer - (D_8011BE8C[wp->routine_1] >> 1);
     }
 }

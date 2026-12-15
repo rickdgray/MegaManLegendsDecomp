@@ -21,19 +21,21 @@ typedef struct
 // The beam object: SHL_WORK's header and model data, with the beam data from 0xBC.
 typedef struct
 {
-    uint8 flags_0; // 00
-    uint8 value_1; // 01
-    uint8 reserved02[4];
-    uint8 flags_6; // 06
+    uint8 be_flag;       // 00
+    uint8 work_id;       // 01
+    uint8 id;            // 02
+    uint8 type;          // 03
+    uint8 reserved04[2]; // 04
+    uint8 flags;         // 06
     uint8 reserved07;
     uint8 routine_0; // 08
     uint8 routine_1; // 09
-    uint8 mode_a;    // 0A
-    uint8 timer_b;   // 0B
-    sint8 index_c;   // 0C
-    sint8 bit_d;     // 0D
-    sint8 value_e;   // 0E
-    sint8 value_f;   // 0F
+    uint8 routine_2; // 0A: also a mode
+    uint8 routine_3; // 0B: also a timer
+    sint8 index;     // 0x0C (Capcom: work_0)
+    sint8 bit;       // 0x0D (Capcom: work_1)
+    sint8 work_2;    // 0E
+    sint8 work_3;    // 0F
     uint8 reserved10[4];
     SVECTOR pos;        // 14
     SHL_FIXED fpos;     // 1C

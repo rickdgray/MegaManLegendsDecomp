@@ -10,31 +10,31 @@
 // 0x60D is set.
 void stcom29_func_0000(STCOM29_WORK *wp)
 {
-    stcom29_D_00E0[wp->variant_3][wp->routine_0](wp);
+    stcom29_D_00E0[wp->type][wp->routine_0](wp);
 }
 
 void stcom29_func_0048(STCOM29_WORK *wp)
 {
-    wp->key_20 = Stage_hed_model_get(stcom29_D_0000[wp->variant_3]);
+    wp->key_20 = Stage_hed_model_get(stcom29_D_0000[wp->type]);
     if (wp->key_20 == 0)
     {
         Close_EVE_WORK(wp);
         return;
     }
-    if (wp->variant_3 == 0)
+    if (wp->type == 0)
     {
-        wp->script_C = 0;
+        wp->script = 0;
     }
-    else if (wp->variant_3 == 2)
+    else if (wp->type == 2)
     {
-        wp->script_C = 3;
+        wp->script = 3;
     }
     else
     {
-        wp->script_C = 1;
+        wp->script = 1;
     }
-    wp->step_D  = 0;
-    wp->timer_E = stcom29_D_00BC[wp->script_C]->time_0;
+    wp->step  = 0;
+    wp->timer = stcom29_D_00BC[wp->script]->time_0;
     wp->routine_0++;
 }
 
@@ -71,27 +71,27 @@ void stcom29_func_013C(STCOM29_WORK *wp)
         case 3:
             if (!(Moji_flag & 0x8000000))
             {
-                wp->script_C = 2;
-                wp->step_D   = 0;
-                wp->timer_E  = stcom29_D_00BC[wp->script_C]->time_0;
+                wp->script = 2;
+                wp->step   = 0;
+                wp->timer  = stcom29_D_00BC[wp->script]->time_0;
                 wp->routine_1++;
             }
             break;
         case 1:
         case 4:
             stcom29_func_0294(wp);
-            if (wp->step_D == 4)
+            if (wp->step == 4)
             {
                 wp->routine_1++;
             }
             break;
         case 5:
             func_80042314(pl);
-            pl->flags_0 |= 2;
+            pl->be_flag |= TRANS;
             Sce_flag_off(0x60D);
-            wp->script_C  = 1;
-            wp->step_D    = 0;
-            wp->timer_E   = stcom29_D_00BC[wp->script_C]->time_0;
+            wp->script    = 1;
+            wp->step      = 0;
+            wp->timer     = stcom29_D_00BC[wp->script]->time_0;
             wp->routine_0 = 1;
             break;
     }
@@ -104,26 +104,26 @@ void stcom29_func_0294(STCOM29_WORK *wp)
     STCOM29_UNPACK unpack;
     STCOM29_STEP *step;
 
-    step = &stcom29_D_00BC[wp->script_C][wp->step_D];
+    step = &stcom29_D_00BC[wp->script][wp->step];
     if (step->time_0 == 0)
     {
         return;
     }
-    unpack = func_8002DC84((void *)wp->key_20, 0, stcom29_D_010C[wp->variant_3]);
-    if (--wp->timer_E == 0)
+    unpack = func_8002DC84((void *)wp->key_20, 0, stcom29_D_010C[wp->type]);
+    if (--wp->timer == 0)
     {
         step++;
-        wp->step_D++;
+        wp->step++;
         if (step->time_0 == 0xFF)
         {
-            wp->step_D = 0;
-            step       = stcom29_D_00BC[wp->script_C];
+            wp->step = 0;
+            step     = stcom29_D_00BC[wp->script];
         }
         else if (step->time_0 == 0)
         {
             return;
         }
-        wp->timer_E = stcom29_D_00BC[wp->script_C]->time_0;
+        wp->timer = stcom29_D_00BC[wp->script]->time_0;
     }
     uv      = func_8002DD1C(unpack.c, 0);
     uv.b[0] = stcom29_D_000C[step->frame_1][0];
@@ -310,7 +310,7 @@ void stcom29_func_09A4(STCOM29_WORK *wp)
             {
                 func_80042314(&Player_work);
                 pl->target_184 = NULL;
-                pl->flags_0 |= 2;
+                pl->be_flag |= TRANS;
                 wp->routine_0 = 1;
                 wp->routine_1 = 0;
                 Sce_flag_off(0x60C);

@@ -45,25 +45,37 @@ typedef struct
 // sets scene flags (stcom10_func_0134).
 typedef struct
 {
-    uint8 flags_0;         // 00
-    uint8 reserved01[7];   // 01
-    uint8 routine_0;       // 08
-    uint8 reserved09[0xB]; // 09
-    STCOM10_STATE state;   // 14
+    uint8 be_flag;       // 00
+    uint8 work_id;       // 01
+    uint8 id;            // 02
+    uint8 type;          // 03
+    uint8 reserved04[4]; // 04
+    uint8 routine_0;     // 08
+    uint8 routine_1;     // 09
+    uint8 routine_2;     // 0A
+    uint8 routine_3;     // 0B
+    uint8 work_0;        // 0C
+    uint8 work_1;        // 0D
+    uint8 work_2;        // 0E
+    uint8 work_3;        // 0F
+    uint8 reserved10[4]; // 10
+    STCOM10_STATE state; // 14
 } STCOM10_WORK;
 
 // A work slot as stcom10_func_05F4 sets it up (the 0x3C0, 0x5A4 and 0x10C pools).
 typedef struct
 {
-    uint8 flags_0;                          // 00
-    uint8 index_1;                          // 01: pool id and slot (func_80036294)
-    uint8 kind_2;                           // 02: first index into the pool's handler table
-    uint8 value_3;                          // 03
-    uint8 handler_4;                        // 04: second index (two-level tables)
+    uint8 be_flag;                          // 00
+    uint8 work_id;                          // 01: pool id and slot (func_80036294)
+    uint8 id;                               // 02: first index into the pool's handler table
+    uint8 type;                             // 03
+    uint8 handler;                          // 04: second index (two-level tables)
     uint8 value_5;                          // 05
     uint8 reserved06[2];                    // 06
     uint8 routine_0;                        // 08
-    uint8 reserved09[3];                    // 09
+    uint8 routine_1;                        // 09
+    uint8 routine_2;                        // 0A
+    uint8 routine_3;                        // 0B
     uint32 value_C;                         // 0C
     uint8 reserved10[4];                    // 10
     STCOM_SVECTOR position;                 // 14
@@ -78,13 +90,15 @@ typedef struct
 // A 0x50-byte slot (func_80031734).
 typedef struct
 {
-    uint8 flags_0;          // 00
-    uint8 index_1;          // 01
-    uint8 kind_2;           // 02
-    uint8 value_3;          // 03
+    uint8 be_flag;          // 00
+    uint8 work_id;          // 01
+    uint8 id;               // 02
+    uint8 type;             // 03
     uint8 reserved04[4];    // 04
     uint8 routine_0;        // 08
-    uint8 reserved09[3];    // 09
+    uint8 routine_1;        // 09
+    uint8 routine_2;        // 0A
+    uint8 routine_3;        // 0B
     uint32 value_C;         // 0C
     uint8 reserved10[0xC];  // 10
     sint16 x_1C;            // 1C

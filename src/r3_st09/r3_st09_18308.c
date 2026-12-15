@@ -15,14 +15,14 @@ void func_80118308(STAGE_PANEL_WORK *wp)
     sint32 side;
 
     D_8011E4C0[wp->routine_0](wp);
-    if ((sint8)wp->value_D == 0xA)
+    if ((sint8)wp->work_1 == 0xA)
     {
-        wp->flags_0 &= ~2;
+        wp->be_flag &= ~TRANS;
         STAGE_CELLS[wp->cell_44].value = wp->matrix.words[6];
     }
-    if (Sce_flag_test(0x606) != 0 && (sint8)wp->value_D == 0x17)
+    if (Sce_flag_test(0x606) != 0 && (sint8)wp->work_1 == 0x17)
     {
-        wp->flags_0 &= ~2;
+        wp->be_flag &= ~TRANS;
     }
     if (Sce_flag_test(0x7B0) == 0)
     {
@@ -35,7 +35,7 @@ void func_80118308(STAGE_PANEL_WORK *wp)
         m.words[3] = 0;
         m.words[4] = 0x1000;
         // The assignment keeps 0x800 with the side term (retail adds it before the sum).
-        RotMatrixY((wp->dir_C << 10) + (side = (wp->value_3 << 11) + 0x800), &m.m);
+        RotMatrixY((wp->dir << 10) + (side = (wp->type << 11) + 0x800), &m.m);
         ApplyMatrix(&m.m, &edge, &out);
         edge.x = out.x += wp->pos_38.x;
         edge.y = out.y += wp->pos_38.y;
@@ -68,14 +68,14 @@ void func_80118308(STAGE_PANEL_WORK *wp)
 
 void func_8011864C(STAGE_PANEL_WORK *wp)
 {
-    wp->flags_0 |= 6;
-    Model_work_init(wp, &wp->value_3);
+    wp->be_flag |= TRANS | MODEL;
+    Model_work_init(wp, &wp->type);
     wp->matrix.words[0] = 0x1000;
     wp->matrix.words[1] = 0;
     wp->matrix.words[2] = 0x1000;
     wp->matrix.words[3] = 0;
     wp->matrix.words[4] = 0x1000;
-    RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
+    RotMatrixY(wp->dir << 10, &wp->matrix.m);
     wp->cell_44 = Map_cell_get(&wp->pos_38);
     wp->routine_0++;
     wp->matrix.words[5] = STAGE_CELLS[wp->cell_44].value;
@@ -95,34 +95,34 @@ void func_80118704(STAGE_PANEL_WORK *wp)
     uint8 frame;
     uint32 color;
 
-    if (Sce_flag_test(0x7B1) != 0 && wp->cell_44 == Map_cell_get(&STAGE_PL.position) && Sce_flag_test((sint8)wp->value_D + 0x7E0) == 0)
+    if (Sce_flag_test(0x7B1) != 0 && wp->cell_44 == Map_cell_get(&STAGE_PL.position) && Sce_flag_test((sint8)wp->work_1 + 0x7E0) == 0)
     {
         wp->routine_0 = 2;
-        wp->timer_B   = 0x10;
+        wp->routine_3 = 0x10;
         Sce_flag_on(0x7B2);
         Sound_call2(0x105, &wp->pos_38);
     }
-    if ((sint8)wp->value_D == 4 && wp->value_3 != 0 && Sce_flag_test(0x7E1) != 0)
+    if ((sint8)wp->work_1 == 4 && wp->type != 0 && Sce_flag_test(0x7E1) != 0)
     {
         p                      = *ST09_PACKET_PTR;
         D_800BE6D8[D_800988FC] = p;
         *ST09_PACKET_PTR       = p + 10;
         D_800988FC++;
-        frame             = wp->reserved09[0];
-        color             = D_8011E4B0[frame];
-        wp->reserved09[0] = (frame + 1) & 0xF;
-        p[1]              = color | 0x2E000000;
-        pos.v.x           = 0x4F80;
-        pos.v.z           = 0x2BF0;
-        pos.v.y           = -0x216;
-        p[2]              = pos.words[0];
-        p[4]              = pos.words[1];
-        p[3]              = 0x3EC0E0E0;
-        p[5]              = 0x25E0FF;
-        p[7]              = 0xFFE0;
-        p[9]              = 0xFFFF;
-        p[6]              = 0x20;
-        p[8]              = 0;
+        frame         = wp->routine_1;
+        color         = D_8011E4B0[frame];
+        wp->routine_1 = (frame + 1) & 0xF;
+        p[1]          = color | 0x2E000000;
+        pos.v.x       = 0x4F80;
+        pos.v.z       = 0x2BF0;
+        pos.v.y       = -0x216;
+        p[2]          = pos.words[0];
+        p[4]          = pos.words[1];
+        p[3]          = 0x3EC0E0E0;
+        p[5]          = 0x25E0FF;
+        p[7]          = 0xFFE0;
+        p[9]          = 0xFFFF;
+        p[6]          = 0x20;
+        p[8]          = 0;
     }
 }
 
@@ -133,12 +133,12 @@ void func_80118878(STAGE_PANEL_WORK *wp)
     wp->matrix.words[4]  = 0x1000;
     wp->matrix.words[1]  = 0;
     wp->matrix.words[3]  = 0;
-    wp->matrix.m.m[0][0] = wp->timer_B << 8;
-    RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
-    if (--wp->timer_B == 0)
+    wp->matrix.m.m[0][0] = wp->routine_3 << 8;
+    RotMatrixY(wp->dir << 10, &wp->matrix.m);
+    if (--wp->routine_3 == 0)
     {
         wp->routine_0++;
-        wp->flags_0 &= ~2;
+        wp->be_flag &= ~TRANS;
         Sound_call(0x185, 0, 0);
         Sce_flag_off(0x7B2);
         STAGE_CELLS[wp->cell_44].value = wp->matrix.words[6];
@@ -151,7 +151,7 @@ void func_8011893C(STAGE_PANEL_WORK *wp)
     {
         if (!Sce_flag_test(0x7B1))
         {
-            wp->timer_B          = 16;
+            wp->routine_3        = 16;
             wp->matrix.words[0]  = 0x1000;
             wp->matrix.words[2]  = 0x1000;
             wp->matrix.words[4]  = 0x1000;
@@ -159,15 +159,15 @@ void func_8011893C(STAGE_PANEL_WORK *wp)
             wp->matrix.words[3]  = 0;
             wp->matrix.m.m[0][0] = 0;
             wp->routine_0++;
-            RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
-            wp->flags_0 |= 2;
+            RotMatrixY(wp->dir << 10, &wp->matrix.m);
+            wp->be_flag |= TRANS;
             Sce_flag_on(0x7B2);
             Sound_call2(0x106, &wp->pos_38);
         }
     }
     else if (wp->cell_44 != Map_cell_get(&Player_work.position))
     {
-        wp->timer_B          = 16;
+        wp->routine_3        = 16;
         wp->matrix.words[0]  = 0x1000;
         wp->matrix.words[2]  = 0x1000;
         wp->matrix.words[4]  = 0x1000;
@@ -175,8 +175,8 @@ void func_8011893C(STAGE_PANEL_WORK *wp)
         wp->matrix.words[3]  = 0;
         wp->matrix.m.m[0][0] = 0;
         wp->routine_0++;
-        RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
-        wp->flags_0 |= 2;
+        RotMatrixY(wp->dir << 10, &wp->matrix.m);
+        wp->be_flag |= TRANS;
         Sce_flag_on(0x7B2);
         Sound_call2(0x106, &wp->pos_38);
         Sce_flag_off(0x7B1);
@@ -190,9 +190,9 @@ void func_80118A68(STAGE_PANEL_WORK *wp)
     wp->matrix.words[4]  = 0x1000;
     wp->matrix.words[1]  = 0;
     wp->matrix.words[3]  = 0;
-    wp->matrix.m.m[0][0] = (16 - wp->timer_B) << 8;
-    RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
-    if (--wp->timer_B == 0)
+    wp->matrix.m.m[0][0] = (16 - wp->routine_3) << 8;
+    RotMatrixY(wp->dir << 10, &wp->matrix.m);
+    if (--wp->routine_3 == 0)
     {
         wp->routine_0++;
         Sound_call(0x186, 0, 0);
@@ -225,14 +225,14 @@ void func_80118B7C(ST09_BOX *wp)
     wp->matrix.words[5] = 0;
     wp->matrix.words[6] = 0;
     wp->matrix.words[7] = 0;
-    wp->flags_0 |= 6;
+    wp->be_flag |= TRANS | MODEL;
     Model_work_init(wp, NULL);
     wp->color_40              = 0x808080;
     wp->matrix.f.ctl.flags_0  = 0xE;
     wp->routine_0             = 1;
     wp->routine_1             = 0;
     *(uint16 *)&wp->routine_2 = 0;
-    if (wp->variant_3 & 0xF0)
+    if (wp->type & 0xF0)
     {
         wp->life_44 = 0x22;
     }
@@ -258,17 +258,17 @@ void func_80118C3C(ST09_BOX *wp)
         func_80118FC0(wp);
     }
     D_8011E4E4[wp->routine_1](wp);
-    if (wp->flags_0 & 1)
+    if (wp->be_flag & MOVE)
     {
         if (wp->routine_1 != 1)
         {
             func_80051B68(wp, 5, -1, 0);
         }
-        if ((wp->flags_0 & 1) && (wp->matrix.f.ctl.flags_0 & 4))
+        if ((wp->be_flag & MOVE) && (wp->matrix.f.ctl.flags_0 & 4))
         {
             wp->pos_38.y -= 0x80;
-            func_800341BC(&wp->pos_38, 0xA0, 0, D_8011E4F4[wp->variant_3 >> 4], wp->index_1, &wp->matrix.f.ctl.hit_4,
-                          D_8011E4EC[wp->variant_3 >> 4], 0, 0x80);
+            func_800341BC(&wp->pos_38, 0xA0, 0, D_8011E4F4[wp->type >> 4], wp->work_id, &wp->matrix.f.ctl.hit_4, D_8011E4EC[wp->type >> 4],
+                          0, 0x80);
             wp->pos_38.y += 0x80;
         }
     }
@@ -293,40 +293,40 @@ void func_80118DC0(ST09_BOX *wp)
     {
         case 0:
             wp->routine_2 = 1;
-            wp->timer_C   = 1;
+            wp->timer     = 1;
             wp->color_40  = 0x808080;
             ctl->flags_0 &= ~8;
             func_80052528(wp);
             fx = func_80031618();
             if (fx != NULL)
             {
-                fx->flags_0         = 5;
-                fx->kind_2          = 0x80;
-                fx->variant_3       = 0x42;
+                fx->be_flag         = MOVE | MODEL;
+                fx->id              = 0x80;
+                fx->type            = 0x42;
                 fx->sprite.position = wp->pos_38;
                 fx->sprite.position.y -= 0x80;
             }
             // fall through
         case 1:
-            if (--wp->timer_C != 0)
+            if (--wp->timer != 0)
             {
                 break;
             }
             wp->routine_2 = 2;
-            wp->timer_C   = 1;
+            wp->timer     = 1;
             wp->color_40  = 0x2E808080;
             // fall through
         case 2:
-            if (++wp->timer_C == 5)
+            if (++wp->timer == 5)
             {
                 func_80031A4C(wp);
-                if ((wp->variant_3 & 0xF) == 1)
+                if ((wp->type & 0xF) == 1)
                 {
                     func_80047228(wp, &wp->pos_38, 2);
                     Sce_flag_on(wp->flag_46);
                     break;
                 }
-                if ((wp->variant_3 & 0xF) == 2)
+                if ((wp->type & 0xF) == 2)
                 {
                     Sce_flag_on(wp->flag_46);
                 }
@@ -334,7 +334,7 @@ void func_80118DC0(ST09_BOX *wp)
                 break;
             }
             wp->color_40 -= 0x202020;
-            D_8011E500 = D_8011E504 = D_8011E4FC[0].x += wp->timer_C * 20;
+            D_8011E500 = D_8011E504 = D_8011E4FC[0].x += wp->timer * 20;
             ScaleMatrix(&wp->matrix.m, D_8011E4FC);
             break;
     }
@@ -384,7 +384,7 @@ void func_80119074(STAGE_PANEL_WORK *wp)
     STCOM_FIXED_VECTOR a;
     STCOM_FIXED_VECTOR b;
     STAGE_PANEL_MATRIX m;
-    if (wp->value_3 == 0xFF)
+    if (wp->type == 0xFF)
     {
         func_801196C0();
         func_80031A4C(wp);
@@ -401,7 +401,7 @@ void func_80119074(STAGE_PANEL_WORK *wp)
         m.words[2] = 0x1000;
         m.words[3] = 0;
         m.words[4] = 0x1000;
-        RotMatrixY((wp->dir_C << 10) + 0x800 + (wp->value_3 << 11), &m.m);
+        RotMatrixY((wp->dir << 10) + 0x800 + (wp->type << 11), &m.m);
         ApplyMatrix(&m.m, &edge, &out);
         edge.x = out.x += wp->pos_38.x;
         edge.y = out.y += wp->pos_38.y;
@@ -434,7 +434,7 @@ void func_80119074(STAGE_PANEL_WORK *wp)
 
 void func_80119374(STAGE_PANEL_WORK *wp)
 {
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     wp->routine_0++;
 }
 
@@ -448,7 +448,7 @@ void func_80119390(STAGE_PANEL_WORK *wp)
     if (Sce_flag_test(0x7B1) && wp->cell_44 == Map_cell_get(&Player_work.position))
     {
         wp->routine_0 = 2;
-        wp->timer_B   = 16;
+        wp->routine_3 = 16;
         Sce_flag_on(0x7B2);
         Sound_call2(0x105, &wp->pos_38);
     }
@@ -461,12 +461,12 @@ void func_80119404(STAGE_PANEL_WORK *wp)
     wp->matrix.words[4]  = 0x1000;
     wp->matrix.words[1]  = 0;
     wp->matrix.words[3]  = 0;
-    wp->matrix.m.m[0][0] = wp->timer_B << 8;
-    RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
-    if (--wp->timer_B == 0)
+    wp->matrix.m.m[0][0] = wp->routine_3 << 8;
+    RotMatrixY(wp->dir << 10, &wp->matrix.m);
+    if (--wp->routine_3 == 0)
     {
         wp->routine_0++;
-        wp->flags_0 &= ~2;
+        wp->be_flag &= ~TRANS;
         Sound_call(0x185, 0, 0);
         Sce_flag_off(0x7B2);
         STAGE_CELLS[wp->cell_44].value = wp->matrix.words[6];
@@ -479,7 +479,7 @@ void func_801194C8(STAGE_PANEL_WORK *wp)
     {
         if (!Sce_flag_test(0x7B1))
         {
-            wp->timer_B          = 16;
+            wp->routine_3        = 16;
             wp->matrix.words[0]  = 0x1000;
             wp->matrix.words[2]  = 0x1000;
             wp->matrix.words[4]  = 0x1000;
@@ -487,15 +487,15 @@ void func_801194C8(STAGE_PANEL_WORK *wp)
             wp->matrix.words[3]  = 0;
             wp->matrix.m.m[0][0] = 0;
             wp->routine_0++;
-            RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
-            wp->flags_0 |= 2;
+            RotMatrixY(wp->dir << 10, &wp->matrix.m);
+            wp->be_flag |= TRANS;
             Sce_flag_on(0x7B2);
             Sound_call2(0x106, &wp->pos_38);
         }
     }
     else if (wp->cell_44 != Map_cell_get(&Player_work.position))
     {
-        wp->timer_B          = 16;
+        wp->routine_3        = 16;
         wp->matrix.words[0]  = 0x1000;
         wp->matrix.words[2]  = 0x1000;
         wp->matrix.words[4]  = 0x1000;
@@ -503,8 +503,8 @@ void func_801194C8(STAGE_PANEL_WORK *wp)
         wp->matrix.words[3]  = 0;
         wp->matrix.m.m[0][0] = 0;
         wp->routine_0++;
-        RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
-        wp->flags_0 |= 2;
+        RotMatrixY(wp->dir << 10, &wp->matrix.m);
+        wp->be_flag |= TRANS;
         Sce_flag_on(0x7B2);
         Sound_call2(0x106, &wp->pos_38);
         Sce_flag_off(0x7B1);
@@ -513,7 +513,7 @@ void func_801194C8(STAGE_PANEL_WORK *wp)
 
 void func_801195F4(STAGE_PANEL_WORK *wp)
 {
-    if (--wp->timer_B == 0)
+    if (--wp->routine_3 == 0)
     {
         wp->routine_0++;
         Sound_call(0x186, 0, 0);
@@ -524,8 +524,8 @@ void func_801195F4(STAGE_PANEL_WORK *wp)
     wp->matrix.words[4]  = 0x1000;
     wp->matrix.words[1]  = 0;
     wp->matrix.words[3]  = 0;
-    wp->matrix.m.m[0][0] = (16 - wp->timer_B) << 8;
-    RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
+    wp->matrix.m.m[0][0] = (16 - wp->routine_3) << 8;
+    RotMatrixY(wp->dir << 10, &wp->matrix.m);
 }
 
 void func_80119694(STAGE_PANEL_WORK *wp)
@@ -592,22 +592,22 @@ void func_801196C0(void)
                             wp = func_80031734();
                             if (wp != NULL)
                             {
-                                wp->flags_0 = 5;
-                                wp->kind_2  = 0x21;
-                                wp->value_3 = i;
-                                Model_work_init(wp, &wp->value_3);
-                                wp->dir_C           = list[k].spawn_E[i];
-                                wp->value_D         = count;
+                                wp->be_flag = MOVE | MODEL;
+                                wp->id      = 0x21;
+                                wp->type    = i;
+                                Model_work_init(wp, &wp->type);
+                                wp->dir             = list[k].spawn_E[i];
+                                wp->work_1          = count;
                                 pos                 = STAGE_CELL_TBL[cell].pos;
-                                wp->pos_38.x        = D_8011E5AC[wp->dir_C][wp->value_3].x + (STAGE_CELL_TBL[cell].pos.x + list[k].x_8);
-                                wp->pos_38.z        = D_8011E5AC[wp->dir_C][wp->value_3].z + (STAGE_CELL_TBL[cell].pos.z + list[k].z_C);
+                                wp->pos_38.x        = D_8011E5AC[wp->dir][wp->type].x + (STAGE_CELL_TBL[cell].pos.x + list[k].x_8);
+                                wp->pos_38.z        = D_8011E5AC[wp->dir][wp->type].z + (STAGE_CELL_TBL[cell].pos.z + list[k].z_C);
                                 wp->pos_38.y        = STAGE_CELL_TBL[cell].pos.y + list[k].y_A;
                                 wp->matrix.words[0] = 0x1000;
                                 wp->matrix.words[1] = 0;
                                 wp->matrix.words[2] = 0x1000;
                                 wp->matrix.words[3] = 0;
                                 wp->matrix.words[4] = 0x1000;
-                                RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
+                                RotMatrixY(wp->dir << 10, &wp->matrix.m);
                                 wp->cell_44         = cell;
                                 wp->matrix.words[5] = (uint32)STAGE_CELL_TBL[cell].info;
                                 wp->matrix.words[6] = Stage_hed_model_get(list[k].key_0);

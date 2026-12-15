@@ -4,7 +4,7 @@
 #include "common.h"
 #include "shl/shl.h"
 
-// Sprite scales, cycled by timer_b.
+// Sprite scales, cycled by routine_3.
 typedef struct
 {
     uint8 scale_96;

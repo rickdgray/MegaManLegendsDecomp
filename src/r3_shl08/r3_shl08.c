@@ -16,8 +16,8 @@ void func_800D8854(SHL08_WORK *wp)
     wp->box_78 = &D_800D90CC;
     wp->col_c4 = 0;
     wp->col_c8 = 0;
-    wp->flags_0 |= 6;
-    wp->flags_6 |= 0x20;
+    wp->be_flag |= TRANS | MODEL;
+    wp->flags |= 0x20;
     rot.vx = func_80039B80() + ((rand() & 7) - 4) * 2;
     rot.vy = (wp->rot_y & 0xFFF) + ((rand() & 7) - 4) * 2;
     rot.vz = 0;
@@ -45,12 +45,12 @@ void func_800D8854(SHL08_WORK *wp)
     wp->trail[3] = wp->trail[2] = wp->trail[1] = wp->trail[0] = wp->pos;
     wp->mdl.color_b4                                          = 0x808080;
     Model_work_init(wp, 0);
-    if (wp->type_3 >= 0x80 && (wp->target.w.w0 | wp->target.w.w1) == 0)
+    if (wp->type >= 0x80 && (wp->target.w.w0 | wp->target.w.w1) == 0)
     {
-        func_800354E0(wp->bit_d);
-        wp->type_3 = 0;
+        func_800354E0(wp->bit);
+        wp->type = 0;
     }
-    wp->timer_b = func_80037634(&Player_work, 8);
+    wp->routine_3 = func_80037634(&Player_work, 8);
     wp->routine_0++;
     func_800D8E38(wp);
     Sound_call2(0x12D, &wp->pos);
@@ -67,9 +67,9 @@ void func_800D8AE0(SHL08_WORK *wp)
     if (func_80037694(wp, 0x20) || wp->hit_7c)
     {
         Close_PL_SHL_WORK(wp);
-        if (wp->type_3 >= 0x80)
+        if (wp->type >= 0x80)
         {
-            func_800354E0(wp->bit_d);
+            func_800354E0(wp->bit);
         }
         func_800D8F0C(wp);
     }
@@ -80,9 +80,9 @@ void func_800D8AE0(SHL08_WORK *wp)
     wp->trail[1] = wp->trail[0];
     wp->trail[0] = wp->pos;
     mp           = &wp->mdl;
-    if (wp->timer_b-- != 0)
+    if (wp->routine_3-- != 0)
     {
-        if (wp->type_3 >= 0x80)
+        if (wp->type >= 0x80)
         {
             if (wp->target.w.w0 | wp->target.w.w1)
             {
@@ -101,8 +101,8 @@ void func_800D8AE0(SHL08_WORK *wp)
             }
             else
             {
-                func_800354E0(wp->bit_d);
-                wp->type_3 = 0;
+                func_800354E0(wp->bit);
+                wp->type = 0;
             }
         }
         speed = D_800D90D8[Player_work.value_536];
@@ -116,9 +116,9 @@ void func_800D8AE0(SHL08_WORK *wp)
     else
     {
         Close_PL_SHL_WORK(wp);
-        if (wp->type_3 >= 0x80)
+        if (wp->type >= 0x80)
         {
-            func_800354E0(wp->bit_d);
+            func_800354E0(wp->bit);
         }
         return;
     }
@@ -135,13 +135,13 @@ void func_800D8E38(SHL08_WORK *wp)
     p.vx  = wp->old_pos.vx;
     p.vy  = wp->old_pos.vy;
     p.vz  = wp->old_pos.vz;
-    if (wp->index_c)
+    if (wp->index)
     {
-        func_8003430C(&wp->pos, 0x30, &p, 0x30, 0x200, 0x6000, wp->value_1, &wp->col_c4, flags | 0x88000000, 0, 0x80);
+        func_8003430C(&wp->pos, 0x30, &p, 0x30, 0x200, 0x6000, wp->work_id, &wp->col_c4, flags | 0x88000000, 0, 0x80);
     }
     else
     {
-        func_8003430C(&wp->pos, 0x30, &p, 0x30, 0x200, 0x4000, wp->value_1, &wp->col_c4, flags | 0x88000000, 0, 0x80);
+        func_8003430C(&wp->pos, 0x30, &p, 0x30, 0x200, 0x4000, wp->work_id, &wp->col_c4, flags | 0x88000000, 0, 0x80);
     }
 }
 
@@ -152,11 +152,11 @@ void func_800D8F0C(SHL08_WORK *wp)
     fx = func_80031618();
     if (fx)
     {
-        fx->routine_0 = 5;
-        fx->kind_2    = 0x80;
-        fx->flag_3    = 2;
-        fx->value_d   = D_800D90F0[Player_work.value_534];
-        fx->value_e   = 1;
+        fx->be_flag   = MOVE | MODEL;
+        fx->id        = 0x80;
+        fx->type      = 2;
+        fx->work_1    = D_800D90F0[Player_work.value_534];
+        fx->work_2    = 1;
         fx->pos_38.vx = wp->pos.vx;
         fx->pos_38.vy = wp->pos.vy;
         fx->pos_38.vz = wp->pos.vz;

@@ -18,15 +18,15 @@ void func_800D8840(SHL_WORK *wp)
     wp->col_c0 = 0;
     wp->col_c4 = 0;
     wp->col_c8 = 0;
-    wp->flags_0 |= 6;
-    wp->flags_6 |= 0x20;
-    func_800354E0(wp->bit_d);
-    wp->value_f = Player_work.value_558;
-    rot.vx      = func_80039B80();
-    rot.vy      = Player_work.rot.vy & 0xFFF;
-    rot.vz      = 0;
+    wp->be_flag |= TRANS | MODEL;
+    wp->flags |= 0x20;
+    func_800354E0(wp->bit);
+    wp->work_3 = Player_work.value_558;
+    rot.vx     = func_80039B80();
+    rot.vy     = Player_work.rot.vy & 0xFFF;
+    rot.vz     = 0;
     RotMatrixYXZ(&rot, &wp->draw.mdl.mtx_8c);
-    v.vx = v.vy = v.vz = D_800D908C[wp->value_f];
+    v.vx = v.vy = v.vz = D_800D908C[wp->work_3];
     ScaleMatrix(&wp->draw.mdl.mtx_8c, &v);
     rot.vx = 0;
     rot.vy = 0;
@@ -88,7 +88,7 @@ void func_800D8A88(SHL_WORK *wp)
     rot.vy = Player_work.rot.vy & 0xFFF;
     rot.vz = 0;
     RotMatrixYXZ(&rot, &wp->draw.mdl.mtx_8c);
-    v.vx = v.vy = v.vz = D_800D908C[wp->value_f];
+    v.vx = v.vy = v.vz = D_800D908C[wp->work_3];
     ScaleMatrix(&wp->draw.mdl.mtx_8c, &v);
     rot.vx = 0;
     rot.vy = 0;
@@ -125,8 +125,8 @@ void func_800D8D74(SHL_WORK *wp)
     p.vx = (wp->fpos.w.x + (wp->vel.vx << 10)) >> 16;
     p.vy = (wp->fpos.w.y + (wp->vel.vy << 10)) >> 16;
     p.vz = (wp->fpos.w.z + (wp->vel.vz << 10)) >> 16;
-    func_800341BC(&p, D_800D90AC[wp->value_f], 0, 0, wp->value_1, &wp->col_c4, 0x2000001, 0, 0x80);
-    func_800341BC(&p, D_800D90AC[wp->value_f], 0, 0x4000, wp->value_1, &wp->col_bc, 0x28000001, 0, 0x80);
+    func_800341BC(&p, D_800D90AC[wp->work_3], 0, 0, wp->work_id, &wp->col_c4, 0x2000001, 0, 0x80);
+    func_800341BC(&p, D_800D90AC[wp->work_3], 0, 0x4000, wp->work_id, &wp->col_bc, 0x28000001, 0, 0x80);
     wp->col_bc = 0;
     wp->col_c0 = 0;
     wp->col_c4 = 0;
@@ -147,7 +147,7 @@ uint8 func_800D8E8C(SHL_WORK *wp)
 
     p     = Player_work.pos;
     r     = Player_work.rot;
-    range = D_800D90CC[wp->value_f];
+    range = D_800D90CC[wp->work_3];
     for (i = 0; i < 32; i++)
     {
         obj = &D_8009CF88[i];

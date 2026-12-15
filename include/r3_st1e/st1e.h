@@ -39,15 +39,23 @@ extern STAGE_OBJ_FUNC D_801058DC[];
 // A sign panel: a matrix and a sprite position (func_80102ED8).
 typedef struct
 {
-    uint8 flags_0;         // 00
-    uint8 reserved01[2];   // 01
-    uint8 variant_3;       // 03
-    uint8 reserved04[4];   // 04
-    uint8 routine_0;       // 08
-    uint8 reserved09[0xF]; // 09
-    STAGE_MATRIX matrix;   // 18
-    STCOM_SVECTOR pos_38;  // 38
-    sint32 color_40;       // 40
+    uint8 be_flag;        // 00
+    uint8 work_id;        // 01
+    uint8 id;             // 02
+    uint8 type;           // 03
+    uint8 reserved04[4];  // 04
+    uint8 routine_0;      // 08
+    uint8 routine_1;      // 09
+    uint8 routine_2;      // 0A
+    uint8 routine_3;      // 0B
+    uint8 work_0;         // 0C
+    uint8 work_1;         // 0D
+    uint8 work_2;         // 0E
+    uint8 work_3;         // 0F
+    uint8 reserved10[8];  // 10
+    STAGE_MATRIX matrix;  // 18
+    STCOM_SVECTOR pos_38; // 38
+    sint32 color_40;      // 40
 } ST1E_PANEL;
 
 // The scrolling text's position: frames, the top line and frames that line has held.
@@ -61,16 +69,19 @@ typedef struct
 // The scrolling text (func_80102FD8).
 typedef struct
 {
-    uint8 flags_0;          // 00
-    uint8 reserved01[7];    // 01
+    uint8 be_flag;          // 00
+    uint8 work_id;          // 01
+    uint8 id;               // 02
+    uint8 type;             // 03
+    uint8 reserved04[4];    // 04
     uint8 routine_0;        // 08
     uint8 routine_1;        // 09
     uint8 routine_2;        // 0A
     uint8 routine_3;        // 0B
-    sint8 value_C;          // 0C
-    sint8 value_D;          // 0D
-    sint8 value_E;          // 0E
-    sint8 value_F;          // 0F
+    sint8 work_0;           // 0C
+    sint8 work_1;           // 0D
+    sint8 work_2;           // 0E
+    sint8 work_3;           // 0F
     uint8 reserved10[0x18]; // 10
     ST1E_SCROLL_POS pos;    // 28
 } ST1E_SCROLL;
@@ -127,7 +138,7 @@ extern ST1E_ANIM D_80105BE0[];
 extern ST1E_ANIM D_80105BFC[];
 extern ST1E_ANIM D_80105C08[];
 extern ST1E_ANIM D_80105C1C[];
-extern ST1E_EV_FUNC D_80105C34[]; // by variant_3 (func_80103D3C)
+extern ST1E_EV_FUNC D_80105C34[]; // by type (func_80103D3C)
 
 void func_8010033C(uint8 mode);
 void func_80101078(STAGE_ROOM *wp);

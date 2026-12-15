@@ -18,7 +18,7 @@ typedef struct
 typedef struct
 {
     STCOM25_NODE *nodes_0; // CC
-    STCOM25_NODE *start_4; // D0: start records, by param_D
+    STCOM25_NODE *start_4; // D0: start records, by work_1
     uint8 *order_8;        // D4: node order for the scripted course (start next[0] == 6)
     uint8 dir_C;           // D8: direction it rolls, 0..3
     uint8 dir_D;           // D9
@@ -38,17 +38,20 @@ typedef struct
 // along a course of map cells.
 typedef struct
 {
-    uint8 flags_0;                          // 00
-    uint8 index_1;                          // 01
-    uint8 kind_2;                           // 02
-    uint8 variant_3;                        // 03
+    uint8 be_flag;                          // 00
+    uint8 work_id;                          // 01
+    uint8 id;                               // 02
+    uint8 type;                             // 03
     uint8 reserved04[4];                    // 04
     uint8 routine_0;                        // 08
     uint8 routine_1;                        // 09
-    uint8 reserved0A[2];                    // 0A
-    sint8 course_C;                         // 0C: index into the course tables
-    sint8 start_D;                          // 0D: start record
-    uint8 reserved0E[6];                    // 0E
+    uint8 routine_2;                        // 0A
+    uint8 routine_3;                        // 0B
+    sint8 course;                           // 0x0C: index into the course tables (Capcom: work_0)
+    sint8 start;                            // 0x0D: start record (Capcom: work_1)
+    uint8 work_2;                           // 0E
+    uint8 work_3;                           // 0F
+    uint8 reserved10[4];                    // 10
     STCOM_SVECTOR position;                 // 14
     STCOM_FIXED_VECTOR position_fixed;      // 1C
     STCOM_SVECTOR position_prev;            // 2C
@@ -70,10 +73,10 @@ typedef struct
 
 typedef void (*STCOM25_FUNC)(STCOM25_WORK *wp);
 
-extern sint16 stcom25_D_0000[][4];     // by course_C: [0] the length of order_8
-extern STCOM25_NODE *stcom25_D_03B4[]; // by course_C: nodes
-extern STCOM25_NODE *stcom25_D_03E0[]; // by course_C: start records
-extern uint8 *stcom25_D_040C[];        // by course_C: node order
+extern sint16 stcom25_D_0000[][4];     // by course: [0] the length of order_8
+extern STCOM25_NODE *stcom25_D_03B4[]; // by course: nodes
+extern STCOM25_NODE *stcom25_D_03E0[]; // by course: start records
+extern uint8 *stcom25_D_040C[];        // by course: node order
 extern STCOM25_FUNC stcom25_D_0438[];  // routine_0 (stcom25_func_0000)
 extern STCOM25_FUNC stcom25_D_0448[];  // routine_1 (stcom25_func_02CC)
 

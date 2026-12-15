@@ -12,8 +12,8 @@ void stcom04_func_0000(STCOM04_WORK *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    stcom04_D_0000[wp->index_3](wp);
-    if (wp->flags_0 & 2)
+    stcom04_D_0000[wp->type](wp);
+    if (wp->be_flag & TRANS)
     {
         Model_Shadow_Trans(wp, 0xC, 0x200, 0);
     }
@@ -24,7 +24,7 @@ void stcom04_func_00CC(STCOM04_WORK *wp)
     wp->rotation.x = 0;
     wp->rotation.z = 0;
     wp->turn_64    = 0x40;
-    wp->flags_0 |= 2;
+    wp->be_flag |= TRANS;
     Model_work_init(wp, NULL);
     wp->scale.words[0]   = 0x02000200;
     wp->scale.words[1]   = 0x200;
@@ -48,7 +48,7 @@ void stcom04_func_00CC(STCOM04_WORK *wp)
     wp->ctl.value_8      = 0;
     wp->ctl.value_C      = 0x80;
     wp->routine_1        = 0;
-    wp->count_C          = 0;
+    wp->count            = 0;
 }
 
 void stcom04_func_01A0(STCOM04_WORK *wp)
@@ -245,7 +245,7 @@ void stcom04_func_05E0(STCOM04_WORK *wp)
             if (func_8003A13C() == 0)
             {
                 pl->flags_bd &= ~0x40;
-                pl->flags_0 |= 2;
+                pl->be_flag |= TRANS;
                 wp->routine_0 = 1;
             }
             break;
@@ -347,7 +347,7 @@ sint32 stcom04_func_08E0(STCOM04_WORK *wp)
     {
         wp->turn_64    = STCOM_ABS(Muku(&wp->position, &pl->position, wp->rotation.y, 0x800)) >> 3;
         pl->target_184 = NULL;
-        pl->flags_0 &= ~2;
+        pl->be_flag &= ~TRANS;
         pl->flags_bd |= 0x40;
         stcom04_E_0000.x = wp->value_180.x;
         stcom04_E_0000.y = wp->value_180.y - 0x20;
@@ -360,9 +360,9 @@ sint32 stcom04_func_08E0(STCOM04_WORK *wp)
 
 void stcom04_func_0A10(STCOM04_WORK *wp, sint32 hit)
 {
-    if (hit != 0 && ++wp->count_C >= 0x3D)
+    if (hit != 0 && ++wp->count >= 0x3D)
     {
-        wp->count_C     = 0;
+        wp->count       = 0;
         wp->rot_goal_66 = (wp->rotation.y + 2000 + (rand() & 0x3F)) & 0xFFF;
         wp->routine_0   = 8;
     }

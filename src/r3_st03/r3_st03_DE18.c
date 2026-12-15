@@ -16,7 +16,7 @@ void func_8010DE18(ST03_ACTOR *wp)
             wp->velocity.v.x = 0x3C;
             wp->turn_64      = 0x20;
             wp->routine_2++;
-            ctl->target_C = func_80036294(wp->timer_C)->position;
+            ctl->target_C = func_80036294(wp->timer)->position;
             // fall through
         case 1:
             turn           = Muku(&wp->position, &ctl->target_C, wp->rotation.y, wp->turn_64);
@@ -33,7 +33,7 @@ void func_8010DE18(ST03_ACTOR *wp)
             break;
         case 2:
             wp->routine_2++;
-            ctl->target_C = func_80036294(wp->value_D)->position;
+            ctl->target_C = func_80036294(wp->work_1)->position;
             // fall through
         case 3:
             wp->rotation.y = (wp->rotation.y + Muku(&wp->position, &ctl->target_C, wp->rotation.y, wp->turn_64)) & 0xFFF;

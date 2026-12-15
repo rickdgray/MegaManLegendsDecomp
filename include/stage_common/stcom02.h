@@ -26,15 +26,20 @@ typedef struct
 // The 0x24-byte event slot stcom02 runs on (freed through Close_EVE_WORK).
 typedef struct
 {
-    uint8 flags_0;           // 00
-    uint8 reserved01[2];     // 01
-    uint8 index_3;           // 03: which script and range
+    uint8 be_flag;           // 00
+    uint8 work_id;           // 01
+    uint8 id;                // 02
+    uint8 type;              // 03: which script and range
     uint8 reserved04[4];     // 04
     uint8 routine_0;         // 08
-    uint8 reserved09[3];     // 09
-    sint8 count_C;           // 0C: frames in this step
-    sint8 frame_D;           // 0D: frames done
-    uint8 reserved0E[6];     // 0E
+    uint8 routine_1;         // 09
+    uint8 routine_2;         // 0A
+    uint8 routine_3;         // 0B
+    sint8 count;             // 0x0C: frames in this step (Capcom: work_0)
+    sint8 frame;             // 0x0D: frames done (Capcom: work_1)
+    uint8 work_2;            // 0E
+    uint8 work_3;            // 0F
+    uint8 reserved10[4];     // 10
     uint16 *src_14;          // 14: palette blended from
     uint16 *dst_18;          // 18: palette blended to
     STCOM02_STEP *script_1C; // 1C: first step
@@ -43,8 +48,8 @@ typedef struct
 
 typedef void (*STCOM02_FUNC)(STCOM02_WORK *wp);
 
-extern STCOM02_STEP *stcom02_D_0000[]; // scripts, by index_3
-extern STCOM02_RANGE stcom02_D_006C[]; // palette ranges, by index_3
+extern STCOM02_STEP *stcom02_D_0000[]; // scripts, by type
+extern STCOM02_RANGE stcom02_D_006C[]; // palette ranges, by type
 extern STCOM02_FUNC stcom02_D_0110[];  // routine_0 handlers (stcom02_func_0000)
 
 void stcom02_func_0140(STCOM02_WORK *wp);
